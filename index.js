@@ -69,7 +69,7 @@ const DEFAULT_OAS_MIRROR = 'https://github.com/githubdadada/OnmyojiAutoScript.gi
 const DEFAULT_BACKEND_DIR = join(homedir(), '.dsh', 'onmyoji-oas', 'backend')
 const DEFAULT_CONSOLE_BUNDLE = 'https://github.com/githubdadada/onmyoji-backend/releases/latest/download/console-backend-{platform}.tar.gz'
 const DEFAULT_CORE_INDEX = 'https://github.com/githubdadada/onmyoji-backend/releases/download/core-index/core-index.json'
-const PLUGIN_VERSION = '1.5.2'
+const PLUGIN_VERSION = '1.6.0'
 const DEFAULT_BASELINE_DIR = join(homedir(), '.dsh', 'onmyoji-oas', 'baselines')
 const CORE_BUILDS = { 'darwin-arm64': { version: '1.5.0', sha256: 'db5a33ca70e05ccbe7eb1336514a65b6f48d083fd3c45d130f437bab738c1587' } }
 const installStates = new Map()
@@ -1568,11 +1568,14 @@ async function startBackendRuntime(settings) {
   } finally { closeSync(out) }
   child.on('error', (error) => logRuntime(settings.backendDir, 'backend process failed: ' + error.message))
   child.unref()
+  // The bundled Python launcher execs the interpreter in place. Record the
+  // final command after startup so stopping it can still verify its identity.
+  const healthy = await waitHealthy(settings, 180000)
   let identity
   try { identity = await processIdentity(child.pid) } catch (error) { child.kill(); throw error }
   if (!identity) { child.kill(); throw new Error('无法记录后端进程身份，已取消启动') }
   writeFileSync(join(settings.backendDir, 'backend.pid'), JSON.stringify({ pid: child.pid, identity, root: resolve(settings.backendDir) }))
-  if (!(await waitHealthy(settings, 180000))) throw new Error('启动尚未就绪，请查看 backend.log 并刷新状态；不要重复启动')
+  if (!healthy) throw new Error('启动尚未就绪，请查看 backend.log 并刷新状态；不要重复启动')
   const started = await backendRuntimeStatus(settings)
   if (!started.running) throw new Error('服务已响应，但来源未能核验为此次便携后端；请检查端口和进程日志')
   return { ...started, ok: true, message: '后端已启动' }

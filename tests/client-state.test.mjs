@@ -24,16 +24,168 @@ function fixture(fetch = async () => ({ ok: true, text: async () => '{"ok":true}
   } } }
   const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8').replace(
     "    return {\n      inject: ['slots', 'locale'],",
-    "    window.audit = { useConsole, taskTarget, taskRunReason, executionRows, Tasks, TaskDetail, Plans, safeConsoleHref, TEXT, Diagnostics, Rail, Devices };\n    return {\n      inject: ['slots', 'locale'],",
+    "    window.audit = { useConsole, taskTarget, manualTarget, scheduleTarget, taskRunReason, executionRows, displayedResultState, AccountCards, AccountWorkbench, handoverTasks, Tasks, TaskDetail, TaskRecords, AccountAssets, AccountChangeCard, ScrollAssistant, ReferenceFileImport, ReportHistory, Plans, safeConsoleHref, TEXT, Diagnostics, Rail, Devices, BucketSummary };\n    return {\n      inject: ['slots', 'locale'],",
   )
-  vm.runInNewContext(source, { window, fetch, console, URL, AbortController, setTimeout, clearTimeout, setInterval: (callback, delay) => { timers.push({callback, delay}); return timers.length }, clearInterval: () => {} })
-  return { audit, effects, timers, renderDevices: props => { cursor = 0; return audit.Devices(props) }, renderRail: props => { cursor = 0; return audit.Rail(props) }, renderDiagnostics: props => { cursor = 0; return audit.Diagnostics(props) }, render: () => { cursor = 0; return audit.useConsole(key => key) } }
+  vm.runInNewContext(source, { window, fetch, console, URL, URLSearchParams, AbortController, setTimeout, clearTimeout, setInterval: (callback, delay) => { timers.push({callback, delay}); return timers.length }, clearInterval: () => {} })
+  return { audit, effects, timers, renderDevices: props => { cursor = 0; return audit.Devices(props) }, renderWorkbench: props => { cursor = 0; return audit.AccountWorkbench(props) }, renderRail: props => { cursor = 0; return audit.Rail(props) }, renderDiagnostics: props => { cursor = 0; return audit.Diagnostics(props) }, renderRecords: device => { cursor = 0; return audit.TaskRecords({ t: key => key, device }) }, render: () => { cursor = 0; return audit.useConsole(key => key) },
+    renderScroll: props => { cursor = 0; return audit.ScrollAssistant(props) },
+    renderReferenceImport: props => { cursor = 0; return audit.ReferenceFileImport(props) },
+    renderAccountAssets: props => { cursor = 0; return audit.AccountAssets(props) },
+    renderReportHistory: props => { cursor = 0; return audit.ReportHistory(props) } }
 }
 
 function nodes(tree) {
   return (Array.isArray(tree) ? tree : [tree]).flatMap(node => node && typeof node === 'object'
     ? [node, ...nodes(node.children || [])] : [])
 }
+
+test('asset changes follow the selected role and retain a confirmed zero', async () => {
+  const calls = []
+  const f = fixture(async path => {
+    calls.push(path)
+    return { ok: true, text: async () => '{"available":false,"items":[],"total":null}' }
+  })
+  const props = { role: 'role-a', snapshot: 'snapshot-a', revision: 0 }
+  const changes = nodes(f.renderAccountAssets(props)).find(node => node.children.includes('资产变动'))
+  changes.props.onClick()
+  f.renderAccountAssets(props)
+  f.effects.pop()()
+  await new Promise(resolve => setImmediate(resolve))
+  assert.deepEqual(calls, ['/onmyoji/api/task-records/assets?role=role-a&snapshot=snapshot-a&domain=changes&offset=0&search=&change_kind=currencies'])
+  const change = f.audit.AccountChangeCard({ row: { label: 'coin', before: 10, after: 0, delta: -10 }, kind: 'currencies' })
+  assert.ok(nodes(change).some(node => node.children.includes('10 → 0 · -10')))
+})
+
+test('reference files preview before writing and refresh only after confirmation', async () => {
+  const calls = []
+  const file = { name: 'lineup.json' }
+  const f = fixture(async (path, options) => {
+    calls.push([path, options.body])
+    return { ok: true, text: async () => path.endsWith('/preview') ? '{"count":1,"titles":["阵容样本"]}' : '{"imported":1}' }
+  })
+  let refreshed = 0
+  const props = { kind: 'lineup', onSaved: () => { refreshed += 1 } }
+  const input = nodes(f.renderReferenceImport(props)).find(node => node.props.type === 'file')
+  input.props.onChange({ currentTarget: { files: [file], value: file.name } })
+  await new Promise(resolve => setImmediate(resolve))
+  assert.deepEqual(calls, [['/onmyoji/api/task-records/reference-import/lineup/preview', file]])
+  assert.equal(refreshed, 0)
+  const confirm = nodes(f.renderReferenceImport(props)).find(node => node.children.includes('确认导入'))
+  await confirm.props.onClick()
+  assert.deepEqual(calls.at(-1), ['/onmyoji/api/task-records/reference-import/lineup', file])
+  assert.equal(refreshed, 1)
+})
+
+test('scroll reminders submit the selected role and a Beijing timestamp', async () => {
+  const calls = []
+  const f = fixture(async (path, options) => {
+    calls.push({ path, body: options.body })
+    return { ok: true, text: async () => '{"items":[]}' }
+  })
+  const props = { role: 'role-a', initialTitle: '追忆绘卷' }
+  const date = nodes(f.renderScroll(props)).find(node => node.props.type === 'datetime-local')
+  date.props.onChange({ target: { value: '2026-11-12T18:00' } })
+  const form = nodes(f.renderScroll(props)).find(node => node.type === 'form')
+  await form.props.onSubmit({ preventDefault() {} })
+  assert.equal(calls[0].path, '/onmyoji/api/task-records/scroll-reminders')
+  assert.deepEqual(JSON.parse(calls[0].body), {
+    role: 'role-a', reminder_id: '', title: '追忆绘卷', target: null, progress: null,
+    remind_at: '2026-11-12T18:00:00+08:00', complete: false,
+  })
+})
+
+test('saved report history is loaded on demand and shows failures', async () => {
+  const calls = []
+  const f = fixture(async path => {
+    calls.push(path)
+    return { ok: false, status: 500, text: async () => '{"detail":"历史读取失败"}' }
+  })
+  const props = { t: key => key, c: { data: { device: 'offline', devices: [{ serial: 'offline' }] } } }
+  const details = f.renderReportHistory(props)
+  assert.equal(f.effects.pop()(), undefined)
+  assert.deepEqual(calls, [])
+  details.props.onToggle({ currentTarget: { open: true } })
+  f.renderReportHistory(props)
+  f.effects.pop()()
+  await new Promise(resolve => setImmediate(resolve))
+  assert.deepEqual(calls, ['/onmyoji/api/run-reports?device=offline'])
+  assert.ok(nodes(f.renderReportHistory(props)).some(node => node.children.includes('历史读取失败')))
+})
+
+test('task records preview before saving and show the imported role and snapshot', async () => {
+  const calls = []
+  const role = { role: 'role-b', name: '导入的角色', server: '测试区' }
+  const captured = '2026-11-11T09:00:00+08:00'
+  const file = { name: 'current-data.json' }
+  const f = fixture(async (path, options = {}) => {
+    calls.push([path, options.body])
+    const value = path.endsWith('/preview') ? { ...role, id: 'snap-b', captured }
+      : path.endsWith('/import') ? { role: role.role }
+        : path.includes('snapshot=snap-b') ? {
+          roles: [role], role: role.role, snapshots: [{ id: 'snap-b', captured }],
+          groups: [{ ...role, period: '2026-11-11', captured, hidden: [], items: [
+            { id: 'done', name: '完成任务', observed: { done: true } },
+            { id: 'pending', name: '未完成任务', observed: { done: false } },
+            { id: 'unknown', name: '缺数据任务', observed: null },
+          ] }],
+        } : { roles: [], role: '', snapshots: [], groups: [] }
+    return { ok: true, text: async () => JSON.stringify(value) }
+  })
+  const flush = () => new Promise(resolve => setImmediate(resolve))
+  f.renderRecords()
+  f.effects.pop()()
+  await flush()
+  const input = nodes(f.renderRecords()).find(node => node.type === 'input' && node.props.type === 'file')
+  input.props.onChange({ currentTarget: { files: [file], value: file.name } })
+  await flush()
+  const confirm = nodes(f.renderRecords()).find(node => node.children.includes('records.confirm'))
+  assert.ok(confirm)
+  assert.equal(calls.at(-1)[0], '/onmyoji/api/task-records/preview')
+  assert.equal(calls.at(-1)[1], file)
+  await confirm.props.onClick()
+  assert.equal(calls.at(-1)[0], '/onmyoji/api/task-records/import')
+  f.renderRecords()
+  f.effects.pop()()
+  await flush()
+  assert.equal(calls.at(-1)[0], '/onmyoji/api/task-records?cycle=daily&role=role-b&snapshot=snap-b')
+  const page = nodes(f.renderRecords())
+  assert.ok(page.some(node => node.children.includes('导入的角色 · 测试区 · 2026-11-11')))
+  assert.equal(page.find(node => node.type === 'progress').props.value, 1)
+  for (const status of ['done', 'pending', 'unknown']) {
+    assert.ok(page.some(node => node.children.includes('records.' + status)))
+  }
+})
+
+test('task records capture only from selected 5575 and refresh the returned role', async () => {
+  let finishCapture
+  const calls = []
+  const f = fixture(async (path, options = {}) => {
+    calls.push([path, options.body])
+    if (path.endsWith('/capture')) {
+      return new Promise(resolve => {
+        finishCapture = () => resolve({ ok: true, text: async () => '{"role":"captured-role"}' })
+      })
+    }
+    return { ok: true, text: async () => '{"roles":[],"snapshots":[],"groups":[]}' }
+  })
+  const capture = serial => nodes(f.renderRecords({ serial, online: true })).find(node => node.children.includes('records.capture'))
+  const other = capture('emulator-5554')
+  assert.equal(other.props.disabled, true)
+  await other.props.onClick()
+  assert.equal(calls.length, 0)
+
+  const button = capture('127.0.0.1:5575')
+  assert.equal(button.props.disabled, false)
+  const pending = button.props.onClick()
+  await button.props.onClick()
+  assert.deepEqual(calls, [['/onmyoji/api/task-records/capture', '{"serial":"127.0.0.1:5575"}']])
+  finishCapture()
+  await pending
+  f.renderRecords()
+  f.effects.pop()()
+  await new Promise(resolve => setImmediate(resolve))
+  assert.equal(calls.at(-1)[0], '/onmyoji/api/task-records?cycle=daily&role=captured-role&snapshot=')
+})
 
 test('refreshing does not unlock a pending schedule or permit duplicate submissions', async () => {
   let finish, submissions = 0
@@ -60,6 +212,35 @@ test('task targets preserve explicit assignments and otherwise follow the select
   const { audit } = fixture()
   assert.equal(audit.taskTarget({ device: 'selected' }, { device: { assigned: 'assigned' } }), 'assigned')
   assert.equal(audit.taskTarget({ device: 'selected' }, { device: { assigned: '' } }), 'selected')
+  assert.equal(audit.manualTarget({ device: 'selected' }, { device: { assigned: 'assigned' } }), 'selected')
+})
+
+test('account cards isolate running jobs and schedules for three devices', () => {
+  const { audit } = fixture()
+  const t = key => key === 'account.next' ? '{time} {task}' : key
+  const chosen = []
+  const c = { offline: false, selectDevice: serial => chosen.push(serial), data: {
+    device: 'b', devices: [{ serial: 'a', online: false }, { serial: 'b', online: true }, { serial: 'c', online: true }],
+    schedules: [{ task_id: 'plan-c', device_serial: 'c', enabled: true, next_run: 1794450000 }],
+    executions: [{ id: 'job-a', device: 'a', task_id: 'run-a', state: 'running' }], running: {},
+  } }
+  const cards = nodes(audit.AccountCards({ t, c })).filter(node => node.type === 'button')
+  const text = card => nodes(card).flatMap(node => node.children).filter(child => typeof child === 'string').join(' ')
+  assert.equal(cards.length, 3)
+  assert.match(text(cards[0]), /run-a/)
+  assert.equal(cards[1].props['aria-pressed'], true)
+  assert.match(text(cards[2]), /plan-c/)
+  cards[2].props.onClick()
+  assert.deepEqual(chosen, ['c'])
+  assert.equal(audit.scheduleTarget(c.data, { task_id: 'unassigned' }), 'b')
+})
+
+test('script completion without business evidence is shown as needing review', () => {
+  const { audit } = fixture()
+  const result = { ok: true, state: 'succeeded', business: { verified: false } }
+  assert.equal(audit.displayedResultState(result), 'unverified')
+  assert.equal(audit.displayedResultState(result, 'stopped'), 'stopped')
+  assert.equal(audit.displayedResultState({ ...result, business: { verified: true } }), 'succeeded')
 })
 
 test('unknown execution status blocks submission without treating a healthy service as offline', () => {
@@ -265,4 +446,148 @@ test('device stop captures execution identity and refuses serial-only fallback',
   const tree=nodes(f.renderDevices({t:key=>key,c,draft:{serial:"",name:""},onDraft:()=>{}}))
   tree.find(n=>n.type==='button' && n.children.includes('actions.stopTask')).props.onClick()
   assert.deepEqual(calls,[['test',id]])
+})
+
+test('a dropped task queues to the account under the pointer, not the header selection', async () => {
+  const posts = []
+  const f = fixture(async (path, options = {}) => {
+    if (options.method === 'POST') posts.push([path, options.body])
+    let value = { ok: true }
+    if (path.endsWith('/health')) value = { ok: true, features: { manual_queue: true } }
+    if (path.endsWith('/devices')) value = { devices: [
+      { serial: 'a', name: '账号A', online: true, enabled: true },
+      { serial: 'b', name: '账号B', online: true, enabled: true },
+      { serial: 'c', name: '账号C', online: true, enabled: true },
+    ] }
+    if (path.endsWith('/manual-queue')) value = { items: [], paused: [] }
+    if (path.endsWith('/catalog')) value = { tasks: [
+      { id: 'soul_dungeon', name: '御魂', enabled: true, entry_state: 'ready', count: { supported: true, default: 3, max: 99 } },
+    ] }
+    return { ok: true, text: async () => JSON.stringify(value) }
+  })
+  await f.render().refresh()
+  assert.equal(f.render().data.device, 'a')
+  await f.render().queueToAccount('c', 'soul_dungeon', 3, {})
+  assert.deepEqual(posts.filter(([path]) => path.endsWith('/manual-queue')),
+    [['/onmyoji/api/devices/c/manual-queue', '{"task_id":"soul_dungeon","count":3}']])
+  // Switching the header account afterwards must not move or re-target the queued row.
+  f.render().selectDevice('a')
+  f.render().selectDevice('b')
+  assert.equal(posts.filter(([path]) => path.endsWith('/manual-queue')).length, 1)
+})
+
+test('the drag column holds the whole task library, most used first', () => {
+  const { audit } = fixture()
+  const catalog = [
+    { id: 'bounty', name: '悬赏封印', note: '早晚各一次', enabled: true, entry_state: 'ready', order: 3 },
+    { id: 'hyakki', name: '百鬼夜行', note: '', enabled: true, entry_state: 'ready', order: 5 },
+    { id: 'daily_gift', name: '每日礼包', note: '', enabled: true, entry_state: 'ready', order: 1 },
+    { id: 'frozen_task', name: '冻结任务', note: '', enabled: true, entry_state: 'frozen', order: 0 },
+    { id: 'unwired_task', name: '无入口任务', note: '', enabled: true, entry_state: 'unwired' },
+  ]
+  const withUsage = { catalog, usage: { counts: { bounty: 12, hyakki: 48, daily_gift: 0 } } }
+  // Everything is listed; ready tasks come first, ordered by how often they ran.
+  assert.deepEqual(audit.handoverTasks(withUsage).map((task) => task.id),
+    ['hyakki', 'bounty', 'daily_gift', 'frozen_task', 'unwired_task'])
+  assert.deepEqual(audit.handoverTasks(withUsage, ' 百鬼 ').map((task) => task.id), ['hyakki'])
+  assert.deepEqual(audit.handoverTasks(withUsage, '早晚').map((task) => task.id), ['bounty'])
+  // No usage data yet (older backend or cold cache) falls back to catalog order.
+  assert.deepEqual(audit.handoverTasks({ catalog }).map((task) => task.id),
+    ['daily_gift', 'bounty', 'hyakki', 'frozen_task', 'unwired_task'])
+})
+
+test('dragging a task over an account card offers the hand-over and drops into its queue', () => {
+  const f = fixture()
+  const handed = []
+  const opened = []
+  const t = (key) => key === 'queue.dropHint' ? '放手后交给 {name}' : key
+  const c = {
+    offline: false, selectDevice: () => {},
+    queueToAccount: (...args) => handed.push(args),
+    data: {
+      device: 'a',
+      health: { features: { manual_queue: true } },
+      devices: [
+        { serial: 'a', name: '账号A', online: true, enabled: true },
+        { serial: 'b', name: '账号B', online: true, enabled: true },
+        { serial: 'c', name: '账号C', online: false, enabled: true },
+      ],
+      catalog: [
+        { id: 'soul_dungeon', name: '御魂', enabled: true, entry_state: 'ready', cycle: 'daily',
+          count: { supported: true, default: 2, max: 9 } },
+        { id: 'frozen_task', name: '冻结任务', enabled: true, entry_state: 'frozen' },
+      ],
+      schedules: [], executions: [], running: {}, queue: { items: [], paused: [] },
+    },
+  }
+  const props = { t, c, onOpenTask: (id) => opened.push(id) }
+  const cards = () => {
+    const tree = nodes(f.renderWorkbench(props))
+    const element = tree.find((node) => node.type === f.audit.AccountCards)
+    return nodes(f.audit.AccountCards(element.props)).filter((node) => node.type === 'button')
+  }
+  const text = (card) => nodes(card).flatMap((node) => node.children).filter((child) => typeof child === 'string').join(' ')
+
+  const items = nodes(f.renderWorkbench(props)).filter((node) => node.props && node.props.draggable === true)
+  assert.equal(items.length, 1, 'only wired, enabled and unexpired tasks are draggable')
+  assert.deepEqual(f.audit.handoverTasks(c.data).map((task) => task.id), ['soul_dungeon', 'frozen_task'])
+  // Clicking stays the keyboard/touch path to the account picker.
+  items[0].props.onClick()
+  assert.deepEqual(opened, ['soul_dungeon'])
+
+  items[0].props.onDragStart({ dataTransfer: { setData() {}, effectAllowed: '' } })
+  // The offline account refuses the hand-over and says so.
+  cards()[2].props.onDragOver({ preventDefault() {}, dataTransfer: {} })
+  assert.match(text(cards()[2]), /queue\.dropOffline/)
+  // Hovering an online card highlights it and names the receiver.
+  cards()[1].props.onDragOver({ preventDefault() {}, dataTransfer: {} })
+  assert.match(text(cards()[1]), /放手后交给 账号B/)
+  assert.match(cards()[1].props.className, /drop-hover/)
+  cards()[1].props.onDrop({ preventDefault() {}, dataTransfer: { getData: () => 'soul_dungeon' } })
+  assert.equal(handed.length, 1)
+  assert.deepEqual(handed[0].slice(0, 3), ['b', 'soul_dungeon', 2])
+  assert.deepEqual(Object.keys(handed[0][3]), [])
+  // Releasing clears the hand-over state.
+  assert.equal(cards().some((card) => /放手后交给/.test(text(card))), false)
+})
+
+test('the daily plan is fetched for the account that will run, not the header alone', async () => {
+  const calls = []
+  const f = fixture(async (path) => {
+    calls.push(path)
+    const value = path.includes('/oneclick/plan')
+      ? { ok: true, serial: '127.0.0.1:5565', role: 'role-b', role_state: 'binding',
+          mismatch: false, counts: { run: 1, skipped: 1, review: 0 }, steps: [] }
+      : { ok: true }
+    return { ok: true, text: async () => JSON.stringify(value) }
+  })
+  const plan = await f.render().loadPlan('127.0.0.1:5565')
+  assert.deepEqual(calls, ['/onmyoji/api/oneclick/plan?serial=127.0.0.1%3A5565'])
+  assert.equal(plan.serial, '127.0.0.1:5565')
+  assert.equal(f.render().data.plan.serial, '127.0.0.1:5565')
+})
+
+test('a paused daily run reports needs-review instead of a hard failure', () => {
+  const { audit } = fixture()
+  const paused = { ok: false, state: 'failed', business: { needs_review: true, verified: false } }
+  assert.equal(audit.displayedResultState(paused), 'unverified')
+  assert.equal(audit.displayedResultState({ ok: false, state: 'failed', business: {} }), 'failed')
+})
+
+test('finished runs are split into done, skipped and needs-review', () => {
+  const { audit } = fixture()
+  const buckets = {
+    labels: { done: '已完成', skipped: '已跳过', review: '待核对' },
+    buckets: {
+      done: [{ task_id: 'bounty', message: '已领奖' }],
+      skipped: [{ task_id: 'daily_gift', message: '已完成：当天已完成（账号读取）' }],
+      review: [{ task_id: 'richman', message: '跑了', note: '脚本跑完，但没有业务证据' }],
+    },
+  }
+  const tree = nodes(audit.BucketSummary({ t: key => key, c: { data: { catalog: [] } }, buckets }))
+  const text = tree.flatMap(node => node.children).filter(child => typeof child === 'string').join(' ')
+  assert.match(text, /已完成 · 1/)
+  assert.match(text, /已跳过 · 1/)
+  assert.match(text, /待核对 · 1/)
+  assert.match(text, /脚本跑完，但没有业务证据/)
 })

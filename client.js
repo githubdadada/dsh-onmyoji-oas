@@ -1,5 +1,5 @@
 /**
- * Client half of the 阴阳师 OAS bundle.
+ * Client half of the Onmyoji bundle.
  *
  * Registers two slot cells that share one id:
  *   - sidebar.panellist / 'onmyoji'  -> the icon in the left sidebar
@@ -94,6 +94,7 @@ window.__ModuleLoader__.load({
       ['execution.partial', '部分步骤失败', 'Some steps failed'],
       ['execution.failed', '执行失败', 'Failed'],
       ['execution.succeeded', '已完成', 'Completed'],
+      ['execution.unverified', '结果待核对', 'Result needs review'],
       ['execution.stopped', '已停止', 'Stopped'],
       ['execution.unknown', '结果待确认，请刷新运行状态', 'Result unknown; refresh execution status'],
       ['execution.stopping', '正在停止', 'Stopping'],
@@ -103,10 +104,59 @@ window.__ModuleLoader__.load({
       ['actions.retryTask', '重新运行', 'Run again'],
       ['actions.settings', '设置', 'Settings'],
       ['actions.stopTask', '停止任务', 'Stop task'],
-      ['panel.label', '阴阳师 OAS', 'Onmyoji OAS'],
-      ['app.eyebrow', 'ONMYOJI AUTOSCRIPT', 'ONMYOJI AUTOSCRIPT'],
-      ['app.title', '阴阳师 OAS', 'Onmyoji OAS'],
-      ['app.subtitle', 'OnmyojiAutoScript · 平安京管家控制台', 'OnmyojiAutoScript · Heian-Kyo desk'],
+      ['panel.label', 'Onmyoji', 'Onmyoji'],
+      ['app.title', 'Onmyoji', 'Onmyoji'],
+      ['account.current', '当前账号', 'Current account'],
+      ['account.list', '我的账号', 'My accounts'],
+      ['account.all', '全部账号', 'All accounts'],
+      ['account.selected', '已选中', 'Selected'],
+      ['account.execute', '本次执行账号', 'Account for this run'],
+      ['account.waiting', '队列 · {count} 项', 'Queue · {count}'],
+      ['account.next', '下次 · {time} · {task}', 'Next · {time} · {task}'],
+      ['account.noNext', '暂无定时任务', 'No scheduled tasks'],
+      ['account.idle', '空闲', 'Idle'],
+      ['account.recordRole', '查看角色', 'View character'],
+      ['account.bindingHint', '当前账号未绑定角色。可读取账号数据，或选择已有角色档案。', 'No character is linked. Read this account or select a saved character.'],
+      ['account.bindingAvailable', '已读取当前角色。绑定后，支持账号核对的任务可使用这个档案。', 'Character data is available. Link it to use account checks for supported tasks.'],
+      ['account.otherRecord', '正在查看其他角色的档案。', 'Viewing a different character’s records.'],
+      ['account.bindingChanged', '读到的角色与原绑定不同，请核对后更新绑定。', 'The observed character differs from the linked character. Review the binding.'],
+      ['queue.title', '任务队列', 'Task queue'],
+      ['queue.add', '排队', 'Queue'],
+      ['queue.added', '已加入该账号的任务队列', 'Added to this account’s queue'],
+      ['queue.pause', '暂停队列', 'Pause queue'],
+      ['queue.resume', '继续队列', 'Resume queue'],
+      ['queue.paused', '已暂停', 'Paused'],
+      ['queue.cancel', '取消排队', 'Remove from queue'],
+      ['queue.moveUp', '上移', 'Move up'],
+      ['queue.waiting', '{count} 项等待', '{count} waiting'],
+      ['queue.empty', '没有等待中的任务', 'No tasks waiting'],
+      ['queue.dispatching', '正在提交', 'Submitting'],
+      ['queue.interrupted', '结果待核对', 'Result needs review'],
+      ['queue.unavailable', '暂时无法读取队列，请刷新', 'Queue unavailable. Refresh to retry.'],
+      ['queue.unsupported', '当前后端不支持手动队列，请更新后端', 'This backend has no manual queue; update the backend'],
+      ['queue.dragTitle', '任务库', 'Task library'],
+      ['queue.dragHint', '拖到右侧账号卡片，账号空闲即开始，忙则排队；点任务也能选账号', 'Drag onto an account card: idle accounts start at once, busy ones queue. Opening a task also lets you pick an account'],
+      ['queue.dragEmpty', '没有匹配的任务', 'No task matches'],
+      ['queue.dragCount', '{n} 项 · 常用在前', '{n} tasks · most used first'],
+      ['queue.search', '搜索任务、模块或说明', 'Search tasks, modules or notes'],
+      ['queue.used', '{n} 次', '{n} runs'],
+      ['queue.dragLabel', '{task} · 拖到账号卡片', '{task} · drag to an account card'],
+      ['queue.dropHint', '放手后交给 {name}', 'Drop to hand to {name}'],
+      ['queue.dropOffline', '该账号离线，暂不接任务', 'This account is offline and cannot take tasks'],
+      ['queue.dropped', '已交给 {name}', 'Handed to {name}'],
+      ['plan.title', '这次会怎么跑', 'How this run is planned'],
+      ['plan.done', '已完成', 'Done'],
+      ['plan.skipped', '已跳过', 'Skipped'],
+      ['plan.review', '待核对', 'Needs review'],
+      ['plan.run', '待执行', 'To run'],
+      ['plan.counts', '待执行 {run} · 已跳过 {skipped}', 'To run {run} · Skipped {skipped}'],
+      ['plan.hint', '按这个账号当天的进度：已完成和未开放的不重跑，次数一致的只补剩余', 'Planned from this account’s progress today: finished or unavailable items are not re-run, matching counters only top up what is left'],
+      ['plan.role', '账号 {role}', 'Account {role}'],
+      ['plan.mismatch', '实际角色与绑定不一致（实际 {observed} / 绑定 {bound}），已暂停这个账号的一键日常，请先核对绑定', 'Observed character does not match the binding (observed {observed} / bound {bound}). The daily run for this account is paused until the binding is checked'],
+      ['plan.noRole', '这个账号今天还没有进度读数，全部按未完成处理', 'No progress has been read for this account today; everything is treated as not done'],
+      ['plan.unavailable', '这次无法按账号进度分批，请更新后端', 'This backend cannot plan by account progress; update the backend'],
+      ['buckets.title', '这次的结果', 'Result by status'],
+      ['buckets.hint', '只有拿到业务证据才算已完成；脚本跑完但没证据的归到待核对', 'Only business evidence counts as done; runs without evidence are listed as needing review'],
       ['status.on', '服务已连接', 'Service connected'],
       ['status.off', '本地服务离线', 'Service offline'],
       ['status.deviceOn', '设备在线', 'Device online'],
@@ -118,7 +168,7 @@ window.__ModuleLoader__.load({
       ['actions.starting', '正在启动…', 'Starting…'],
       ['actions.docs', '安装文档', 'Install docs'],
       ['actions.repo', 'GitHub 仓库', 'GitHub repo'],
-      ['actions.run', '开始运行', 'Run'],
+      ['actions.run', '开始', 'Start'],
       ['actions.running', '执行中…', 'Running…'],
       ['actions.save', '保存为默认', 'Save defaults'],
       ['actions.saving', '保存中…', 'Saving…'],
@@ -142,10 +192,38 @@ window.__ModuleLoader__.load({
       ['actions.exporting', '导出中…', 'Exporting…'],
       ['actions.retry', '重试', 'Retry'],
       ['tab.overview', '总览', 'Overview'],
-      ['tab.tasks', '任务库', 'Tasks'],
-      ['tab.plans', '计划', 'Schedules'],
+      ['tab.records', '账号', 'Account'],
+      ['tab.tasks', '任务', 'Tasks'],
+      ['tab.plans', '定时', 'Schedules'],
       ['tab.devices', '设备', 'Devices'],
       ['tab.diagnostics', '诊断', 'Diagnostics'],
+      ['records.daily', '每日', 'Daily'],
+      ['records.weekly', '每周', 'Weekly'],
+      ['records.role', '角色', 'Character'],
+      ['records.snapshot', '记录时间', 'Record time'],
+      ['records.current', '当前周期', 'Current period'],
+      ['records.captured', '读取于 {time}', 'Read at {time}'],
+      ['records.noCapture', '本周期暂无读取记录', 'No capture for this period'],
+      ['records.summary', '已完成 {done}/{total} 项', '{done}/{total} complete'],
+      ['records.done', '已完成', 'Complete'],
+      ['records.pending', '未完成', 'Incomplete'],
+      ['records.unknown', '待确认', 'Unknown'],
+      ['records.unavailable', '未开放', 'Unavailable'],
+      ['records.observed', '账号记录', 'Account record'],
+      ['records.verified', 'OAS 已验证', 'Verified by OAS'],
+      ['records.manual', '手动标记', 'Marked manually'],
+      ['records.empty', '暂无角色记录', 'No character records yet'],
+      ['records.capture', '读取账号数据', 'Read account data'],
+      ['records.capturing', '正在读取账号数据…', 'Reading account data…'],
+      ['records.capturedNotice', '已更新当前角色的任务进度', 'Task progress updated for the current character'],
+      ['records.selectDevice', '请选择在线且支持读取的账号。游戏未就绪时可用「拉起游戏」。', 'Select an online account that supports reading. Use Launch game if it is not ready.'],
+      ['records.captureUnsupported', '当前后端不支持设备读取，请更新 OAS 后端。', 'Update the OAS backend to read account data from a device.'],
+      ['records.hidden', '本周期的任务已全部隐藏。', 'All tasks in this period are hidden.'],
+      ['records.import', '导入已有任务快照', 'Import an existing task snapshot'],
+      ['records.file', '选择任务快照', 'Choose a task snapshot'],
+      ['records.confirm', '确认导入', 'Confirm import'],
+      ['records.imported', '已导入任务快照', 'Task snapshot imported'],
+      ['records.unsupported', '当前后端没有任务记录功能，请更新 OAS 后端。', 'Update the OAS backend to use task records.'],
       ['common.loading', '正在读取…', 'Loading…'],
       ['common.none', '无', 'None'],
       ['common.unknown', '未知', 'Unknown'],
@@ -526,6 +604,8 @@ window.__ModuleLoader__.load({
     }
 
     function taskName(data, id, t) {
+      if (id === 'kekkai_inspection') return '结界卡巡检'
+      if (id === 'mail') return '邮件领取'
       const task = taskById(data, id)
       return task ? (task.name || task.id) : (id || t('common.unknown'))
     }
@@ -550,8 +630,32 @@ window.__ModuleLoader__.load({
       return !!task && task.enabled !== false && task.entry_state === 'ready' && !isExpired(task)
     }
 
+    /** How many times this task has actually been submitted on this machine. */
+    function usageCount(data, taskId) {
+      const counts = data && data.usage && data.usage.counts
+      return Number(counts && counts[taskId]) || 0
+    }
+
+    /**
+     * Task library order: runnable first, then most-used first, then catalog
+     * order and name. Keeps a rarely-used but ready task ahead of a frozen one.
+     */
+    function taskSort(data) {
+      return (a, b) => Number(!isRunnable(a)) - Number(!isRunnable(b))
+        || usageCount(data, b.id) - usageCount(data, a.id)
+        || (a.order ?? 100) - (b.order ?? 100)
+        || String(a.name).localeCompare(String(b.name))
+    }
+
     function isActiveExecution(job) {
       return ['preparing', 'running', 'stopping'].includes(job.state)
+    }
+
+    function displayedResultState(result, state) {
+      const actual = state || result?.state || (result?.stopped ? 'stopped' : result?.partial ? 'partial' : result?.ok ? 'succeeded' : 'failed')
+      // 按账号计划暂停（角色与绑定不符）时，是"等人核对"，不是执行失败。
+      if (result?.business?.needs_review === true) return 'unverified'
+      return actual === 'succeeded' && result?.business?.verified === false ? 'unverified' : actual
     }
 
     function executionRows(c) {
@@ -567,16 +671,44 @@ window.__ModuleLoader__.load({
       return task.device?.assigned || data.device || ''
     }
 
-    function taskRunReason(c, task, t, serial = taskTarget(c.data, task)) {
+    function manualTarget(data, task) {
+      return data.device || taskTarget(data, task)
+    }
+
+    function scheduleTarget(data, schedule) {
+      const enabled = data.devices.filter(item => item.enabled !== false)
+      return schedule.device_serial || taskById(data, schedule.task_id)?.device?.assigned ||
+        (enabled.find(item => item.online) || enabled[0])?.serial || ''
+    }
+
+    function accountLabel(device) {
+      const name = device.name || device.serial
+      return device.login_character && device.login_character !== name ? `${name} · ${device.login_character}` : name
+    }
+
+    function canReadAccount(features, serial) {
+      const devices = features?.account_reader_devices
+      return Array.isArray(devices) ? devices.includes(serial) : serial === '127.0.0.1:5575'
+    }
+
+    function shouldQueue(c, serial) {
+      return Boolean(c.data.health?.features?.manual_queue && (
+        c.data.queue?.paused.includes(serial) || c.data.queue?.items.some(item =>
+          item.device === serial && ['queued', 'dispatching', 'submitted'].includes(item.state)) ||
+        executionRows(c).some(job => job.device === serial && isActiveExecution(job))))
+    }
+
+    function taskRunReason(c, task, t, serial = manualTarget(c.data, task), queue = false) {
       if (c.offline) return t('diag.healthOffline')
       if (c.data.resourceErrors.running) return t('execution.statusUnavailable')
+      if (c.data.health?.features?.manual_queue && (!c.data.queue || c.data.resourceErrors.queue)) return t('queue.unavailable')
       if (isExpired(task)) return t('task.disabledReason.expired')
       if (task.entry_state === 'frozen') return t('task.disabledReason.frozen')
       if (task.entry_state === 'unwired') return t('task.disabledReason.unwired')
       if (task.enabled === false) return t('task.disabledReason.off')
       const device = c.data.devices.find((item) => item.serial === serial)
-      if (!device || !device.online) return t('task.disabledReason.noDevice')
-      if (c.isBusy('run:' + serial) || executionRows(c).some((job) => job.device === serial && isActiveExecution(job))) {
+      if (!device || device.enabled === false || !device.online) return t('task.disabledReason.noDevice')
+      if (c.isBusy('run:' + serial) || (!queue && executionRows(c).some((job) => job.device === serial && isActiveExecution(job)))) {
         return t('task.disabledReason.busy')
       }
       return ''
@@ -627,6 +759,11 @@ window.__ModuleLoader__.load({
 
     const EMPTY_ONE_CLICK = { sequence: [], frozen: [], sunday_only: [], time_limited: [] }
 
+    function rememberedDevice() {
+      try { return localStorage.getItem('onmyoji.device') || '' }
+      catch { return '' }
+    }
+
     function useConsole(t) {
       const tRef = useRef(t)
       tRef.current = t
@@ -635,7 +772,8 @@ window.__ModuleLoader__.load({
         recent: [], oneclick: EMPTY_ONE_CLICK, scheduler: null, oas: null,
         autostart: null, status: null, backend: null, baseline: null, oasRuntime: null,
         executions: [], resourceErrors: {}, refreshedAt: null,
-        backendRuntime: null, modules: null, device: '',
+        backendRuntime: null, modules: null, queue: null, usage: null, plan: null,
+        device: rememberedDevice(),
       }))
       const [loading, setLoading] = useState(true)
       const [offline, setOffline] = useState(false)
@@ -694,6 +832,8 @@ window.__ModuleLoader__.load({
             ['oasRuntime', OAS_RUNTIME + '/status'], ['backendRuntime', BACKEND_RUNTIME + '/status'],
             ['modules', MODULES + '/status'],
           ]
+          if (dataRef.current.health?.features?.manual_queue) defs.push(['queue', API + '/manual-queue'])
+          if (dataRef.current.health?.features?.task_usage) defs.push(['usage', API + '/task-usage'])
           const tickets = defs.map(([key]) => resourceVersions.current[key] = (resourceVersions.current[key] || 0) + 1)
           const fresh = index => resourceVersions.current[defs[index][0]] === tickets[index]
           const results = await Promise.allSettled(defs.map(([, path]) => requestJSON(path)))
@@ -721,7 +861,8 @@ window.__ModuleLoader__.load({
           })
             const next = { ...prev, ...patch, resourceErrors, refreshedAt: Date.now() }
             if (!next.devices.some((item) => item.serial === next.device)) {
-              next.device = (next.devices.find((item) => item.online) || next.devices[0])?.serial || ''
+              const enabled = next.devices.filter(item => item.enabled !== false)
+              next.device = (enabled.find(item => item.online) || enabled[0] || next.devices[0])?.serial || ''
             }
             return next
           })
@@ -744,6 +885,8 @@ window.__ModuleLoader__.load({
           try {
             const defs = [['health', '/health'], ['running', '/running']]
             if (dataRef.current.health?.features?.executions) defs.push(['executions', '/executions'])
+            if (dataRef.current.health?.features?.manual_queue) defs.push(['queue', '/manual-queue'])
+            if (dataRef.current.health?.features?.task_usage) defs.push(['usage', '/task-usage'])
             const tickets = defs.map(([key]) => resourceVersions.current[key] = (resourceVersions.current[key] || 0) + 1)
             const fresh = index => resourceVersions.current[defs[index]?.[0]] === tickets[index]
             const values = await Promise.allSettled(defs.map(([, path]) => requestJSON(API + path)))
@@ -798,8 +941,32 @@ window.__ModuleLoader__.load({
       }, [notify])
 
       const selectDevice = useCallback((serial) => {
-        setData((prev) => Object.assign({}, prev, { device: serial }))
+        try { localStorage.setItem('onmyoji.device', serial) } catch { /* storage is optional */ }
+        setData((prev) => Object.assign({}, prev, { device: serial, plan: null }))
       }, [])
+
+      // Per-account daily plan: which steps this account already finished today.
+      // Read-only on the backend — it never touches the emulator.
+      const loadPlan = useCallback(async (serial) => {
+        if (!serial) {
+          if (mounted.current) setData((prev) => Object.assign({}, prev, { plan: null }))
+          return null
+        }
+        try {
+          const value = await requestJSON(API + '/oneclick/plan?serial=' + enc(serial))
+          if (mounted.current) setData((prev) => Object.assign({}, prev, { plan: value }))
+          return value
+        } catch {
+          if (mounted.current) setData((prev) => Object.assign({}, prev, { plan: null }))
+          return null
+        }
+      }, [])
+
+      useEffect(() => {
+        if (!data.device || !data.health?.features?.daily_plan || offline) return undefined
+        loadPlan(data.device)
+        return undefined
+      }, [data.device, Boolean(data.health?.features?.daily_plan), data.refreshedAt, offline, loadPlan])
 
       const refresh = useCallback(() => runAction('refresh', async () => {
         await loadAll()
@@ -831,13 +998,20 @@ window.__ModuleLoader__.load({
         return true
       }), [loadAll, notify, runAction])
 
-      const runTask = useCallback((taskId, device, count, options) => runAction('run:' + device, async () => {
+      const runTask = useCallback((taskId, device, count, options, reportAccount = false, queue = false) => runAction('run:' + device, async () => {
         if (!device) throw new Error(tRef.current('toast.noDevice'))
         const current = dataRef.current
         if (current.resourceErrors.running) throw new Error(tRef.current('execution.statusUnavailable'))
         const body = { task_id: taskId }
         if (count !== null && count !== undefined && count !== '') body.count = Number(count)
         if (options && Object.keys(options).length) body.options = options
+        if (reportAccount) body.report_account = true
+        if (queue) {
+          await postJSON(`/devices/${enc(device)}/manual-queue`, body)
+          notify(tRef.current('queue.added'))
+          await loadAll()
+          return true
+        }
         if (current.health?.features?.executions) {
           await postJSON(`/devices/${enc(device)}/executions`, body)
           notify(tRef.current('execution.submitted'))
@@ -862,6 +1036,35 @@ window.__ModuleLoader__.load({
             ? { ...job, state: 'unknown', result: { ok: false, message: exception.message } } : job))
           throw exception
         } finally { await loadAll() }
+      }), [loadAll, notify, runAction])
+
+      const changeQueue = useCallback((serial, action, item = '', previous = '') => runAction('queue:' + serial, async () => {
+        await postJSON(`/devices/${enc(serial)}/manual-queue/change`, { action, item, previous })
+        await loadAll()
+        return true
+      }), [loadAll, runAction])
+
+      // Drag-and-drop hands a task to the account under the pointer. The serial
+      // comes from the card, never from the header selection, and the queue row
+      // keeps its own device + account snapshot, so switching accounts later
+      // cannot move or retarget what was already handed over.
+      const queueToAccount = useCallback((serial, taskId, count, options) => runAction('queue:' + serial, async () => {
+        const current = dataRef.current
+        if (!serial) throw new Error(tRef.current('toast.noDevice'))
+        if (!current.health?.features?.manual_queue) throw new Error(tRef.current('queue.unsupported'))
+        if (current.resourceErrors.queue) throw new Error(tRef.current('queue.unavailable'))
+        const device = (current.devices || []).find(item => item.serial === serial)
+        if (!device || device.enabled === false) throw new Error(tRef.current('task.disabledReason.noDevice'))
+        if (!device.online) throw new Error(tRef.current('queue.dropOffline'))
+        const task = taskById(current, taskId)
+        if (!isRunnable(task)) throw new Error(tRef.current('queue.dragEmpty'))
+        const body = { task_id: task.id }
+        if (count !== null && count !== undefined && count !== '') body.count = Number(count)
+        if (options && Object.keys(options).length) body.options = options
+        await postJSON(`/devices/${enc(serial)}/manual-queue`, body)
+        notify(tf(tRef.current, 'queue.dropped', { name: accountLabel(device) }))
+        await loadAll()
+        return true
       }), [loadAll, notify, runAction])
 
       const saveTaskDefaults = useCallback((taskId, assignedDevice, count, options) => runAction('save:' + taskId, async () => {
@@ -1290,7 +1493,7 @@ window.__ModuleLoader__.load({
         oasRuntimeCheck, oasRuntimeResult, exportResult,
         notify, refresh, loadAll, selectDevice,
         startBackend, stopBackend, restartBackend,
-        runTask, saveTaskDefaults, toggleTask,
+        runTask, changeQueue, queueToAccount, loadPlan, saveTaskDefaults, toggleTask,
         stopDevice, connectDevice, warmDevice, addDevice, deleteDevice, toggleDevice,
         previewSchedule, createSchedule, toggleSchedule, runSchedule, deleteSchedule,
         tickNow, warmAll, exportDiagnose, checkOasUpdate, previewOasUpdate, applyOasUpdate, rollbackOas,
@@ -1344,46 +1547,37 @@ window.__ModuleLoader__.load({
       const deviceChip = h('span', { className: 'onm-chip ' + (device ? (device.online ? 'ok' : 'warn') : '') },
         h(Dot, null), device ? (device.online ? t('status.deviceOn') : t('status.deviceOff')) : t('common.notSelected'))
 
-      const options = c.data.devices.length
-        ? c.data.devices.map((item) => h('option', { key: item.serial, value: item.serial },
-            (item.name || item.serial) + (item.online ? '' : ' · ' + t('common.offline'))))
+      const registered = c.data.devices.filter(item => item.enabled !== false || item.serial === device?.serial)
+      const options = registered.length
+        ? registered.map((item) => h('option', { key: item.serial, value: item.serial },
+            accountLabel(item) + (item.online ? '' : ' · ' + t('common.offline'))))
         : [h('option', { key: 'none', value: '' }, t('common.none'))]
 
       return h('header', { className: 'onm-head' },
         h('div', { className: 'onm-brand' },
           h('span', { className: 'onm-brand-mark', 'aria-hidden': true }, '京'),
-          h('div', null,
-            h('span', { className: 'onm-eyebrow' }, t('app.eyebrow')),
-            h('h1', { className: 'onm-title' }, t('app.title')),
-            h('p', { className: 'onm-subtitle' }, t('app.subtitle')),
-          ),
+          h('h1', { className: 'onm-title' }, t('app.title')),
         ),
         h('div', { className: 'onm-head-actions' },
           serviceChip,
           deviceChip,
-          h('label', { className: 'onm-select-wrap' },
-            h('span', { className: 'onm-sr' }, t('common.device')),
+          h('label', { className: 'onm-account-select' },
+            h('span', null, t('account.current')),
             h('select', {
               className: 'onm-select',
               value: device ? device.serial : '',
               onChange: (event) => c.selectDevice(event.target.value),
-              'aria-label': t('common.device'),
             }, options),
           ),
           h('button', {
             type: 'button', className: 'onm-btn ghost small',
             onClick: c.refresh, disabled: c.isBusy('refresh'),
           }, c.isBusy('refresh') ? t('common.loading') : t('actions.refresh')),
-          h('a', {
-            className: 'onm-btn ghost small',
-            href: safeConsoleHref(c.data.backend?.url),
-            target: '_blank', rel: 'noreferrer',
-          }, t('actions.openConsole') + ' ↗'),
         ),
       )
     }
 
-    const TABS = ['overview', 'tasks', 'plans', 'devices', 'diagnostics']
+    const TABS = ['overview', 'records', 'tasks', 'plans', 'devices', 'diagnostics']
 
     function TabBar(props) {
       return h('nav', { className: 'onm-tabs', 'aria-label': props.t('app.title') },
@@ -1393,6 +1587,954 @@ window.__ModuleLoader__.load({
           onClick: () => props.setTab(id),
           'aria-current': props.tab === id ? 'page' : undefined,
         }, props.t('tab.' + id))),
+      )
+    }
+
+    function recordStatus(item) {
+      const observed = item.observed
+      const done = observed?.done === true ? true : item.manual ?? observed?.done ?? null
+      const status = done === true ? 'done' : done === false ? 'pending'
+        : observed?.available === false ? 'unavailable' : 'unknown'
+      const source = item.manual != null && observed?.done !== true ? 'manual'
+        : observed?.source === 'oas' ? 'verified' : observed ? 'observed' : null
+      return { done, status, source }
+    }
+
+    const ACCOUNT_DOMAINS = {
+      overview: '概况', heroes: '式神', souls: '御魂', shards: '碎片',
+      realm_cards: '结界卡', presets: '预设检查', analysis: '御魂分析', story: '传记记录',
+      lineups: '本地阵容参考', changes: '资产变动',
+    }
+    const ACCOUNT_ANALYSIS = {
+      head_tail: '头尾脚', radar: '御魂雷达', growth: '成长评分',
+      embryos: '强化候选', speed: '一速预览', panel: 'PVE 面板',
+      exchange: '兑换模拟', virtual: '虚拟强化', enhance: '库存强化模拟', summon: '自定义召唤模拟',
+    }
+    const STAT_LABELS = {
+      speed: '速度', attack_flat: '攻击', defense_flat: '防御', hp_flat: '生命',
+      attack_rate: '攻击加成', defense_rate: '防御加成', hp_rate: '生命加成',
+      crit_rate: '暴击', crit_damage: '暴伤', effect_hit: '效果命中', effect_resist: '效果抵抗',
+      attack: '攻击', defense: '防御', hp: '生命',
+      critRate: '暴击', critDamage: '暴伤', effectHit: '效果命中', effectResist: '效果抵抗',
+    }
+    const CURRENCY_LABELS = {
+      action_point: '体力', coin: '金币', jade: '勾玉', mystery_amulet: '神秘的符咒',
+      broken_amulet: '破碎的符咒', ar_amulet: '现世符咒', honor: '荣誉', medal: '勋章',
+      contrib: '寮功勋', realm_raid_pass: '结界挑战券', foolery_pass: '百鬼夜行券',
+      skin_token: '皮肤券', auto_point: '樱饼', ofuda: '御札', gold_ofuda: '金御札',
+      scale: '大蛇鳞片', reverse_scale: '大蛇逆鳞', s_jade: '魂玉', sp_skin_token: 'SP 皮肤券',
+    }
+
+    function SummonSimulation() {
+      const [pool, setPool] = useState('')
+      const [count, setCount] = useState('10')
+      const [seed, setSeed] = useState('')
+      const [result, setResult] = useState(null)
+      const [error, setError] = useState('')
+      const [busy, setBusy] = useState(false)
+      async function simulate(event) {
+        event.preventDefault()
+        if (busy) return
+        setError('')
+        setResult(null)
+        setBusy(true)
+        try {
+          let entries
+          try { entries = JSON.parse(pool) }
+          catch { throw new Error('卡池必须是有效的 JSON 数组') }
+          if (!Array.isArray(entries)) throw new Error('卡池必须是有效的 JSON 数组')
+          setResult(await postJSON('/task-records/summoning-simulation', {
+            pool: entries, count: Number(count), seed: seed === '' ? null : Number(seed),
+          }))
+        } catch (error) { setError(error.message) }
+        finally { setBusy(false) }
+      }
+      return h('div', null,
+        h('p', { className: 'onm-card-desc' }, '按你填入的权重独立抽取。官方卡池与保底规则暂无数据。'),
+        h('form', { className: 'onm-form', onSubmit: simulate },
+          h(Field, { label: '卡池 JSON' }, h('textarea', { className: 'onm-input', rows: 4, required: true,
+            maxLength: 64000, value: pool, placeholder: '[{"name":"式神甲","weight":1},{"name":"式神乙","weight":9}]',
+            onChange: e => setPool(e.target.value) })),
+          h(Field, { label: '模拟次数' }, h('input', { className: 'onm-input', type: 'number', min: 1, max: 10000,
+            required: true, value: count, onChange: e => setCount(e.target.value) })),
+          h(Field, { label: '复现种子（可留空）' }, h('input', { className: 'onm-input', type: 'number', min: 0, max: 4294967295,
+            value: seed, onChange: e => setSeed(e.target.value) })),
+          h('button', { className: 'onm-btn primary small', type: 'submit', disabled: busy || !pool.trim() }, busy ? '模拟中…' : '模拟')),
+        error ? h('p', { className: 'onm-notice fail', role: 'alert' }, error) : null,
+        result ? h('div', null,
+          h('p', { className: 'onm-card-desc' }, `模拟 ${result.count} 次 · 复现种子 ${result.seed}`),
+          h('div', { className: 'onm-records-grid' }, result.items.map(item => h('article', { className: 'onm-record', key: item.name },
+            h('h3', null, item.name), h('p', { className: 'onm-row-sub' }, `抽中 ${item.count} 次 · 单抽权重概率 ${(100 * item.probability).toPrecision(4)}%`))))) : null)
+    }
+
+    function AccountAnalysis({ role, view }) {
+      const [kind, setKind] = useState('head_tail')
+      const [hero, setHero] = useState('')
+      const [setId, setSetId] = useState('')
+      const [speed, setSpeed] = useState('')
+      const [excluded, setExcluded] = useState(false)
+      const [slot, setSlot] = useState('1')
+      const [value, setValue] = useState(null)
+      const [error, setError] = useState('')
+      const [busy, setBusy] = useState(false)
+      const needsHero = ['speed', 'panel'].includes(kind)
+      const usesSet = ['radar', 'exchange', 'virtual'].includes(kind)
+      const needsSet = ['exchange', 'virtual'].includes(kind)
+      const identity = JSON.stringify([kind, hero, setId, speed, excluded, slot])
+      const data = value?.identity === identity ? value.result.data : null
+      const gearName = item => view.sets[item.setId] || item.setId || '御魂'
+      const chooseHero = hero || view.heroes[0]?.id || ''
+
+      async function calculate() {
+        setBusy(true)
+        setError('')
+        try {
+          const result = await postJSON('/task-records/analysis', {
+            kind, role, snapshot: view.account.snapshot, shikigami_id: chooseHero, set_id: setId,
+            exclude_equipped: excluded, slot: Number(slot),
+            target: kind === 'panel' && speed !== '' ? { speed: Number(speed) } : {},
+          })
+          setValue({ identity, result })
+        } catch (error) { setError(error.message) }
+        finally { setBusy(false) }
+      }
+
+      function detail(item, note) {
+        return h('div', { className: 'onm-row', key: item.soulKey ?? item.slot },
+          h('strong', null, gearName(item)), h('span', null, [item.slot && `${item.slot} 号位`, note].filter(Boolean).join(' · ')))
+      }
+
+      function display() {
+        if (!data) return null
+        if (kind === 'head_tail') return h('div', { className: 'onm-records-grid' },
+          [['头', 'heads', 'headCandidateCount'], ['尾', 'tails', 'tailCandidateCount'], ['脚', 'feet', 'footCandidateCount']]
+            .map(([label, key, total]) => h('article', { className: 'onm-record', key },
+              h('h3', null, label + ' · ' + data[total]),
+              (data[key] || []).map(item => detail(item, '速度 ' + item.speed)))))
+        if (kind === 'radar') return h('div', { className: 'onm-records-grid' },
+          [1, 2, 3, 4, 5, 6].map(slot => h('article', { className: 'onm-record', key: slot },
+            h('h3', null, slot + ' 号位'),
+            data.points.filter(point => point.slot === slot).map(point => h('div', { key: point.metricType, className: 'onm-record-detail' },
+              (STAT_LABELS[point.metricType] || point.metricType) + ' ' + point.value)))))
+        if (kind === 'speed') return h('div', null,
+          h('h3', null, data.speed == null ? '缺少满级御魂位置' : '预估速度 ' + Math.round(data.speed * 100) / 100),
+          data.pieces.map(item => detail(item, '+' + item.speed + ' 速度')))
+        if (kind === 'panel') return h('div', null,
+          h('p', null, '本地配装估算 · ' + ({ matched: '达到输入目标', closest: '最接近目标', insufficient: '御魂不足' }[data.status] || data.status)),
+          (data.solutions || []).map((solution, i) => h('details', { className: 'onm-details', key: i, open: i === 0 },
+            h('summary', null, '方案 ' + (i + 1)),
+            h('p', null, Object.entries(solution.panel || {}).map(([key, number]) => `${STAT_LABELS[key] || key} ${number}`).join(' · ')),
+            solution.souls.map(item => detail(item, item.mainAttrType ? STAT_LABELS[item.mainAttrType] : '')))))
+        if (['exchange', 'virtual', 'enhance'].includes(kind)) {
+          const items = data.results || data.souls || []
+          return h('div', null,
+            data.totalRolls == null ? null : h('p', null, `模拟强化 ${data.totalRolls} 手 · 预估金币 ${data.totalGold}`),
+            !items.length ? h('p', { className: 'onm-card-desc' }, '没有符合模拟条件的御魂') : null,
+            items.map(item => detail({ ...item, setId: item.setId ?? item.set_id },
+              `+${item.level}${item.standardScore != null ? ' · 成长评分 ' + item.standardScore : ''}`)))
+        }
+        const items = kind === 'growth' ? data.items : data.paths
+        return h('div', null, h('p', null, '候选 ' + (data.candidateCount ?? 0) + ' 件'),
+          (items || []).map(item => detail(item, kind === 'growth'
+            ? `成长评分 ${item.totalGrowthScore ?? '待确认'}` : `+${item.level} · 剩余强化 ${item.remainingHandCount ?? '待确认'} 手`)))
+      }
+
+      return h('section', { className: 'onm-card' },
+        h('div', { className: 'onm-form' },
+          h('select', { className: 'onm-select', 'aria-label': '分析方式', value: kind, onChange: e => { setKind(e.target.value); setError('') } },
+            Object.entries(ACCOUNT_ANALYSIS).map(([key, label]) => h('option', { key, value: key }, label))),
+          needsHero ? h('select', { className: 'onm-select', 'aria-label': '式神', value: chooseHero, onChange: e => setHero(e.target.value) },
+            view.heroes.map(item => h('option', { key: item.id, value: item.id }, item.name))) : null,
+          usesSet ? h('select', { className: 'onm-select', 'aria-label': '御魂套装', value: setId, onChange: e => setSetId(e.target.value) },
+            h('option', { value: '' }, needsSet ? '请选择套装' : '全部套装'),
+            Object.entries(view.sets).map(([id, label]) => h('option', { key: id, value: id }, label))) : null,
+          needsSet ? h('select', { className: 'onm-select', 'aria-label': '御魂位置', value: slot, onChange: e => setSlot(e.target.value) },
+            [1, 2, 3, 4, 5, 6].map(n => h('option', { key: n, value: n }, n + ' 号位'))) : null,
+          kind === 'panel' ? h('input', { className: 'onm-input', 'aria-label': '目标速度', placeholder: '目标速度', type: 'number',
+            min: 0, value: speed, onChange: e => setSpeed(e.target.value) }) : null,
+          needsHero ? h('label', { className: 'onm-hstack' },
+            h('input', { type: 'checkbox', checked: excluded, onChange: e => setExcluded(e.target.checked) }), '排除已装备') : null,
+          kind !== 'summon' ? h('button', { className: 'onm-btn primary small', disabled: busy || (needsHero && !chooseHero) || (needsSet && !setId), onClick: calculate }, busy ? '计算中…' : '计算') : null),
+        kind === 'summon' ? h(SummonSimulation) : null,
+        error && kind !== 'summon' ? h('p', { role: 'alert', className: 'onm-notice fail' }, error) : null,
+        data?.modelNote ? h('p', { className: 'onm-card-desc' }, data.modelNote) : null,
+        display())
+    }
+
+    function RealmReadStatus({ status }) {
+      return h('div', { className: 'onm-records-grid' },
+        [['own', '自己的结界卡'], ['foster', '寄养']].map(([key, title]) => {
+          const item = status?.[key]
+          return h('article', { className: 'onm-record', key },
+            h('h3', null, title),
+            h('p', { className: 'onm-row-sub' }, item == null ? '未读取' : item.active ? '读取时生效中' : '读取时未生效'),
+            item?.endsAt != null ? h('p', { className: 'onm-row-sub' }, '结束时间 ' + fmtTime(item.endsAt)) : null,
+            item?.expectedStamina != null ? h('p', { className: 'onm-row-sub' }, '预计体力 ' + item.expectedStamina) : null,
+            item?.expectedJade != null ? h('p', { className: 'onm-row-sub' }, '预计勾玉 ' + item.expectedJade) : null)
+        }))
+    }
+
+    const ASSET_CHANGE_FIELDS = {
+      level: '等级', star: '星级', awake: '觉醒', lock: '锁定', skills: '技能',
+      garbage: '弃置标记', main: '主属性', substats: '副属性', owner: '穿戴者',
+    }
+
+    function changeValue(value, key) {
+      if (value == null) return '未读取'
+      if (key === 'main' && typeof value === 'object') return (STAT_LABELS[value.type] || value.type) + ' ' + (value.value ?? '未读取')
+      if (key === 'owner' && typeof value === 'object') return value.name + ' · #' + String(value.instance).slice(-6)
+      if (key === 'substats') return value.map(item => [STAT_LABELS[item.type] || item.type, item.value,
+        item.enhancementCount != null && `强化 ${item.enhancementCount} 次`].filter(part => part != null && part !== false).join(' ')).join('、') || '无'
+      if (Array.isArray(value)) return value.join('、') || '无'
+      if (key === 'awake') return value ? '已觉醒' : '未觉醒'
+      if (typeof value === 'boolean') return value ? '是' : '否'
+      return String(value)
+    }
+
+    function AccountChangeCard({ row, kind }) {
+      return h('article', { className: 'onm-record' },
+        h('h3', null, kind === 'currencies' ? CURRENCY_LABELS[row.label] || row.label : row.label),
+        kind === 'currencies' ? h('p', { className: 'onm-row-sub' },
+          `${changeValue(row.before)} → ${changeValue(row.after)} · ${row.delta == null ? '无法比较' : (row.delta > 0 ? '+' : '') + row.delta}`)
+          : row.state !== 'changed' ? h('p', { className: 'onm-record-detail' },
+            row.state === 'appeared' ? '本次读取出现' : '本次读取未见')
+            : row.fields.map(field => h('p', { className: 'onm-row-sub', key: field.key },
+              (ASSET_CHANGE_FIELDS[field.key] || field.key) + ' · ' + changeValue(field.before, field.key)
+              + ' → ' + changeValue(field.after, field.key))))
+    }
+
+    function AccountAssets({ role, snapshot, revision }) {
+      const [domain, setDomain] = useState('overview')
+      const [offset, setOffset] = useState(0)
+      const [search, setSearch] = useState('')
+      const [changeKind, setChangeKind] = useState('currencies')
+      const [result, setResult] = useState(null)
+      const query = new URLSearchParams({ role, snapshot, domain: domain === 'analysis' ? 'overview' : domain, offset, search,
+        ...(domain === 'changes' ? { change_kind: changeKind } : {}) }).toString()
+      const current = result?.query === query && result.revision === revision ? result : null
+      const view = current?.view
+      const account = view?.account
+      useEffect(() => {
+        if (!role) return
+        let active = true
+        requestJSON(`${API}/task-records/assets?${query}`).then(
+          view => { if (active) setResult({ query, revision, view }) },
+          error => { if (active) setResult({ query, revision, error: error.message }) })
+        return () => { active = false }
+      }, [role, query, revision])
+      function asset(item) {
+        if (domain === 'changes') return h(AccountChangeCard, { key: item.id, row: item, kind: changeKind })
+        const isPreset = ['presets', 'lineups'].includes(domain)
+        const main = domain === 'souls' ? `${item.slot} 号位 · +${item.level}${item.owner ? ' · ' + item.owner : ''}`
+          : domain === 'heroes' ? `${item.star ?? '未知'} 星 · ${item.level ?? '未知'} 级 · ${item.awake == null ? '觉醒未知' : item.awake ? '已觉醒' : '未觉醒'}`
+            : isPreset ? ({ matched: '已核对装备', review: '待复核', unbound: '未绑定装备', unknown: '数据不足' }[item.status])
+              : domain === 'shards' ? item.count + ' 片' : domain === 'realm_cards' ? item.star + ' 星' : ''
+        return h('article', { className: 'onm-record', key: item.id },
+          h('h3', null, item.label || item.name), h('div', { className: 'onm-record-detail' }, main),
+          domain === 'souls' ? h('p', { className: 'onm-row-sub' },
+            (item.subAttributes || []).map(stat => `${STAT_LABELS[stat.type] || stat.type} ${stat.value}`).join(' · ')) : null,
+          domain === 'heroes' ? h('details', { className: 'onm-details' },
+            h('summary', null, '技能与当前穿戴'),
+            h('p', { className: 'onm-row-sub' }, item.skills == null ? '技能未读取' : item.skills.length
+              ? item.skills.map(skill => `技能 #${skill.id} · ${skill.level} 级`).join('、') : '这次读取没有技能条目'),
+            item.equipment?.length ? item.equipment.map(soul => h('p', { className: 'onm-row-sub', key: soul.id },
+              soul.set == null ? `御魂 #${soul.id} 详情未读取` : `${soul.slot} 号位 · ${soul.set} · +${soul.level}`))
+              : h('p', { className: 'onm-row-sub' }, item.equipment == null ? '穿戴未读取' : '没有穿戴御魂')) : null,
+          domain === 'story' || domain === 'realm_cards' ? h('details', { className: 'onm-details' },
+            h('summary', null, '读取详情'), h('pre', { className: 'onm-code' }, JSON.stringify(item.details))) : null,
+          domain === 'lineups' ? h('p', { className: 'onm-row-sub' }, (item.members || []).join(' · ')) : null,
+          isPreset ? [...(item.issues || []), ...(item.pool_issues || []),
+            ...(item.changed_souls?.length ? ['依赖御魂已变化'] : [])].map((message, i) => h('p', { className: 'onm-row-sub', key: i }, message)) : null)
+      }
+      return h('div', null,
+        h('div', { className: 'onm-form onm-records-controls', role: 'group', 'aria-label': '账号资产' },
+          Object.entries(ACCOUNT_DOMAINS).map(([key, label]) => h('button', { type: 'button', className: 'onm-btn small',
+            key, 'aria-pressed': domain === key, onClick: () => { setDomain(key); setOffset(0); setSearch('') } }, label))),
+        account ? h('p', { className: 'onm-card-desc' }, `读取于 ${fmtTime(account.captured)} · ${account.name}`) : null,
+        !role ? h('p', { className: 'onm-card-desc' }, '读取账号数据后可查看资产。')
+          : current?.error ? h('p', { className: 'onm-notice fail', role: 'alert' }, current.error)
+            : !current ? h('p', { role: 'status', className: 'onm-card-desc' }, '读取中…') : null,
+        view && domain === 'overview' ? h('div', { className: 'onm-records-grid' },
+          [['御魂', account.souls_count], ['式神', account.heroes_count], ['结界卡', account.realm_cards_count],
+            ...Object.entries(account.currencies).map(([key, value]) => [CURRENCY_LABELS[key] || key, value]),
+            ['寮活跃成员', view.guild?.activeMemberCount], ['斗技进度', view.pvp?.current],
+            ['斗技分', view.pvp_profile?.score], ['斗技最高分', view.pvp_profile?.highestScore],
+            ['斗技段位', view.pvp_profile?.stage], ['斗技世界排名', view.pvp_profile?.worldRank],
+            ...Object.entries(view.collections || {}).map(([key, value]) => [
+              { skin: '皮肤', frame: '头像框', loading: '插画' }[key] || key, value.owned + ' 已收集',
+            ])]
+            .map(([label, value]) => h('article', { className: 'onm-record', key: label },
+              h('h3', null, label), h('strong', null, value ?? '未读取')))) : null,
+        view && domain === 'realm_cards' ? h(RealmReadStatus, { status: view.realm_status }) : null,
+        domain === 'changes' ? h('div', { className: 'onm-form' },
+          h('select', { className: 'onm-select', 'aria-label': '资产对比类别', value: changeKind,
+            onChange: e => { setChangeKind(e.target.value); setOffset(0); setSearch('') } },
+          h('option', { value: 'currencies' }, '通货'), h('option', { value: 'heroes' }, '式神'),
+          h('option', { value: 'souls' }, '御魂')),
+          view?.before ? h('span', { className: 'onm-row-sub' },
+            `${fmtTime(view.before.captured)} → ${fmtTime(account.captured)}`) : null) : null,
+        view && domain === 'analysis' ? h(AccountAnalysis, { key: account.snapshot, role, view }) : null,
+        domain === 'lineups' ? h('p', { className: 'onm-card-desc' }, '按当前角色的持有情况核对 OAS 本地预设。战斗验收请查看任务记录。') : null,
+        role && (['souls', 'heroes', 'shards', 'realm_cards', 'lineups'].includes(domain)
+          || (domain === 'changes' && changeKind !== 'currencies'))
+          ? h('input', { type: 'search', className: 'onm-input', value: search,
+              'aria-label': '搜索资产', placeholder: '搜索', onChange: e => { setSearch(e.target.value); setOffset(0) } }) : null,
+        view && view.items ? h('div', null,
+          h('div', { className: 'onm-records-grid' }, view.items.map(asset)),
+          !view.items.length ? h('p', { className: 'onm-row-sub' }, view.available
+            ? domain === 'changes' ? '没有匹配的变动' : '暂无记录' : view.reason || '本次未读取到数据') : null,
+          view.total > 30 ? h('div', { className: 'onm-hstack' },
+            h('button', { type: 'button', className: 'onm-btn small', disabled: !offset, onClick: () => setOffset(offset - 30) }, '上一页'),
+            h('span', null, `${offset + 1}–${Math.min(offset + 30, view.total)} / ${view.total}`),
+            h('button', { type: 'button', className: 'onm-btn small', disabled: offset + 30 >= view.total, onClick: () => setOffset(offset + 30) }, '下一页')) : null) : null)
+    }
+
+    function ScoreRules({ standard }) {
+      const [offset, setOffset] = useState(0)
+      const [result, setResult] = useState(null)
+      useEffect(() => {
+        let active = true
+        requestJSON(`${API}/task-records/score-standards/${enc(standard)}?offset=${offset}`).then(
+          data => { if (active) setResult({ offset, data }) },
+          error => { if (active) setResult({ offset, error: error.message }) })
+        return () => { active = false }
+      }, [standard, offset])
+      const current = result?.offset === offset ? result : null
+      if (current?.error) return h('p', { role: 'alert' }, current.error)
+      if (!current) return h('p', { role: 'status' }, '读取规则中…')
+      return h('div', null,
+        current.data.items.map(rule => h('p', { className: 'onm-row-sub', key: rule.id },
+          h('strong', null, rule.name), rule.rawLabel ? ' · ' + rule.rawLabel : '')),
+        h('div', { className: 'onm-hstack' },
+          h('button', { className: 'onm-btn small', disabled: offset === 0, onClick: () => setOffset(offset - 20) }, '上一页'),
+          h('button', { className: 'onm-btn small', disabled: offset + 20 >= current.data.total, onClick: () => setOffset(offset + 20) }, '下一页')))
+    }
+
+    function ReferenceFileImport({ kind, onSaved }) {
+      const [upload, setUpload] = useState(null)
+      const [busy, setBusy] = useState(false)
+      const [message, setMessage] = useState('')
+      const writeBusy = useRef(false)
+      async function send(file, save) {
+        if (!file || writeBusy.current) return
+        writeBusy.current = true
+        setBusy(true)
+        setMessage('')
+        if (!save) setUpload(null)
+        try {
+          const result = await requestJSON(`${API}/task-records/reference-import/${kind}${save ? '' : '/preview'}`, {
+            method: 'POST', headers: { 'content-type': 'application/json' }, body: file,
+          })
+          if (save) {
+            setUpload(null)
+            setMessage(result.imported ? `已导入 ${result.imported} 条` : '这份资料已存在')
+            onSaved()
+          } else {
+            setUpload({ file, preview: result })
+          }
+        } catch (error) { setMessage(error.message) }
+        finally { writeBusy.current = false; setBusy(false) }
+      }
+      return h('div', { className: 'onm-details' },
+        h('label', null, {
+          scroll: '导入原版绘卷参考分摘要', lineup: '导入原版阵容目录', activities: '导入原版活动缓存',
+        }[kind],
+          h('input', { type: 'file', accept: '.json,application/json', disabled: busy,
+            onChange: event => {
+              const file = event.currentTarget.files?.[0]
+              event.currentTarget.value = ''
+              send(file, false)
+            } })),
+        upload ? h('div', { className: 'onm-hstack' },
+          h('span', null, [upload.preview.period, upload.preview.server,
+            upload.preview.checked_at && `缓存于 ${fmtTime(upload.preview.checked_at)}`, `${upload.preview.count} 项`,
+            ...(upload.preview.titles || [])].filter(Boolean).join(' · ')),
+          h('button', { className: 'onm-btn primary small', type: 'button', disabled: busy,
+            onClick: () => send(upload.file, true) }, '确认导入')) : null,
+        message || busy ? h('p', { role: 'status' }, busy ? '处理中…' : message) : null)
+    }
+
+    function useReferenceEntries(path, query, revision) {
+      const [result, setResult] = useState(null)
+      useEffect(() => {
+        let active = true
+        requestJSON(`${API}/task-records/${path}?${query}`).then(
+          view => { if (active) setResult({ query, revision, view }) },
+          error => { if (active) setResult({ query, revision, error: error.message }) })
+        return () => { active = false }
+      }, [path, query, revision])
+      return result?.query === query && result.revision === revision ? result : null
+    }
+
+    function LineupReferences({ role, snapshot }) {
+      const [search, setSearch] = useState('')
+      const [onlyOwned, setOnlyOwned] = useState(false)
+      const [offset, setOffset] = useState(0)
+      const [revision, setRevision] = useState(0)
+      const query = new URLSearchParams({ role, snapshot, search, only_owned: onlyOwned, offset }).toString()
+      const result = useReferenceEntries('lineup-references', query, revision)
+      const view = result?.view
+      return h('div', null,
+        h(ReferenceFileImport, { kind: 'lineup', onSaved: () => { setOffset(0); setRevision(value => value + 1) } }),
+        h('p', { className: 'onm-card-desc' }, '按已读取的库存核对阵容成员及数量。御魂和技能要求请看攻略。'),
+        h('div', { className: 'onm-form' },
+          h('input', { className: 'onm-input', type: 'search', 'aria-label': '搜索阵容资料', placeholder: '阵容或式神',
+            value: search, onChange: event => { setSearch(event.target.value); setOffset(0) } }),
+          h('label', { className: 'onm-hstack' },
+            h('input', { type: 'checkbox', checked: onlyOwned, disabled: !view?.has_inventory && !onlyOwned,
+              onChange: event => { setOnlyOwned(event.target.checked); setOffset(0) } }), '只看式神已齐')),
+        result?.error ? h('p', { role: 'alert', className: 'onm-notice fail' }, result.error) : null,
+        !result ? h('p', { role: 'status' }, '读取中…') : null,
+        view && !view.total ? h('p', { className: 'onm-card-desc' }, '暂无匹配阵容。') : null,
+        view ? h('div', { className: 'onm-records-grid' }, view.items.map(item => h('article', { className: 'onm-record', key: item.id },
+          h('h3', null, item.title),
+          h('p', { className: 'onm-record-detail' }, { matched: '式神已齐', missing: '缺少式神', unknown: '待核对' }[item.status]),
+          h('p', { className: 'onm-row-sub' }, item.compositionText),
+          item.notes ? h('details', { className: 'onm-details' }, h('summary', null, '阵容说明'),
+            h('p', { style: { whiteSpace: 'pre-wrap' } }, item.notes)) : null))) : null,
+        view?.total > 30 ? h('div', { className: 'onm-hstack' },
+          h('button', { className: 'onm-btn small', disabled: offset === 0, onClick: () => setOffset(offset - 30) }, '上一页'),
+          h('button', { className: 'onm-btn small', disabled: offset + 30 >= view.total, onClick: () => setOffset(offset + 30) }, '下一页')) : null)
+    }
+
+    function ScrollReferences() {
+      const [offset, setOffset] = useState(0)
+      const [revision, setRevision] = useState(0)
+      const [period, setPeriod] = useState('')
+      const [server, setServer] = useState('')
+      const query = new URLSearchParams({ period, server, offset }).toString()
+      const result = useReferenceEntries('scroll-references', query, revision)
+      const view = result?.view
+      function scrollPacket(row) {
+        const cards = row.scrolls.map(item => h('article', { className: 'onm-record', key: item.paintingId },
+          h('h3', null, `第 ${item.number} 卷 · ${item.title}`),
+          h('p', { className: 'onm-row-sub' }, `前 20 ${item.top20Score ?? '未知'} · 前 100 ${item.top100Score ?? '未知'}`),
+          h('p', { className: 'onm-row-sub' }, `进度 ${item.progress == null ? '未知' : item.progress + '%'} · 采样 ${fmtTime(item.capturedAt)}`)))
+        return h('details', { className: 'onm-details', key: row.id },
+          h('summary', null, [row.periodTitle || row.periodId, row.serverName || row.serverId,
+            row.complete ? '完整归档' : '阶段记录', `导入于 ${fmtTime(row.imported_at)}`].join(' · ')),
+          h('div', { className: 'onm-records-grid' }, cards))
+      }
+      return h('section', { className: 'onm-card' },
+        h('h3', { className: 'onm-card-title' }, '绘卷参考分'),
+        h('p', { className: 'onm-card-desc' }, '显示文件里的历史参考分和采样时间。'),
+        h(ReferenceFileImport, { kind: 'scroll', onSaved: () => { setOffset(0); setRevision(value => value + 1) } }),
+        h('div', { className: 'onm-form' },
+          h('input', { className: 'onm-input', 'aria-label': '绘卷期次 ID', placeholder: '期次 ID',
+            value: period, maxLength: 100, onChange: e => { setPeriod(e.target.value.trim()); setOffset(0) } }),
+          h('input', { className: 'onm-input', 'aria-label': '绘卷区服 ID', placeholder: '区服 ID',
+            value: server, maxLength: 15, onChange: e => { setServer(e.target.value.trim()); setOffset(0) } })),
+        result?.error ? h('p', { role: 'alert', className: 'onm-notice fail' }, result.error) : null,
+        !result ? h('p', { role: 'status' }, '读取中…') : null,
+        view && !view.total ? h('p', { className: 'onm-card-desc' }, '暂无匹配的参考分资料。') : null,
+        view?.items.map(scrollPacket),
+        view?.total > 10 ? h('div', { className: 'onm-hstack' },
+          h('button', { className: 'onm-btn small', disabled: offset === 0, onClick: () => setOffset(offset - 10) }, '上一页'),
+          h('button', { className: 'onm-btn small', disabled: offset + 10 >= view.total, onClick: () => setOffset(offset + 10) }, '下一页')) : null)
+    }
+
+    function AccountReference({ onScrollReminder, role, snapshot }) {
+      const [domain, setDomain] = useState('heroes')
+      const [search, setSearch] = useState('')
+      const [offset, setOffset] = useState(0)
+      const [server, setServer] = useState('')
+      const [standard, setStandard] = useState('')
+      const [revision, setRevision] = useState(0)
+      const [result, setResult] = useState(null)
+      const query = new URLSearchParams({ domain, search, offset, server }).toString()
+      const path = { heroes: 'catalog', soul_sets: 'catalog', activities: 'activities',
+        creators: 'creators', standards: 'score-standards' }[domain] || 'reference'
+      const pageSize = domain === 'activities' ? 20 : 30
+      const current = result?.query === query && result.revision === revision ? result : null
+      useEffect(() => {
+        if (domain === 'lineups') return
+        let active = true
+        requestJSON(`${API}/task-records/${path}?${query}`).then(
+          view => { if (active) setResult({ query, revision, view }) },
+          error => { if (active) setResult({ query, revision, error: error.message }) })
+        return () => { active = false }
+      }, [domain, path, query, revision])
+      function referenceCard(item) {
+        return h('article', { className: 'onm-record', key: item.id },
+          h('h3', null, item.name || item.title),
+          domain === 'heroes' || domain === 'soul_sets'
+            ? h('p', { className: 'onm-record-detail' }, [item.rarity, item.id].filter(Boolean).join(' · ')) : null,
+          item.panel ? h('p', { className: 'onm-row-sub' }, Object.entries(item.panel)
+            .map(([key, value]) => `${STAT_LABELS[key] || key} ${value}`).join(' · ')) : null,
+          item.answer ? h('p', { className: 'onm-record-detail' }, item.answer) : null,
+          domain === 'creators' ? h('div', null,
+            h('p', { className: 'onm-row-sub' }, item.tags.join(' · ')),
+            h('a', { href: item.profileUrl, target: '_blank', rel: 'noreferrer noopener' },
+              item.platform === 'bilibili' ? '打开 B 站主页' : '打开抖音主页')) : null,
+          domain === 'activities' ? h('div', null,
+            h('p', { className: 'onm-record-detail' }, [
+              item.server === 'test' ? '体验服' : '正式服',
+              { active: '进行中', upcoming: '未开始', exchange: '兑换中', ended: '已结束', unknown: '时间待确认' }[item.state],
+            ].join(' · ')),
+            item.startsAt ? h('p', { className: 'onm-row-sub' }, '开始 ' + fmtTime(item.startsAt)) : null,
+            item.endsAt ? h('p', { className: 'onm-row-sub' }, '截止 ' + fmtTime(item.endsAt)) : null,
+            item.exchangeEndsAt ? h('p', { className: 'onm-row-sub' }, '兑换截止 ' + fmtTime(item.exchangeEndsAt)) : null,
+            item.summary ? h('details', { className: 'onm-details' }, h('summary', null, '活动详情'),
+              h('p', { className: 'onm-row-sub', style: { whiteSpace: 'pre-wrap' } }, item.summary),
+              item.announcements.map(note => h('p', { className: 'onm-row-sub', key: note.id }, note.title))) : null,
+            onScrollReminder && item.title.includes('绘卷') ? h('button', { type: 'button', className: 'onm-btn small',
+              onClick: () => onScrollReminder(item.title) }, '记到绘卷助手') : null) : null,
+          domain === 'standards' ? h('div', null,
+            h('p', { className: 'onm-row-sub' }, `${item.version} · ${item.status === 'draft' ? '草案' : item.status} · ${item.rule_count} 条`),
+            h('p', { className: 'onm-row-sub' }, `阈值 ${item.thresholds.jadeScore} / ${item.thresholds.goldScore} / ${item.thresholds.rainbowScore}`),
+            h('button', { className: 'onm-btn small', type: 'button', 'aria-expanded': standard === item.id,
+              onClick: () => setStandard(standard === item.id ? '' : item.id) }, standard === item.id ? '收起规则' : '查看规则'),
+            standard === item.id ? h(ScoreRules, { key: item.id, standard: item.id }) : null) : null,
+          item.drops ? item.drops.map(drop => h('p', { className: 'onm-row-sub', key: drop.name },
+            [drop.name, ...drop.souls, drop.note].filter(Boolean).join(' · '))) : null,
+          item.clues?.length ? h('p', { className: 'onm-record-detail' }, item.clues.join(' · ')) : null,
+          item.locations?.length ? h('details', { className: 'onm-details' },
+            h('summary', null, `分布地点（${item.locations.length}/${item.total_locations}）`),
+            item.locations.map((entry, i) => h('p', { key: i, className: 'onm-row-sub' },
+              [entry.category, entry.stage, entry.position, entry.difficulty, entry.count + ' 个'].filter(Boolean).join(' · ')))) : null)
+      }
+      return h('section', { className: 'onm-card' },
+        h('div', { className: 'onm-form' },
+          h('select', { className: 'onm-select', 'aria-label': '资料类型', value: domain,
+            onChange: e => { setDomain(e.target.value); setOffset(0); setSearch('') } },
+            Object.entries({ heroes: '式神图鉴', soul_sets: '御魂套装', bounty: '悬赏封印', answers: '答题百科',
+              drops: '御魂掉落日历', activities: '活动日历', creators: '博主推荐', standards: '评分规则', lineups: '阵容资料' })
+              .map(([key, label]) => h('option', { key, value: key }, label))),
+          domain === 'activities' ? h('select', { className: 'onm-select', 'aria-label': '活动区服', value: server,
+            onChange: e => { setServer(e.target.value); setOffset(0) } },
+            h('option', { value: '' }, '全部区服'), h('option', { value: 'live' }, '正式服'), h('option', { value: 'test' }, '体验服')) : null,
+          !['drops', 'standards', 'lineups'].includes(domain) ? h('input', { className: 'onm-input', type: 'search', 'aria-label': '搜索资料',
+            placeholder: domain === 'bounty' ? '妖怪名称或线索' : domain === 'answers' ? '搜索题目或答案' : '搜索名称或编号',
+            value: search, onChange: e => { setSearch(e.target.value); setOffset(0) } }) : null),
+        current?.error ? h('p', { className: 'onm-notice fail' }, current.error) : null,
+        domain === 'lineups' ? h(LineupReferences, { key: role || 'unbound', role, snapshot }) : null,
+        domain === 'activities' ? h(ReferenceFileImport, { kind: 'activities',
+          onSaved: () => { setOffset(0); setRevision(value => value + 1) } }) : null,
+        !current && domain !== 'lineups' ? h('p', { role: 'status' }, '读取中…') : null,
+        current?.view ? h('div', null,
+          h('p', { className: 'onm-card-desc' }, `资料版本 ${String(current.view.version).slice(0, 32)} · ${current.view.total} 项`
+            + (current.view.checked_at ? ` · ${current.view.source === 'imported' ? '已导入' : '随包'}缓存于 ${fmtTime(current.view.checked_at)}` : '')),
+          domain === 'standards' ? h('p', { className: 'onm-card-desc' }, '内置规则供查阅。成长评分使用库存样本的本地模型。') : null,
+          h('div', { className: 'onm-records-grid' }, current.view.items.map(referenceCard)),
+          current.view.total > pageSize ? h('div', { className: 'onm-hstack' },
+            h('button', { className: 'onm-btn small', disabled: !offset, onClick: () => setOffset(offset - pageSize) }, '上一页'),
+            h('button', { className: 'onm-btn small', disabled: offset + pageSize >= current.view.total, onClick: () => setOffset(offset + pageSize) }, '下一页')) : null) : null)
+    }
+
+    function ScrollAssistant({ role, initialTitle }) {
+      const [draft, setDraft] = useState(() => ({
+        id: '', title: initialTitle || '', target: '', progress: '', remind_at: '', complete: false,
+      }))
+      const [items, setItems] = useState(null)
+      const [revision, setRevision] = useState(0)
+      const [busy, setBusy] = useState(false)
+      const [error, setError] = useState('')
+      const query = new URLSearchParams({ role }).toString()
+      useEffect(() => {
+        if (!role) return
+        let active = true
+        const load = () => requestJSON(`${API}/task-records/scroll-reminders?${query}`).then(
+          data => { if (active) setItems(data.items) },
+          failure => { if (active) setError(failure.message) })
+        load()
+        const timer = setInterval(load, 30000)
+        return () => { active = false; clearInterval(timer) }
+      }, [role, query, revision])
+      function edit(item = {}) {
+        setDraft({
+          id: item.id || '', title: item.title || '', target: item.target ?? '', progress: item.progress ?? '',
+          remind_at: item.remind_at ? new Date(Date.parse(item.remind_at) + 8 * 3600000).toISOString().slice(0, 16) : '',
+          complete: item.complete || false,
+        })
+      }
+      async function save(event) {
+        event.preventDefault()
+        if (busy || !role) return
+        setBusy(true)
+        setError('')
+        try {
+          await postJSON('/task-records/scroll-reminders', {
+            role, reminder_id: draft.id, title: draft.title, target: draft.target === '' ? null : Number(draft.target),
+            progress: draft.progress === '' ? null : Number(draft.progress),
+            remind_at: draft.remind_at ? draft.remind_at + ':00+08:00' : null, complete: draft.complete,
+          })
+          edit()
+          setRevision(value => value + 1)
+        } catch (failure) { setError(failure.message) }
+        finally { setBusy(false) }
+      }
+      async function remove(item) {
+        if (busy) return
+        setBusy(true)
+        setError('')
+        try {
+          await requestJSON(`${API}/task-records/scroll-reminders/${enc(item.id)}?${query}`, { method: 'DELETE' })
+          if (draft.id === item.id) edit()
+          setRevision(value => value + 1)
+        } catch (failure) { setError(failure.message) }
+        finally { setBusy(false) }
+      }
+      function field(label, key, attributes = {}) {
+        return h(Field, { label }, h('input', {
+          className: 'onm-input', value: draft[key], disabled: busy,
+          onChange: e => setDraft({ ...draft, [key]: e.target.value }), ...attributes,
+        }))
+      }
+      if (!role) return h('p', { className: 'onm-card-desc' }, '选择角色后可记录绘卷目标。')
+      return h('section', { className: 'onm-card' },
+        h('h3', { className: 'onm-card-title' }, '绘卷助手'),
+        h('p', { className: 'onm-card-desc' }, '贡献由你填写，到期提醒显示在这里。'),
+        h('form', { className: 'onm-form', onSubmit: save },
+          field('绘卷名称', 'title', { required: true, maxLength: 120 }),
+          field('目标贡献', 'target', { type: 'number', min: 1, max: 1000000000, step: 1 }),
+          field('已记录贡献', 'progress', { type: 'number', min: 0, max: 1000000000, step: 1 }),
+          field('提醒时间（北京时间）', 'remind_at', { type: 'datetime-local', step: 60 }),
+          draft.id ? h('label', { className: 'onm-hstack' },
+            h('input', { type: 'checkbox', checked: draft.complete, disabled: busy,
+              onChange: e => setDraft({ ...draft, complete: e.target.checked }) }), '已完成') : null,
+          h('button', { className: 'onm-btn primary small', type: 'submit', disabled: busy || !draft.title.trim() }, '保存'),
+          draft.id ? h('button', { className: 'onm-btn small', type: 'button', disabled: busy, onClick: () => edit() }, '取消编辑') : null),
+        error ? h('p', { className: 'onm-notice fail', role: 'alert' }, error) : null,
+        items?.length ? h('div', { className: 'onm-records-grid' },
+          items.map(item => h('article', { className: 'onm-record' + (item.complete ? ' done' : ''), key: item.id },
+            h('h3', null, item.title),
+            h('p', { className: 'onm-row-sub' }, `贡献 ${item.progress ?? '未填'} / ${item.target ?? '未填'}`),
+            item.remind_at ? h('p', { className: 'onm-row-sub' }, fmtTime(item.remind_at)) : null,
+            h('div', { className: 'onm-hstack' },
+              h(Badge, { tone: item.state === 'due' ? 'warn' : 'ok' },
+                { due: '提醒已到期', complete: '已完成', pending: '待跟进' }[item.state]),
+              h('button', { className: 'onm-btn small', type: 'button', disabled: busy, onClick: () => edit(item) }, '编辑'),
+              h('button', { className: 'onm-btn small', type: 'button', disabled: busy, onClick: () => remove(item) }, '删除')))))
+          : h('p', { className: 'onm-card-desc', role: 'status' }, items ? '这个角色还没有绘卷记录。' : '读取中…'))
+    }
+
+    function TaskRecords({ t, device, features, warmDevice, warming = false }) {
+      const [cycle, setCycle] = useState('daily')
+      const [role, setRole] = useState('')
+      const [snapshot, setSnapshot] = useState('')
+      const [revision, setRevision] = useState(0)
+      const [pane, setPane] = useState('records')
+      const [scrollTitle, setScrollTitle] = useState('')
+      const showRecords = pane === 'records'
+      const [result, setResult] = useState(null)
+      const [error, setError] = useState('')
+      const [upload, setUpload] = useState(null)
+      const [busy, setBusy] = useState(false)
+      const [notice, setNotice] = useState('')
+      const writeBusy = useRef(false)
+      const supportedDevice = canReadAccount(features, device?.serial) && device?.enabled !== false
+      const canCapture = supportedDevice && device.online
+      const params = new URLSearchParams({ cycle, role, snapshot })
+      if (device?.serial && !role) params.set('device', device.serial)
+      const query = params.toString()
+      const view = result?.query === query ? result.data : null
+      const loadError = result?.query === query ? result.error : null
+      const loading = result?.query !== query || result.revision !== revision
+      const boundRole = device ? view?.bindings?.[device.serial] : ''
+      const visibleRole = view?.role && (!device || [role, boundRole, view.device_role].includes(view.role)) ? view.role : ''
+      const group = visibleRole ? view?.groups[0] : null
+      const items = group?.items.filter(item => !group.hidden.includes(item.id)) || []
+      const completed = items.filter(item => recordStatus(item).done === true).length
+
+      async function bindCurrent() {
+        if (!visibleRole || !device || device.enabled === false || writeBusy.current) return
+        writeBusy.current = true
+        setBusy('binding')
+        setError('')
+        try {
+          await postJSON('/task-records/binding', { serial: device.serial, role: visibleRole })
+          setNotice('当前角色已绑定到 ' + (device.name || device.serial))
+          setRevision(value => value + 1)
+        } catch (error) { setError(error.message) }
+        finally { writeBusy.current = false; setBusy(false) }
+      }
+
+      useEffect(() => {
+        let current = true
+        requestJSON(`${API}/task-records?${query}`).then(
+          data => { if (current) setResult({ query, revision, data }) },
+          failure => {
+            if (current) setResult(previous => ({
+              query, revision, error: failure,
+              data: previous?.query === query ? previous.data : null,
+            }))
+          },
+        )
+        return () => { current = false }
+      }, [query, revision])
+
+      async function uploadSnapshot(file, preview) {
+        if (writeBusy.current) return
+        writeBusy.current = true
+        setBusy(true)
+        setError('')
+        setNotice('')
+        if (!preview) setUpload(null)
+        try {
+          const action = preview ? 'import' : 'preview'
+          const data = await requestJSON(`${API}/task-records/${action}`, {
+            method: 'POST', headers: { 'content-type': 'application/json' }, body: file,
+          })
+          if (preview) {
+            setRole(data.role)
+            setSnapshot(preview.id)
+            setUpload(null)
+            setNotice(t('records.imported'))
+            setRevision(value => value + 1)
+          } else {
+            setUpload({ file, preview: data })
+          }
+        } catch (failure) {
+          setError(failure.message)
+        } finally {
+          writeBusy.current = false
+          setBusy(false)
+        }
+      }
+
+      async function captureAccount() {
+        if (!canCapture || warming || writeBusy.current) return
+        writeBusy.current = true
+        setBusy('capture')
+        setError('')
+        setNotice('')
+        try {
+          const captured = await postJSON('/task-records/capture', { serial: device.serial })
+          setRole(captured.role)
+          setSnapshot('')
+          setRevision(value => value + 1)
+          setNotice(t('records.capturedNotice'))
+        } catch (failure) {
+          setError(failure.status === 404 ? t('records.captureUnsupported') : failure.message)
+        } finally {
+          writeBusy.current = false
+          setBusy(false)
+        }
+      }
+
+      return h('section', { className: 'onm-records', 'aria-label': t('tab.records') },
+        h('div', { className: 'onm-card onm-records-head' },
+          h('div', { className: 'onm-records-title' },
+            h('div', null,
+              h('h2', { className: 'onm-card-title' }, t('tab.records')),
+              group ? h('p', { className: 'onm-card-desc' }, [group.name, group.server, group.period].filter(Boolean).join(' · ')) : null),
+            h('div', { className: 'onm-hstack' },
+              h('button', { type: 'button', className: 'onm-btn small', disabled: loading || !!busy,
+                onClick: () => setRevision(value => value + 1) }, t('actions.refresh')),
+              supportedDevice && warmDevice ? h('button', { type: 'button', className: 'onm-btn small',
+                disabled: !!busy || warming, onClick: () => warmDevice(device.serial) },
+              t(warming ? 'common.loading' : 'actions.warm')) : null,
+              h('button', { type: 'button', className: 'onm-btn primary small', disabled: !canCapture || !!busy || warming,
+                title: canCapture ? device.name || device.serial : t('records.selectDevice'),
+                onClick: captureAccount }, t(busy === 'capture' ? 'records.capturing' : 'records.capture')))),
+          h('div', { className: 'onm-records-controls' },
+            h('div', { className: 'onm-records-switch', role: 'group', 'aria-label': t('tab.records') },
+              ['daily', 'weekly'].map(value => h('button', { key: value, type: 'button', className: 'onm-btn small',
+                'aria-pressed': showRecords && cycle === value, onClick: () => { setPane('records'); setCycle(value) } }, t('records.' + value))),
+              h('button', { type: 'button', className: 'onm-btn small', 'aria-pressed': pane === 'assets', onClick: () => setPane('assets') }, '账号资产'),
+              h('button', { type: 'button', className: 'onm-btn small', 'aria-pressed': pane === 'scroll',
+                onClick: () => { setScrollTitle(''); setPane('scroll') } }, '绘卷助手'),
+              h('button', { type: 'button', className: 'onm-btn small', 'aria-pressed': pane === 'reference', onClick: () => setPane('reference') }, '资料')),
+            view?.roles.length ? h('label', null, t('account.recordRole'), h('select', {
+              className: 'onm-select', value: visibleRole,
+              onChange: event => { setRole(event.target.value); setSnapshot('') },
+            }, !visibleRole ? h('option', { value: '' }, t('account.recordRole')) : null,
+            view.roles.map(item => h('option', { key: item.role, value: item.role }, [item.name, item.server].filter(Boolean).join(' · '))))) : null,
+            visibleRole && view?.snapshots.length ? h('label', null, t('records.snapshot'), h('select', {
+              className: 'onm-select', value: snapshot, onChange: event => setSnapshot(event.target.value),
+            }, h('option', { value: '' }, t('records.current')),
+            view.snapshots.map(item => h('option', { key: item.id, value: item.id }, fmtTime(item.captured))))) : null,
+            visibleRole && device && device.enabled !== false ? h('button', {
+              className: 'onm-btn small', type: 'button',
+              disabled: !!busy || view.bindings?.[device.serial] === view.role, onClick: bindCurrent,
+            }, view.bindings?.[device.serial] === view.role ? '已绑定当前账号' : '绑定到当前账号') : null),
+          view && device && !boundRole ? h('p', { className: 'onm-row-sub' },
+            t(view.device_role ? 'account.bindingAvailable' : 'account.bindingHint')) : null,
+          boundRole && visibleRole && visibleRole !== boundRole ? h('p', { className: 'onm-row-sub' },
+            t(visibleRole === view.device_role ? 'account.bindingChanged' : 'account.otherRecord')) : null,
+          group && showRecords ? h('div', { className: 'onm-records-progress' },
+            h('div', { className: 'onm-records-title' },
+              h('strong', null, tf(t, 'records.summary', { done: completed, total: items.length })),
+              h('span', null, group.captured ? tf(t, 'records.captured', { time: fmtTime(group.captured) }) : t('records.noCapture'))),
+            items.length ? h('progress', { value: completed, max: items.length, 'aria-label': t('records.done') }) : null) : null),
+        loading ? h('p', { className: 'onm-card-desc', role: 'status' }, t('common.loading')) : null,
+        busy === 'capture' ? h('p', { className: 'onm-card-desc', role: 'status' }, t('records.capturing')) : null,
+        error ? h('p', { className: 'onm-notice fail', role: 'alert' }, error) : null,
+        notice ? h('p', { className: 'onm-card-desc', role: 'status' }, notice) : null,
+        loadError ? h('div', { className: 'onm-notice fail', role: 'alert' },
+          loadError.status === 404 ? t('records.unsupported') : loadError.message) : null,
+        showRecords && view && !group && !device ? h('div', { className: 'onm-card onm-empty' }, t('records.empty')) : null,
+        showRecords && group && !items.length ? h('p', { className: 'onm-card-desc' }, t('records.hidden')) : null,
+        pane === 'assets' && visibleRole ? h(AccountAssets, { key: visibleRole, role: visibleRole, snapshot, revision }) : null,
+        pane === 'reference' ? h(AccountReference, {
+          role: visibleRole, snapshot,
+          onScrollReminder: visibleRole ? title => { setScrollTitle(title); setPane('scroll') } : null,
+        }) : null,
+        pane === 'scroll' && visibleRole ? h(ScrollAssistant, { key: visibleRole, role: visibleRole, initialTitle: scrollTitle }) : null,
+        pane === 'scroll' ? h(ScrollReferences) : null,
+        showRecords && items.length ? h('div', { className: 'onm-records-grid', 'data-cycle': cycle }, items.map(item => {
+          const { status, source } = recordStatus(item)
+          const count = item.observed?.current != null && item.observed?.target != null
+            ? `${item.observed.current}/${item.observed.target}` : ''
+          return h('article', { className: `onm-record ${status}`, key: item.id },
+            h('h3', null, item.name),
+            h('div', { className: 'onm-record-detail' },
+              h('span', { className: 'onm-record-status' }, t('records.' + status)),
+              count ? h('span', null, count) : null,
+              source ? h('span', null, t('records.' + source)) : null))
+        })) : null,
+        !loadError || loadError.status !== 404 ? h('details', { className: 'onm-card onm-details' },
+          h('summary', null, t('records.import')),
+          h('input', { type: 'file', accept: '.json,application/json', 'aria-label': t('records.file'), disabled: busy,
+            onChange: event => {
+              const file = event.currentTarget.files?.[0]
+              event.currentTarget.value = ''
+              if (file) uploadSnapshot(file)
+            } }),
+          busy === true ? h('p', { role: 'status' }, t('common.loading')) : null,
+          upload ? h('div', { className: 'onm-records-preview' },
+            h('p', null, [upload.preview.name, upload.preview.server, fmtTime(upload.preview.captured)].filter(Boolean).join(' · ')),
+            h('button', { className: 'onm-btn primary small', type: 'button', disabled: busy,
+              onClick: () => uploadSnapshot(upload.file, upload.preview) }, t('records.confirm'))) : null) : null)
+    }
+
+    function AccountCards({ t, c, dnd }) {
+      const { data } = c
+      const devices = data.devices.filter(item => item.enabled !== false)
+      if (c.offline || devices.length < 2) return null
+      const jobs = executionRows(c).filter(isActiveExecution)
+      const handing = Boolean(dnd && dnd.active)
+      return h('section', { className: 'onm-accounts', 'aria-label': t('account.list') },
+        h('h2', { className: 'onm-card-title' }, t('account.list')),
+        h('div', { className: 'onm-account-grid' + (handing ? ' handing' : '') }, devices.map(device => {
+          const selected = device.serial === data.device
+          const active = jobs.find(job => job.device === device.serial)
+          const next = data.schedules.filter(item => item.enabled && item.next_run && scheduleTarget(data, item) === device.serial)
+            .sort((left, right) => left.next_run - right.next_run)[0]
+          const waiting = data.queue?.items.filter(item => item.device === device.serial && ['queued', 'dispatching'].includes(item.state)).length
+          const paused = data.queue?.paused.includes(device.serial)
+          const hovered = handing && dnd.target === device.serial
+          const offline = !device.online
+          const handlers = !dnd ? null : {
+            onDragEnter: (event) => { if (offline) return; event.preventDefault(); dnd.onEnter(device.serial) },
+            onDragOver: (event) => {
+              if (offline) return
+              event.preventDefault()
+              if (event.dataTransfer) event.dataTransfer.dropEffect = 'copy'
+              if (dnd.target !== device.serial) dnd.onEnter(device.serial)
+            },
+            onDragLeave: (event) => {
+              // Moving across the card's own children must not clear the highlight.
+              if (event.currentTarget && event.relatedTarget && event.currentTarget.contains(event.relatedTarget)) return
+              dnd.onLeave(device.serial)
+            },
+            onDrop: (event) => {
+              event.preventDefault()
+              const carried = event.dataTransfer && typeof event.dataTransfer.getData === 'function'
+                ? event.dataTransfer.getData('text/plain') : ''
+              dnd.onDrop(device.serial, carried || dnd.taskId || '')
+            },
+          }
+          const tones = [selected ? 'selected' : '', handing ? (offline ? 'drop-blocked' : 'drop-ready') : '',
+            hovered ? 'drop-hover' : ''].filter(Boolean).join(' ')
+          return h('button', Object.assign({
+            className: 'onm-account-card' + (tones ? ' ' + tones : ''), key: device.serial,
+            type: 'button', 'aria-pressed': selected, onClick: () => c.selectDevice(device.serial),
+          }, handlers || {}),
+            h('span', { className: 'onm-account-card-head' }, h('strong', null, accountLabel(device)),
+              selected ? h('span', { className: 'onm-account-selected' }, t('account.selected')) : null),
+            hovered ? h('span', { className: 'onm-account-drop' },
+              tf(t, 'queue.dropHint', { name: accountLabel(device) }))
+              : handing && offline ? h('span', { className: 'onm-account-drop muted' }, t('queue.dropOffline')) : null,
+            h('span', null, active ? `${t('execution.' + active.state)} · ${taskName(data, active.task_id, t)}`
+              : t(device.online ? 'account.idle' : 'status.deviceOff')),
+            waiting || paused ? h('span', null, [tf(t, 'account.waiting', { count: waiting || 0 }),
+              paused ? t('queue.paused') : ''].filter(Boolean).join(' · ')) : null,
+            h('span', null, next ? tf(t, 'account.next', { time: fmtTime(next.next_run), task: next.task_name || taskName(data, next.task_id, t) })
+              : t('account.noNext')))
+        })))
+    }
+
+    /**
+     * The whole task library for the drag column, filtered by keyword and
+     * ordered by usage. Non-runnable tasks stay listed but cannot be dragged.
+     */
+    function handoverTasks(data, query = '') {
+      const search = String(query || '').trim().toLowerCase()
+      return (data.catalog || [])
+        .filter((task) => !search || [task.name, task.id, task.note, task.source]
+          .some((value) => String(value || '').toLowerCase().includes(search)))
+        .sort(taskSort(data))
+    }
+
+    function AccountWorkbench({ t, c, onOpenTask }) {
+      const data = c.data
+      const devices = (data.devices || []).filter(item => item.enabled !== false)
+      const [carried, setCarried] = useState('')
+      const [target, setTarget] = useState('')
+      const [query, setQuery] = useState('')
+      const ready = !c.offline && Boolean(data.health?.features?.manual_queue) && devices.length >= 2
+      if (!ready) return h(AccountCards, { t, c })
+      const tasks = handoverTasks(data, query)
+      const clear = () => { setCarried(''); setTarget('') }
+      const drop = (serial, taskId) => {
+        const task = taskById(data, taskId || carried)
+        clear()
+        if (!task) return
+        c.queueToAccount(serial, task.id,
+          task.count?.supported ? (task.count.value ?? task.count.default) : undefined, taskDefaults(task))
+      }
+      return h('div', { className: 'onm-workbench' + (carried ? ' handing' : '') },
+        h('section', { className: 'onm-card onm-handover', 'aria-label': t('queue.dragTitle') },
+          h('h2', { className: 'onm-card-title' }, t('queue.dragTitle')),
+          h('input', {
+            className: 'onm-input onm-handover-search', type: 'search', value: query,
+            placeholder: t('queue.search'), 'aria-label': t('queue.search'),
+            onChange: (event) => setQuery(event.target.value),
+          }),
+          h('p', { className: 'onm-card-desc' }, tf(t, 'queue.dragCount', { n: tasks.length })),
+          tasks.length
+            ? h('ul', { className: 'onm-handover-list' }, tasks.map(task => {
+                const label = task.name || task.id
+                const runnable = isRunnable(task)
+                const used = usageCount(data, task.id)
+                const meta = [cycleLabel(t, task.cycle), used ? tf(t, 'queue.used', { n: used }) : '']
+                  .filter(Boolean).join(' · ')
+                return h('li', { key: task.id },
+                  h('div', {
+                    className: 'onm-handover-item' + (runnable ? '' : ' off'),
+                    role: 'button', tabIndex: 0, draggable: runnable,
+                    'aria-disabled': runnable ? undefined : 'true',
+                    'aria-label': tf(t, 'queue.dragLabel', { task: label }),
+                    title: runnable ? t('queue.dragHint') : taskState(t, task).label,
+                    onDragStart: runnable ? (event) => {
+                      if (event.dataTransfer) {
+                        event.dataTransfer.setData('text/plain', task.id)
+                        event.dataTransfer.effectAllowed = 'copy'
+                      }
+                      setCarried(task.id)
+                    } : undefined,
+                    onDragEnd: clear,
+                    // Clicking opens the task sheet, which still carries the
+                    // account picker — the keyboard/touch equivalent of a drop.
+                    onClick: () => onOpenTask(task.id),
+                    onKeyDown: (event) => {
+                      if (event.key !== 'Enter' && event.key !== ' ') return
+                      event.preventDefault()
+                      onOpenTask(task.id)
+                    },
+                  },
+                    h('strong', null, label),
+                    h('span', { className: 'onm-handover-meta' }, meta)))
+              }))
+            : h('p', { className: 'onm-card-desc' }, t('queue.dragEmpty')),
+          h('p', { className: 'onm-card-desc onm-handover-note' }, t('queue.dragHint'))),
+        h(AccountCards, { t, c, dnd: {
+          active: Boolean(carried), taskId: carried, target,
+          onEnter: setTarget,
+          onLeave: (serial) => setTarget(prev => (prev === serial ? '' : prev)),
+          onDrop: drop,
+        } }),
       )
     }
 
@@ -1409,12 +2551,15 @@ window.__ModuleLoader__.load({
       const runtimeInstalling = runtime.installing === true
       const device = currentDevice(data)
       const online = !!(device && device.online)
+      // The plan belongs to the account currently selected in the header.
+      const plan = data.plan && Array.isArray(data.plan.steps) && data.plan.serial === (device ? device.serial : '')
+        ? data.plan : null
       const run = device ? data.running[device.serial] : null
       const runnable = (data.catalog || []).filter(isRunnable)
       const oasTasks = (data.catalog || []).filter((item) => String(item.source || '').indexOf('OAS:') === 0)
       const nextSchedule = (data.schedules || [])
-        .filter((item) => item.enabled && item.next_run_str)
-        .sort((left, right) => String(left.next_run_str).localeCompare(String(right.next_run_str)))[0]
+        .filter((item) => item.enabled && item.next_run && scheduleTarget(data, item) === device?.serial)
+        .sort((left, right) => left.next_run - right.next_run)[0]
       const quickIds = ['courtyard_affairs', 'kekkai_foster', 'bounty', 'daily_gift', 'hyakki', 'guild_collective']
       let quick = quickIds.map((id) => taskById(data, id)).filter(Boolean).filter(isRunnable).slice(0, 4)
       if (quick.length < 4) {
@@ -1476,7 +2621,7 @@ window.__ModuleLoader__.load({
         heroActions.push(h('button', {
           key: 'oneclick', type: 'button', className: 'onm-btn primary',
           onClick: () => props.onOpenTask('daily_oneclick'),
-          disabled: !online || !!run,
+          disabled: !online,
         }, t('overview.oneclick')))
         heroActions.push(h('button', {
           key: 'tasks', type: 'button', className: 'onm-btn ghost',
@@ -1555,26 +2700,47 @@ window.__ModuleLoader__.load({
           h('section', { className: 'onm-card' },
             h('div', { className: 'onm-card-head' },
               h('div', null,
-                h('h2', { className: 'onm-card-title' }, t('overview.sequence')),
-                h('p', { className: 'onm-card-desc' }, t('overview.oneclick')),
+                h('h2', { className: 'onm-card-title' }, plan ? t('plan.title') : t('overview.sequence')),
+                h('p', { className: 'onm-card-desc' }, plan ? t('plan.hint') : t('overview.oneclick')),
               ),
+              plan ? h('button', { type: 'button', className: 'onm-btn small',
+                onClick: () => props.onOpenTask('daily_oneclick') }, t('actions.run')) : null,
             ),
-            (data.oneclick && data.oneclick.sequence ? data.oneclick.sequence.slice(0, 6) : []).map((id, index) => {
+            plan && plan.mismatch ? h('div', { className: 'onm-notice fail', role: 'alert' },
+              tf(t, 'plan.mismatch', { observed: plan.observed_role || '—', bound: plan.bound_role || '—' })) : null,
+            plan && !plan.mismatch && plan.counts
+              ? h('p', { className: 'onm-row-sub' },
+                  tf(t, 'plan.counts', {
+                    run: plan.counts.run || 0, skipped: plan.counts.skipped || 0,
+                  }))
+              : null,
+            plan && plan.role_state === 'unknown'
+              ? h('p', { className: 'onm-row-sub' }, t('plan.noRole')) : null,
+            h('div', { className: 'onm-plan-list' },
+              (plan ? plan.steps.map(step => step.task_id) : (data.oneclick && data.oneclick.sequence ? data.oneclick.sequence.slice(0, 6) : []))
+                .map((id, index) => {
               const task = taskById(data, id)
-              const frozen = (data.oneclick.frozen || []).indexOf(id) !== -1 || (task && task.entry_state === 'frozen')
+              const step = plan ? plan.steps.find(item => item.task_id === id) : null
+              const frozen = (data.oneclick?.frozen || []).indexOf(id) !== -1 || (task && task.entry_state === 'frozen')
               const off = task && task.enabled === false
-              const sundayOnly = (data.oneclick.sunday_only || []).indexOf(id) !== -1 && new Date().getDay() !== 0
-              const label = frozen ? t('task.frozen') : off ? t('task.disabled') : sundayOnly ? t('overview.sunday') : t('kind.must_do')
+              const sundayOnly = (data.oneclick?.sunday_only || []).indexOf(id) !== -1 && new Date().getDay() !== 0
+              const planned = step ? step.bucket : ''
+              const label = planned === 'skipped' ? t('plan.skipped')
+                : planned === 'done' ? t('plan.done')
+                  : planned === 'review' ? t('plan.review')
+                    : planned === 'run' ? t('plan.run')
+                      : frozen ? t('task.frozen') : off ? t('task.disabled') : sundayOnly ? t('overview.sunday') : t('kind.must_do')
+              const tone = planned === 'skipped' ? '' : planned === 'review' ? 'warn' : planned === 'run' ? 'info' : frozen || off ? '' : 'ok'
               return h('div', { key: id, className: 'onm-row' },
                 h('div', { className: 'onm-row-main' },
                   h('div', { className: 'onm-row-title' }, String(index + 1).padStart(2, '0') + ' · ' + taskName(data, id, t)),
-                  h('div', { className: 'onm-row-sub' }, id),
+                  h('div', { className: 'onm-row-sub' }, step ? step.reason : id),
                 ),
-                h(Badge, { tone: frozen || off ? '' : 'ok' }, label),
+                h(Badge, { tone }, label),
               )
-            }).concat(data.oneclick && data.oneclick.sequence && data.oneclick.sequence.length
+            }).concat((plan ? plan.steps.length : (data.oneclick && data.oneclick.sequence ? data.oneclick.sequence.length : 0))
               ? []
-              : [h(Empty, { key: 'empty', t }, t('common.empty'))]),
+              : [h(Empty, { key: 'empty', t }, t('common.empty'))])),
           ),
         ),
       ]
@@ -1695,8 +2861,7 @@ window.__ModuleLoader__.load({
         if (['daily', 'weekly', 'event'].includes(filter) && task.cycle !== filter) return false
         return !query || [task.name, task.id, task.note, task.source]
           .some((value) => String(value || '').toLowerCase().includes(query))
-      }).sort((a, b) => Number(!isRunnable(a)) - Number(!isRunnable(b))
-        || (a.order ?? 100) - (b.order ?? 100) || String(a.name).localeCompare(String(b.name)))
+      }).sort(taskSort(c.data))
       const updateFilter = (patch) => props.onDraft({ ...patch, visible: 24 })
       return [
         h('div', { key: 'head' },
@@ -1717,9 +2882,11 @@ window.__ModuleLoader__.load({
           ? h('div', { key: 'error', className: 'onm-notice fail' }, t('data.catalogFailed'),
               h('button', { className: 'onm-btn small', onClick: c.refresh }, t('actions.retry')))
           : h('div', { key: 'list', className: 'onm-task-list' }, list.slice(0, visible).map((task) => {
-              const serial = taskTarget(c.data, task)
+              const serial = manualTarget(c.data, task)
               const device = c.data.devices.find((item) => item.serial === serial)
-              const reason = taskRunReason(c, task, t, serial)
+              const queue = shouldQueue(c, serial)
+              const reason = taskRunReason(c, task, t, serial, queue)
+              const action = t(queue ? 'queue.add' : 'actions.run')
               const state = taskState(t, task)
               const summary = [device?.name || serial || t('common.notSelected')]
               if (task.count?.supported) summary.push((task.count.value ?? task.count.default) + ' ' + t('common.count'))
@@ -1739,24 +2906,147 @@ window.__ModuleLoader__.load({
                     'aria-label': (task.name || task.id) + ' · ' + t('actions.settings') }, t('actions.settings')),
                   h('button', { type: 'button', className: 'onm-btn primary small', disabled: !!reason,
                     title: reason || summary.join(' · '),
-                    'aria-label': (task.name || task.id) + ' · ' + t('actions.run'),
+                    'aria-label': (task.name || task.id) + ' · ' + action,
                     onClick: () => c.runTask(task.id, serial,
-                      task.count?.supported ? (task.count.value ?? task.count.default) : undefined, taskDefaults(task)),
-                  }, t('actions.run'))))
+                      task.count?.supported ? (task.count.value ?? task.count.default) : undefined, taskDefaults(task), false, queue),
+                  }, action)))
             }), !list.length ? h('div', { className: 'onm-empty' }, t('tasks.noMatch')) : null),
         visible < list.length ? h('button', { key: 'more', type: 'button', className: 'onm-btn small',
           onClick: () => props.onDraft({ visible: visible + 24 }) }, t('actions.more')) : null,
       ]
     }
 
-    function ExecutionPanel({ t, c, onOpenTask }) {
-      const rows = executionRows(c)
+    function ExecutionReport({ recap }) {
+      const [details, setDetails] = useState(null)
+      const [error, setError] = useState('')
+      const [loading, setLoading] = useState(false)
+      async function load() {
+        setLoading(true)
+        setError('')
+        try { setDetails(await requestJSON(`${API}/run-reports/${enc(recap.id)}`)) }
+        catch (error) { setError(error.message) }
+        finally { setLoading(false) }
+      }
+      function download() {
+        const url = URL.createObjectURL(new Blob([JSON.stringify(details, null, 2)], { type: 'application/json' }))
+        const link = document.createElement('a')
+        link.href = url
+        link.download = `oas-${recap.id}.json`
+        link.click()
+        setTimeout(() => URL.revokeObjectURL(url), 1000)
+      }
+      return h('div', { className: 'onm-details' },
+        h('p', { className: 'onm-row-sub' }, recap.summary),
+        !details ? h('button', { type: 'button', className: 'onm-btn small', disabled: loading, onClick: load },
+          loading ? '读取中…' : '查看逐轮证据') : h('div', null,
+          h('button', { type: 'button', className: 'onm-btn small', onClick: download }, '导出执行记录'),
+          h('pre', { className: 'onm-code' }, JSON.stringify(details, null, 2))),
+        error ? h('p', { className: 'onm-notice fail', role: 'alert' }, error) : null)
+    }
+
+    function ReportHistory({ t, c }) {
+      const [open, setOpen] = useState(false)
+      const [all, setAll] = useState(false)
+      const [revision, setRevision] = useState(0)
+      const [result, setResult] = useState(null)
+      const device = all ? '' : currentDevice(c.data)?.serial || ''
+      const query = new URLSearchParams({ device }).toString()
+      useEffect(() => {
+        if (!open) return
+        let active = true
+        requestJSON(`${API}/run-reports?${query}`).then(
+          data => { if (active) setResult({ query, revision, items: data.items }) },
+          error => { if (active) setResult({ query, revision, error: error.message }) })
+        return () => { active = false }
+      }, [open, query, revision])
+      const current = result?.query === query && result.revision === revision ? result : null
+      return h('details', { className: 'onm-result-history', onToggle: e => setOpen(e.currentTarget.open) },
+        h('summary', null, '已保存的执行复盘'),
+        open ? h('div', null,
+          h('div', { className: 'onm-hstack' },
+            h('label', { className: 'onm-hstack' },
+              h('input', { type: 'checkbox', checked: all, onChange: e => setAll(e.target.checked) }), '全部设备'),
+            h('button', { className: 'onm-btn small', type: 'button', onClick: () => setRevision(value => value + 1) }, '刷新')),
+          current?.error ? h('p', { role: 'alert' }, current.error) : null,
+          !current ? h('p', { role: 'status' }, '读取中…') : null,
+          current?.items?.length === 0 ? h('p', { className: 'onm-row-sub' }, '暂无已保存的复盘。') : null,
+          current?.items?.map(recap => h('article', { className: 'onm-execution', key: recap.id },
+            h('strong', null, taskName(c.data, recap.task, t)),
+            h('p', { className: 'onm-row-sub' }, [recap.device, fmtTime(recap.started_at), !recap.ended_at && '结束未确认'].filter(Boolean).join(' · ')),
+            h(ExecutionReport, { recap })))) : null)
+    }
+
+    function QueuePanel({ t, c, showEmpty }) {
+      const device = currentDevice(c.data)
+      if (!c.data.health?.features?.manual_queue || !device) return null
+      const serial = device.serial
+      const queue = c.data.queue
+      const paused = queue?.paused.includes(serial)
+      const items = (queue?.items || []).filter(item => item.device === serial)
+      const waiting = items.filter(item => item.state === 'queued')
+      const dispatching = items.find(item => item.state === 'dispatching')
+      const issue = [...items].reverse().find(item => item.state === 'interrupted' ||
+        (item.state === 'failed' && !item.execution_id))
+      if (!showEmpty && !paused && !waiting.length && !dispatching && !issue) return null
+      const unavailable = !queue || !!c.data.resourceErrors.queue
+      const busy = c.isBusy('queue:' + serial) || unavailable || c.offline
+
+      return h('section', { className: 'onm-card onm-queue', 'aria-label': t('queue.title') },
+        h('div', { className: 'onm-row' },
+          h('div', { className: 'onm-row-main' },
+            h('h2', { className: 'onm-card-title' }, t('queue.title')),
+            h('p', { className: 'onm-row-sub' }, [device.name || serial, paused ? t('queue.paused') : '',
+              unavailable ? t('queue.unavailable') : waiting.length ? tf(t, 'queue.waiting', { count: waiting.length }) : t('queue.empty')].filter(Boolean).join(' · '))),
+          h('button', { type: 'button', className: 'onm-btn small', disabled: busy,
+            onClick: () => c.changeQueue(serial, paused ? 'resume' : 'pause') }, t(paused ? 'queue.resume' : 'queue.pause'))),
+        dispatching ? h('p', { className: 'onm-row-sub' }, taskName(c.data, dispatching.request.task_id, t) + ' · ' + t('queue.dispatching')) : null,
+        waiting.length ? h('ol', { className: 'onm-queue-list' }, waiting.map((item, index) => {
+          const label = taskName(c.data, item.request.task_id, t)
+          const details = [item.request.count ? `${item.request.count} ${t('common.count')}` : '', item.message].filter(Boolean).join(' · ')
+          return h('li', { key: item.id, className: 'onm-row' },
+            h('div', { className: 'onm-row-main' }, h('strong', null, label), details ? h('div', { className: 'onm-row-sub' }, details) : null),
+            h('div', { className: 'onm-row-actions' },
+              index ? h('button', { type: 'button', className: 'onm-btn small', disabled: busy,
+                'aria-label': label + ' · ' + t('queue.moveUp'),
+                onClick: () => c.changeQueue(serial, 'move_up', item.id, waiting[index - 1].id) }, t('queue.moveUp')) : null,
+              h('button', { type: 'button', className: 'onm-btn small', disabled: busy,
+                'aria-label': label + ' · ' + t('queue.cancel'),
+                onClick: () => c.changeQueue(serial, 'cancel', item.id) }, t('queue.cancel'))))
+        })) : null,
+        issue ? h('p', { className: 'onm-row-sub' }, [taskName(c.data, issue.request.task_id, t),
+          issue.state === 'interrupted' ? t('queue.interrupted') : t('execution.failed'), issue.message].filter(Boolean).join(' · ')) : null)
+    }
+
+    /** 一键日常跑完后按账号给出「已完成 / 已跳过 / 待核对」。 */
+    function BucketSummary({ t, c, buckets }) {
+      const order = ['done', 'skipped', 'review']
+      const items = (buckets && buckets.buckets) || {}
+      if (!order.some(key => (items[key] || []).length)) return null
+      return h('div', { className: 'onm-buckets' },
+        order.map(key => {
+          const rows = items[key] || []
+          if (!rows.length) return null
+          return h('div', { key, className: 'onm-bucket ' + key },
+            h('strong', null, (buckets.labels?.[key] || t('plan.' + key)) + ' · ' + rows.length),
+            h('ul', null, rows.map(row => h('li', { key: row.task_id },
+              taskName(c.data, row.task_id, t),
+              row.note || row.message || row.planned
+                ? h('span', { className: 'onm-bucket-note' }, ' · ' + (row.note || row.message || row.planned))
+                : null))))
+        }))
+    }
+
+    function ExecutionPanel({ t, c, onOpenTask, activeOnly = false }) {
+      const rows = executionRows(c).filter(job => !c.data.device || job.device === c.data.device)
       const active = rows.filter(isActiveExecution)
       const latest = rows.filter((job) => !isActiveExecution(job))
+      if (activeOnly && !active.length) return null
       const renderJob = (job) => {
         const device = c.data.devices.find((item) => item.serial === job.device)
         const result = job.result || {}
+        const displayed = displayedResultState(result, job.state)
         const steps = result.business?.steps || []
+        const buckets = result.business?.result_buckets
         return h('div', { key: job.id, className: 'onm-execution' },
           h('div', { className: 'onm-row' },
             h('div', { className: 'onm-row-main' },
@@ -1764,7 +3054,7 @@ window.__ModuleLoader__.load({
               h('div', { className: 'onm-row-sub' }, (device?.name || job.device) + ' · ' + fmtTime(job.created_at)),
               result.message ? h('div', { className: 'onm-row-sub' }, result.message) : null),
             h('div', { className: 'onm-row-actions' },
-              h(Badge, { tone: job.state === 'failed' || job.state === 'partial' ? 'bad' : isActiveExecution(job) ? 'warn' : job.state === 'succeeded' ? 'ok' : '' }, t('execution.' + job.state)),
+              h(Badge, { tone: ['failed', 'partial'].includes(displayed) ? 'bad' : isActiveExecution(job) || displayed === 'unverified' ? 'warn' : displayed === 'succeeded' ? 'ok' : '' }, t('execution.' + displayed)),
               isActiveExecution(job) ? h('button', {
                 type: 'button', className: 'onm-btn danger small',
                 disabled: job.state === 'stopping' || c.isBusy('stop:' + job.device),
@@ -1772,6 +3062,8 @@ window.__ModuleLoader__.load({
               }, job.state === 'stopping' ? t('execution.stopping') : t('actions.stopTask'))
                 : h('button', { type: 'button', className: 'onm-btn small',
                     onClick: () => onOpenTask(job.task_id, job.request, job.device) }, t('actions.settings')))),
+          buckets ? h(BucketSummary, { t, c, buckets }) : null,
+          result.business?.run_report ? h(ExecutionReport, { recap: result.business.run_report }) : null,
           result.business && Object.keys(result.business).length ? h('details', { className: 'onm-details' },
             h('summary', null, t('execution.details')),
             steps.length ? steps.map((step, i) => h('div', { key: i, className: 'onm-row-sub' },
@@ -1781,13 +3073,85 @@ window.__ModuleLoader__.load({
       return h('section', { className: 'onm-card onm-executions', 'aria-label': t('execution.title') },
         h('h2', { className: 'onm-card-title' }, t('execution.title')),
         active.map(renderJob),
-        latest.length ? h('details', { className: 'onm-result-history', open: !active.length },
+        !activeOnly && latest.length ? h('details', { className: 'onm-result-history', open: !active.length },
           h('summary', null, t('rail.recent') + ' · ' + latest.length), latest.map(renderJob)) : null,
+        !activeOnly && c.data.health?.features?.report_history ? h(ReportHistory, { t, c }) : null,
         !rows.length ? h('p', { className: 'onm-row-sub' }, t('execution.empty')) : null)
     }
 
+    function AccountPlan({ c }) {
+      const [minimum, setMinimum] = useState('100')
+      const [jadeLimit, setJadeLimit] = useState('0')
+      const [plan, setPlan] = useState(null)
+      const [error, setError] = useState('')
+      const [busy, setBusy] = useState(false)
+      const device = currentDevice(c.data)
+      const serial = device?.serial || ''
+      const enabled = canReadAccount(c.data.health?.features, serial) && device?.enabled !== false && !c.offline
+      const queue = shouldQueue(c, serial)
+      const intIn = (value, max) => value !== '' && Number.isInteger(Number(value)) && Number(value) >= 0 && Number(value) <= max
+      const valid = intIn(minimum, 1000000) && intIn(jadeLimit, 1000000000)
+      const visible = plan?.serial === serial && plan.minimum_stamina === Number(minimum)
+        && plan.maximum_jade_spend === Number(jadeLimit) ? plan : null
+
+      async function preview() {
+        setError('')
+        setBusy(true)
+        try {
+          setPlan(await postJSON('/account-plans/preview', {
+            serial, minimum_stamina: Number(minimum), maximum_jade: Number(jadeLimit),
+          }))
+        }
+        catch (error) { setError(error.message) }
+        finally { setBusy(false) }
+      }
+      async function execute() {
+        setError('')
+        setBusy(true)
+        try {
+          await postJSON('/account-plans/execute', {
+            serial, minimum_stamina: Number(minimum), maximum_jade: Number(jadeLimit),
+            role: visible.role, snapshot: visible.snapshot, binding: visible.binding,
+          })
+          setPlan(null)
+          c.notify('计划已提交，可在执行与结果查看进度')
+          await c.refresh()
+        } catch (error) { setError(error.message) }
+        finally { setBusy(false) }
+      }
+      const cost = visible?.estimated_cost
+      return h('section', { className: 'onm-card' },
+        h('h2', { className: 'onm-card-title' }, '按账号状态安排'),
+        h('div', { className: 'onm-form onm-records-controls' },
+          h(Field, { label: '至少保留体力' },
+            h('input', { className: 'onm-input', type: 'number', min: 0, max: 1000000, value: minimum,
+              onChange: e => { setMinimum(e.target.value); setPlan(null) } })),
+          h(Field, { label: '勾玉支出上限' },
+            h('input', { className: 'onm-input', type: 'number', min: 0, max: 1000000000, value: jadeLimit,
+              onChange: e => { setJadeLimit(e.target.value); setPlan(null) } })),
+          h('button', { className: 'onm-btn small', disabled: !enabled || !valid || busy, onClick: preview }, '预览'),
+          enabled ? h('button', { className: 'onm-btn small', disabled: busy || !device.online || c.isBusy('run:' + serial),
+            onClick: () => c.runTask('kekkai_inspection', serial, undefined, undefined, false, queue) },
+            queue ? '排队巡检' : '巡检结界卡') : null),
+        h('p', { className: 'onm-card-desc' },
+          '当前可提交的任务是零消耗巡检。御魂轮数供预算参考。'),
+        !enabled ? h('p', { className: 'onm-card-desc' }, '请选择已启用且支持账号读取的设备。') : null,
+        error ? h('p', { role: 'alert', className: 'onm-notice fail' }, error) : null,
+        visible ? h('div', null,
+          h('p', { className: 'onm-card-desc' }, [
+            visible.account_name || '角色待确认', '已记录体力 ' + (visible.available_stamina ?? '待确认'),
+          ].join(' · ')),
+          visible.rows.map(row => h('div', { key: row.task, className: 'onm-row' },
+            h('div', null, h('strong', null, row.name), h('p', { className: 'onm-row-sub' }, row.reason)),
+            h(Badge, { tone: row.state === 'ready' ? 'ok' : 'warn' },
+              { ready: '可执行', skipped: '跳过', review: '待核对', estimate: '仅估算' }[row.state]))),
+          visible.ready && cost ? h('p', { className: 'onm-row-sub' }, '本次巡检预计消耗 · 体力 ' + cost.stamina + ' · 勾玉 ' + cost.jade + ' · 门票 ' + cost.tickets) : null,
+          visible.ready ? h('button', { className: 'onm-btn primary small', disabled: busy || queue, onClick: execute }, '确认执行巡检') : null) : null)
+    }
+
     function Plans({ t, c, draft, onDraft }) {
-      const { text, device, preview, editId } = draft
+      const { text, device, preview, editId, allAccounts } = draft
+      const schedules = c.data.schedules.filter(item => allAccounts || !c.data.device || scheduleTarget(c.data, item) === c.data.device)
       const change = (patch) => onDraft({ ...patch, preview: null })
       const submit = async (event) => {
         event.preventDefault()
@@ -1803,6 +3167,7 @@ window.__ModuleLoader__.load({
       return [
         h('div', { key: 'head' }, h('h2', { className: 'onm-page-title' }, t('plans.title')),
           h('p', { className: 'onm-page-desc' }, t('plans.reviewHint'))),
+        c.data.health?.features?.account_plans ? h(AccountPlan, { key: 'account-plan', c }) : null,
         h('section', { key: 'form', className: 'onm-card' },
           h('h2', { className: 'onm-card-title' }, editId ? t('plans.edit') : t('plans.addTitle')),
           h('form', { className: 'onm-form', onSubmit: submit, style: { marginTop: '12px' } },
@@ -1831,8 +3196,12 @@ window.__ModuleLoader__.load({
           editId ? h('button', { type: 'button', className: 'onm-btn small', style: { marginTop: '10px' },
             onClick: () => onDraft({ text: '', device: '', preview: null, editId: null }) }, t('actions.close')) : null),
         h('section', { key: 'list' },
-          h('h2', { className: 'onm-card-title' }, t('plans.existing')),
-          c.data.schedules.map((schedule) => h('article', { key: schedule.id, className: 'onm-card onm-schedule' },
+          h('div', { className: 'onm-card-head' }, h('h2', { className: 'onm-card-title' }, t('plans.existing')),
+            c.data.devices.filter(item => item.enabled !== false).length > 1 ? h('div', { className: 'onm-hstack' },
+              [false, true].map(all => h('button', { type: 'button', key: String(all), className: 'onm-btn small',
+                'aria-pressed': Boolean(allAccounts) === all, onClick: () => onDraft({ allAccounts: all }) },
+              t(all ? 'account.all' : 'account.current')))) : null),
+          schedules.map((schedule) => h('article', { key: schedule.id, className: 'onm-card onm-schedule' },
             h('div', { className: 'onm-row-main' },
               h('h3', { className: 'onm-task-title' }, schedule.task_name || taskName(c.data, schedule.task_id, t)),
               h('div', { className: 'onm-row-sub' }, (c.data.devices.find((item) => item.serial === schedule.device_serial)?.name
@@ -1840,7 +3209,7 @@ window.__ModuleLoader__.load({
               h('p', { className: 'onm-row-sub' }, schedule.text),
               h('p', { className: 'onm-row-sub' }, schedule.count != null ? tf(t, 'plans.fixedCount', {n:schedule.count}) : t('plans.defaultCount')),
               h('p', { className: 'onm-row-sub' }, t('plans.lastResult') + ': ' + (schedule.last_result
-                ? fmtTime(schedule.last_run) + ' · ' + (t('execution.' + (schedule.last_result.state || (schedule.last_result.stopped ? 'stopped' : schedule.last_result.partial ? 'partial' : schedule.last_result.ok ? 'succeeded' : 'failed'))) + (schedule.last_result.message ? ' · ' + schedule.last_result.message : ''))
+                ? fmtTime(schedule.last_run) + ' · ' + t('execution.' + displayedResultState(schedule.last_result)) + (schedule.last_result.message ? ' · ' + schedule.last_result.message : '')
                 : t('plans.noResult')))),
             h('div', { className: 'onm-row-actions' },
               h(Badge, { tone: schedule.status === 'error' ? 'bad' : schedule.enabled ? 'ok' : '' },
@@ -1859,7 +3228,7 @@ window.__ModuleLoader__.load({
                 disabled: schedule.status === 'running' || c.isBusy('schedule:delete:' + schedule.id),
                 onClick: () => { if (window.confirm(t('plans.deleteConfirm'))) c.deleteSchedule(schedule.id) },
               }, t('actions.delete'))))),
-          !c.data.schedules.length ? h('div', { className: 'onm-card onm-empty' }, t('plans.noPlans')) : null),
+          !schedules.length ? h('div', { className: 'onm-card onm-empty' }, t('plans.noPlans')) : null),
       ]
     }
 
@@ -2507,6 +3876,7 @@ window.__ModuleLoader__.load({
       const task = props.task
       const closeRef = useRef(null)
       const [device, setDevice] = useState(props.draft?.device ?? task.device?.assigned ?? '')
+      const [runDevice, setRunDevice] = useState(props.runDevice || '')
       const [count, setCount] = useState(props.draft?.count !== undefined ? String(props.draft.count) : task.count?.supported ? String(task.count.value ?? task.count.default) : '')
       const [options, setOptions] = useState(() => {
         if (props.draft?.options) return props.draft.options
@@ -2517,6 +3887,7 @@ window.__ModuleLoader__.load({
         return initial
       })
       const [saving, setSaving] = useState(false)
+      const [reportAccount, setReportAccount] = useState(false)
       const alive = useRef(true)
 
       useEffect(() => {
@@ -2547,14 +3918,15 @@ window.__ModuleLoader__.load({
         }
       }, [props.onClose])
 
-      const target = device || c.data.device || ''
+      const target = runDevice || manualTarget(c.data, task)
       const selected = (c.data.devices || []).find((item) => item.serial === target) || null
       const running = target ? c.data.running[target] : null
       const state = taskState(t, task)
 
       const validCount = !task.count?.supported || (Number.isInteger(Number(count))
         && Number(count) >= 1 && Number(count) <= Number(task.count.max))
-      const reason = taskRunReason(c, task, t, target) || (!validCount ? tf(t, 'task.invalidCount', { max: task.count.max }) : '')
+      const queue = shouldQueue(c, target)
+      const reason = taskRunReason(c, task, t, target, queue) || (!validCount ? tf(t, 'task.invalidCount', { max: task.count.max }) : '')
       const canRun = !reason && !saving && !c.isBusy('save:' + task.id)
 
       const deviceOptions = [h('option', { key: 'follow', value: '' }, t('common.followDevice'))].concat(
@@ -2567,7 +3939,8 @@ window.__ModuleLoader__.load({
         if (!canRun || !target) return
         const payload = { count: count === '' ? undefined : Number(count), options }
         props.onClose()
-        c.runTask(task.id, target, payload.count, payload.options)
+        c.runTask(task.id, target, payload.count, payload.options,
+          reportAccount && canReadAccount(c.data.health?.features, target) && ['orochi', 'soul_dungeon'].includes(task.id), queue)
       }
 
       const saveNow = async () => {
@@ -2606,8 +3979,10 @@ window.__ModuleLoader__.load({
             task.energy_cost ? h(Badge, { tone: 'warn' }, t('task.energy') + ' ' + task.energy_cost) : null,
           ),
           h('div', { className: 'onm-form', style: { marginTop: '16px', flexDirection: 'column', alignItems: 'stretch' } },
-            h(Field, { label: t('task.device') },
-              h('select', { className: 'onm-select', value: device, onChange: (event) => { setDevice(event.target.value); props.onDraft({ device: event.target.value }) } }, deviceOptions),
+            h(Field, { label: t('account.execute') },
+              h('select', { className: 'onm-select', value: runDevice, onChange: event => setRunDevice(event.target.value) },
+                h('option', { value: '' }, t('account.current') + (currentDevice(c.data) ? ' · ' + accountLabel(currentDevice(c.data)) : '')),
+                c.data.devices.filter(item => item.enabled !== false).map(item => h('option', { key: item.serial, value: item.serial }, accountLabel(item)))),
             ),
             task.count && task.count.supported
               ? h(Field, { label: t('task.count') + ' · 1–' + task.count.max },
@@ -2623,10 +3998,17 @@ window.__ModuleLoader__.load({
                 onChange: (event) => { const next = { ...options, [key]: event.target.value }; setOptions(next); props.onDraft({ options: next }) },
               }, (meta.choices || []).map(([value, label]) => h('option', { key: value, value }, label))),
             )),
+            c.data.health?.features?.run_reports && canReadAccount(c.data.health.features, target)
+              && ['orochi', 'soul_dungeon'].includes(task.id)
+              ? h('label', { className: 'onm-hstack' },
+                  h('input', { type: 'checkbox', checked: reportAccount, onChange: event => setReportAccount(event.target.checked) }),
+                  '记录任务前后的体力和御魂数量') : null,
           ),
           reason ? h('div', { className: 'onm-notice fail', style: { marginTop: '14px' } }, reason) : null,
           h('details', { className: 'onm-details', style: { marginTop: '14px' } },
             h('summary', null, t('task.advanced')),
+            h(Field, { label: t('task.device') },
+              h('select', { className: 'onm-select', value: device, onChange: event => { setDevice(event.target.value); props.onDraft({ device: event.target.value }) } }, deviceOptions)),
             h('dl', { className: 'onm-kv', style: { marginTop: '8px' } },
               h('dt', null, t('task.taskId')),
               h('dd', { className: 'onm-mono' }, task.id),
@@ -2647,7 +4029,7 @@ window.__ModuleLoader__.load({
             }, saving || c.isBusy('save:' + task.id) ? t('actions.saving') : t('actions.save')),
             h('button', {
               type: 'button', className: 'onm-btn primary', onClick: runNow, disabled: !canRun,
-            }, t('actions.run')),
+            }, t(queue ? 'queue.add' : 'actions.run')),
           ),
         ),
       )
@@ -2671,13 +4053,52 @@ window.__ModuleLoader__.load({
 .onm-subtitle{margin:0;color:var(--dsw-alias-label-secondary);font-size:12px}
 .onm-eyebrow{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dsw-alias-label-secondary);font-weight:600}
 .onm-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.onm-account-select{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-secondary)}
+.onm-account-select select{max-width:min(240px,65vw)}
+.onm-accounts{margin:0 0 18px}.onm-accounts h2{margin:0 0 9px}
+.onm-workbench{display:grid;grid-template-columns:minmax(0,298px) minmax(0,1fr);gap:14px;align-items:start;margin:0 0 18px}
+.onm-workbench>.onm-accounts{margin:0}
+.onm-handover{display:grid;gap:6px;position:sticky;top:0}
+.onm-handover-search{width:100%;margin-top:4px}
+.onm-handover-list{list-style:none;margin:0;padding:0 4px 0 0;display:grid;gap:5px;max-height:min(58vh,520px);overflow:auto;scrollbar-gutter:stable}
+.onm-handover-item{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;background:var(--dsw-alias-bg-base);padding:7px 10px;font-size:12px;color:var(--dsw-alias-label-primary);cursor:grab;transition:border-color .15s ease,background .15s ease}
+.onm-handover-item:hover{border-color:var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2)}
+.onm-handover-item:active{cursor:grabbing}
+.onm-handover-item.off{opacity:.55;cursor:default}
+.onm-handover-item>strong{font-weight:550;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onm-workbench.handing .onm-handover-item{opacity:.7}
+.onm-handover-meta{color:var(--dsw-alias-label-secondary);font-size:10.5px;white-space:nowrap;flex:none}
+.onm-handover-note{font-size:10.5px;line-height:1.5;margin:2px 0 0}
+.onm-plan-list{max-height:340px;overflow:auto}
+.onm-buckets{display:grid;gap:8px;margin:8px 0 4px}
+.onm-bucket{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:8px 11px;font-size:11.5px;background:var(--dsw-alias-bg-base)}
+.onm-bucket>strong{display:block;font-size:11.5px;font-weight:600}
+.onm-bucket ul{margin:4px 0 0;padding-left:16px;color:var(--dsw-alias-label-secondary)}
+.onm-bucket li{margin-top:2px}
+.onm-bucket.done{border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary) 40%,var(--dsw-alias-border-l1))}
+.onm-bucket.done>strong{color:var(--dsw-alias-state-success-primary)}
+.onm-bucket.review{border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 40%,var(--dsw-alias-border-l1))}
+.onm-bucket.review>strong{color:var(--dsw-alias-state-warn-primary)}
+.onm-bucket-note{color:var(--dsw-alias-label-secondary)}
+.onm-account-grid.handing .onm-account-card.drop-ready{border-style:dashed;border-color:var(--dsw-alias-border-l2)}
+.onm-account-card.drop-hover{border-color:var(--dsw-alias-brand-primary);border-style:solid;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,var(--dsw-alias-bg-base));box-shadow:0 0 0 2px color-mix(in srgb,var(--dsw-alias-brand-primary) 24%,transparent)}
+.onm-account-card.drop-blocked{opacity:.6;cursor:not-allowed}
+.onm-account-drop{font-size:11.5px;font-weight:600;color:var(--dsw-alias-brand-primary)}
+.onm-account-drop.muted{font-weight:500;color:var(--dsw-alias-label-secondary)}
+@media (max-width:1000px){.onm-workbench{grid-template-columns:minmax(0,1fr)}.onm-handover{position:static}}
+.onm-account-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
+.onm-account-card{background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:12px;color:var(--dsw-alias-label-secondary);cursor:pointer;display:grid;gap:4px;min-width:0;padding:13px;text-align:left}
+.onm-account-card:hover,.onm-account-card.selected{border-color:var(--dsw-alias-label-primary)}
+.onm-account-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--dsw-alias-label-primary)}
+.onm-account-selected{font-size:11px;flex:none}
+.onm-queue{margin-bottom:16px}.onm-queue-list{margin:0;padding:0 0 0 24px}.onm-queue-list li{display:list-item;border-top:1px solid var(--dsw-alias-border-l1);padding:10px 0}.onm-queue-list li .onm-row-actions{margin-top:6px}
 .onm-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:999px;background:var(--dsw-alias-bg-layer-1);font-size:11.5px;color:var(--dsw-alias-label-secondary);white-space:nowrap}
 .onm-dot{width:7px;height:7px;border-radius:50%;background:var(--dsw-alias-state-idle-primary);flex:none}
 .onm-chip.ok .onm-dot{background:var(--dsw-alias-state-success-primary)}
 .onm-chip.bad .onm-dot{background:var(--dsw-alias-state-error-primary)}
 .onm-chip.warn .onm-dot{background:var(--dsw-alias-state-warn-primary)}
 .onm-select,.onm-input{font:inherit;font-size:12.5px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:8px;padding:7px 10px;outline:none;min-width:0}
-.onm-select:focus-visible,.onm-input:focus-visible,.onm-btn:focus-visible,.onm-tab:focus-visible,.onm-icon-btn:focus-visible,.onm-task:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
+.onm-select:focus-visible,.onm-input:focus-visible,.onm-btn:focus-visible,.onm-tab:focus-visible,.onm-icon-btn:focus-visible,.onm-task:focus-visible,.onm-handover-item:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
 .onm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:8px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s ease,border-color .15s ease,opacity .15s ease}
 .onm-btn:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-border-l2)}
 .onm-btn.primary{background:var(--dsw-alias-brand-primary);border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base)}
@@ -2710,6 +4131,31 @@ window.__ModuleLoader__.load({
 .onm-grid.metrics{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
 .onm-grid.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .onm-grid.tasks{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
+.onm-records{width:100%;display:grid;gap:16px;container-type:inline-size}
+.onm-records-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,300px);align-items:end;gap:16px 22px;padding:18px 20px}
+.onm-records-head>.onm-records-title{grid-column:1/-1}
+.onm-records-head h2{font-size:18px}
+.onm-records-title,.onm-records-controls,.onm-records-preview{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.onm-records-controls{justify-content:flex-start;align-items:end}
+.onm-records-controls label{display:grid;gap:4px;font-size:11.5px;color:var(--dsw-alias-label-secondary);min-width:0}
+.onm-records-controls select{max-width:100%}
+.onm-records-switch{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:14px;background:var(--dsw-alias-bg-layer-2)}
+.onm-records-switch button{border-radius:999px;border-color:transparent;background:transparent}
+.onm-records-switch button[aria-pressed="true"]{background:var(--dsw-alias-bg-layer-1);border-color:var(--dsw-alias-border-l1);font-weight:600}
+.onm-records-progress{display:grid;gap:7px;font-size:12px}
+.onm-records-progress span{color:var(--dsw-alias-label-secondary)}
+.onm-records-progress progress{width:100%;height:4px;accent-color:var(--dsw-alias-brand-primary)}
+.onm-records-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
+.onm-records-grid[data-cycle="weekly"]{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
+.onm-record{min-width:0;padding:12px 14px;border:1px solid var(--dsw-alias-border-l1);border-radius:11px;background:var(--dsw-alias-bg-layer-1)}
+.onm-record.done{background:color-mix(in srgb,var(--dsw-alias-state-success-primary) 6%,var(--dsw-alias-bg-layer-1))}
+.onm-record h3{font-size:13px;font-weight:600;margin:0 0 8px;overflow-wrap:anywhere}
+.onm-record-detail{display:flex;gap:6px 9px;align-items:center;flex-wrap:wrap;color:var(--dsw-alias-label-secondary);font-size:11px}
+.onm-record-status{border-radius:6px;background:var(--dsw-alias-bg-layer-2);padding:2px 6px;font-weight:500}
+.onm-record.done .onm-record-status{color:var(--dsw-alias-state-success-primary)}
+.onm-record.pending .onm-record-status{color:var(--dsw-alias-label-primary)}
+.onm-records input[type="file"]{margin-top:12px;max-width:100%;font:inherit;font-size:12px}
+@container (max-width:680px){.onm-records-head{grid-template-columns:minmax(0,1fr);padding:14px}.onm-records-controls label{max-width:100%}}
 .onm-metric span{display:block;color:var(--dsw-alias-label-secondary);font-size:11px;letter-spacing:.04em}
 .onm-metric strong{display:block;font-size:19px;line-height:1.3;margin-top:4px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .onm-metric em{display:block;font-style:normal;color:var(--dsw-alias-label-secondary);font-size:11px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
@@ -2805,7 +4251,7 @@ window.__ModuleLoader__.load({
         if (this.state.failed) {
           return h('div', { className: 'onm-root' },
             h('div', { className: 'onm-page' },
-              h('div', { className: 'onm-notice fail' }, '平安京管家页面渲染失败，请刷新后重试。'),
+              h('div', { className: 'onm-notice fail' }, 'Onmyoji 页面渲染失败，请刷新后重试。'),
             ),
           )
         }
@@ -2822,11 +4268,21 @@ window.__ModuleLoader__.load({
         }
         return ZH[key] || key
       }, [provided])
-      const c = useConsole(t)
+      const consoleState = useConsole(t)
       const [tab, setTab] = useState('overview')
       const [detailId, setDetailId] = useState(null)
+      const [runDevice, setRunDevice] = useState('')
       const [taskDrafts, setTaskDrafts] = useState({})
       const [drafts, setDrafts] = useState({ tasks: { search: '', filter: 'all', visible: 24 }, plans: { text: '', device: '' }, devices: { serial: '', name: '' } })
+      const selectAccount = useCallback(serial => {
+        if (serial === consoleState.data.device) return
+        consoleState.selectDevice(serial)
+        setDrafts(prev => prev.plans.device ? prev : { ...prev, plans: {
+          ...prev.plans, preview: null, _revision: (prev.plans._revision || 0) + 1,
+        } })
+      }, [consoleState.data.device, consoleState.selectDevice])
+      const c = { ...consoleState, selectDevice: selectAccount }
+      const recordsDevice = c.offline ? null : currentDevice(c.data)
       const updateDraft = (page, patch) => setDrafts((prev) => {
         const { __expected, ...values } = patch
         const revision = prev[page]._revision || 0
@@ -2836,7 +4292,8 @@ window.__ModuleLoader__.load({
       const task = detailId ? taskById(c.data, detailId) : null
       const closeDetail = useCallback(() => setDetailId(null), [])
       const openTask = useCallback((id, request, device) => {
-        if (request) setTaskDrafts((prev) => ({ ...prev, [id]: { ...request, device } }))
+        if (request) setTaskDrafts((prev) => ({ ...prev, [id]: { count: request.count, options: request.options } }))
+        setRunDevice(device || '')
         if (id) setDetailId(id)
       }, [])
 
@@ -2849,22 +4306,26 @@ window.__ModuleLoader__.load({
             Object.keys(c.data.resourceErrors).length ? h('div', { className: 'onm-notice fail', role: 'status' },
               t('data.partial'), ' · ', Object.keys(c.data.resourceErrors).map(key => t('data.' + (['health','catalog','running','devices','schedules','executions'].includes(key) ? key : 'maintenance'))).join(', '),
               h('button', { type: 'button', className: 'onm-btn small', onClick: c.refresh }, t('actions.retry'))) : null,
-            tab !== 'diagnostics' || executionRows(c).length ? h(ExecutionPanel, { t, c, onOpenTask: openTask }) : null,
+            tab === 'overview' ? h(AccountWorkbench, { t, c, onOpenTask: openTask }) : null,
+            h(ExecutionPanel, { t, c, onOpenTask: openTask, activeOnly: tab !== 'overview' }),
+            tab === 'overview' || tab === 'tasks' ? h(QueuePanel, { t, c, showEmpty: tab === 'overview' }) : null,
             h('div', { className: 'onm-layout' },
               h('main', { className: 'onm-main' },
                 c.loading && !c.data.catalog.length && c.offline
                   ? h('div', { className: 'onm-card onm-empty' }, t('common.loading'))
                   : null,
                 tab === 'overview' ? h(Overview, { t, c, onTab: setTab, onOpenTask: openTask })
-                  : tab === 'tasks' ? h(Tasks, { t, c, onOpenTask: openTask, draft: drafts.tasks, onDraft: (patch) => updateDraft('tasks', patch) })
-                    : tab === 'plans' ? h(Plans, { t, c, draft: drafts.plans, onDraft: (patch) => updateDraft('plans', patch) })
-                      : tab === 'devices' ? h(Devices, { t, c, draft: drafts.devices, onDraft: (patch) => updateDraft('devices', patch) })
-                        : h(Diagnostics, { t, c }),
+                  : tab === 'records' ? h(TaskRecords, { key: recordsDevice?.serial || '', t, device: recordsDevice, features: c.data.health?.features,
+                    warmDevice: c.warmDevice, warming: c.isBusy('warm:' + recordsDevice?.serial) })
+                    : tab === 'tasks' ? h(Tasks, { t, c, onOpenTask: openTask, draft: drafts.tasks, onDraft: (patch) => updateDraft('tasks', patch) })
+                      : tab === 'plans' ? h(Plans, { t, c, draft: drafts.plans, onDraft: (patch) => updateDraft('plans', patch) })
+                        : tab === 'devices' ? h(Devices, { t, c, draft: drafts.devices, onDraft: (patch) => updateDraft('devices', patch) })
+                          : h(Diagnostics, { t, c }),
               ),
               h(Rail, { t, c }),
             ),
           ),
-          task ? h(TaskDetail, { key: task.id, t, c, task, onClose: closeDetail, draft: taskDrafts[task.id],
+          task ? h(TaskDetail, { key: task.id, t, c, task, runDevice, onClose: closeDetail, draft: taskDrafts[task.id],
             onDraft: (patch) => setTaskDrafts((prev) => ({ ...prev, [task.id]: { ...prev[task.id], ...patch } })),
             onSaved: () => setTaskDrafts((prev) => { const next = { ...prev }; delete next[task.id]; return next }) }) : null,
           c.toast ? h('div', {
@@ -2890,7 +4351,7 @@ window.__ModuleLoader__.load({
           order: 20,
           label: () => {
             const value = t('panel.label')
-            return value === 'panel.label' ? (ZH['panel.label'] || '阴阳师 OAS') : value
+            return value === 'panel.label' ? 'Onmyoji' : value
           },
         }, PanelIcon))
 
