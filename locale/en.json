@@ -2,5 +2,28 @@
   "meta": {
     "title": "Onmyoji",
     "description": "Opens the OnmyojiAutoScript console from a left-sidebar entry: OAS version and updates, tasks, devices, schedules, live screen, and diagnostics."
+  },
+  "guard": {
+    "title": "Account guardian",
+    "hint": "Uses PAZ readings to decide what this account should do; exits the game when done and wakes at the next check.",
+    "next": "Next check {time} ({reason})",
+    "noReason": "periodic",
+    "checkNow": "Check now",
+    "defer": "Defer 30 min",
+    "skip": "Skip this period",
+    "takeover": "Take over",
+    "release": "Hand back",
+    "pause": "Pause account",
+    "resume": "Resume account",
+    "stop": "Stop this run",
+    "done": "Done",
+    "run": "Dispatched",
+    "read": "Needs a read",
+    "wait": "Waiting",
+    "review": "Needs a look",
+    "mismatch": "Role mismatch",
+    "deferred": "Deferred",
+    "skipped": "Skipped",
+    "idle": "Idle"
   }
 }

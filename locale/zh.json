@@ -2,5 +2,28 @@
   "meta": {
     "title": "Onmyoji",
     "description": "在左侧栏打开 OnmyojiAutoScript 控制台：OAS 版本与更新、任务库、设备、计划、实时画面与诊断。"
+  },
+  "guard": {
+    "title": "账号守护",
+    "hint": "按 PAZ 读数决定这个账号现在做什么；做完退出游戏，等下次检查再拉起。",
+    "next": "下次 {time} 检查（{reason}）",
+    "noReason": "定期检查",
+    "checkNow": "立即检查",
+    "defer": "推迟 30 分钟",
+    "skip": "本周期跳过",
+    "takeover": "接管游戏",
+    "release": "交回守护",
+    "pause": "暂停账号",
+    "resume": "恢复账号",
+    "stop": "停止本次",
+    "done": "已完成",
+    "run": "已派发",
+    "read": "需要读取",
+    "wait": "等待中",
+    "review": "待核对",
+    "mismatch": "角色不符",
+    "deferred": "已推迟",
+    "skipped": "本周期跳过",
+    "idle": "空闲"
   }
 }

@@ -833,6 +833,7 @@ window.__ModuleLoader__.load({
             ['modules', MODULES + '/status'],
           ]
           if (dataRef.current.health?.features?.manual_queue) defs.push(['queue', API + '/manual-queue'])
+          if (dataRef.current.health?.features?.guard) defs.push(['guard', API + '/guard'])
           if (dataRef.current.health?.features?.task_usage) defs.push(['usage', API + '/task-usage'])
           const tickets = defs.map(([key]) => resourceVersions.current[key] = (resourceVersions.current[key] || 0) + 1)
           const fresh = index => resourceVersions.current[defs[index][0]] === tickets[index]
@@ -1037,6 +1038,12 @@ window.__ModuleLoader__.load({
           throw exception
         } finally { await loadAll() }
       }), [loadAll, notify, runAction])
+
+      // 账号守护的用户控制：暂停/恢复、推迟、本周期跳过、接管/交回、立即检查、停止本次。
+      const guardControl = useCallback((serial, action, extra) => runAction('guard:' + serial, async () => {
+        await postJSON('/guard/control', Object.assign({ serial, action }, extra || {}))
+        await loadAll()
+      }), [loadAll, runAction])
 
       const changeQueue = useCallback((serial, action, item = '', previous = '') => runAction('queue:' + serial, async () => {
         await postJSON(`/devices/${enc(serial)}/manual-queue/change`, { action, item, previous })
@@ -1493,7 +1500,7 @@ window.__ModuleLoader__.load({
         oasRuntimeCheck, oasRuntimeResult, exportResult,
         notify, refresh, loadAll, selectDevice,
         startBackend, stopBackend, restartBackend,
-        runTask, changeQueue, queueToAccount, loadPlan, saveTaskDefaults, toggleTask,
+        runTask, changeQueue, queueToAccount, loadPlan, saveTaskDefaults, toggleTask, guardControl,
         stopDevice, connectDevice, warmDevice, addDevice, deleteDevice, toggleDevice,
         previewSchedule, createSchedule, toggleSchedule, runSchedule, deleteSchedule,
         tickNow, warmAll, exportDiagnose, checkOasUpdate, previewOasUpdate, applyOasUpdate, rollbackOas,
@@ -2535,7 +2542,53 @@ window.__ModuleLoader__.load({
           onLeave: (serial) => setTarget(prev => (prev === serial ? '' : prev)),
           onDrop: drop,
         } }),
+        h(GuardPanel, { t, c }),
       )
+    }
+
+    /**
+     * 账号守护面板：每个托管账号的结论、下次检查，以及用户控制。
+     * 数据来自 /api/guard，按钮走 /api/guard/control（docs/19 §6.4）。
+     */
+    function GuardPanel({ t, c }) {
+      const data = c.data
+      const accounts = (data.guard && data.guard.accounts) || []
+      if (!accounts.length || c.offline) return null
+      const tone = (action) => action === 'done' ? 'good'
+        : action === 'mismatch' || action === 'review' ? 'warn'
+          : action === 'wait' ? 'muted' : ''
+      return h('section', { className: 'onm-guard', 'aria-label': t('guard.title') },
+        h('h2', { className: 'onm-card-title' }, t('guard.title')),
+        h('p', { className: 'onm-card-desc' }, t('guard.hint')),
+        h('div', { className: 'onm-guard-list' }, accounts.map((account) => {
+          const device = (data.devices || []).find((item) => item.serial === account.serial)
+          const label = device ? accountLabel(device) : (account.name || account.serial)
+          const when = account.next_check ? fmtTime(Date.parse(account.next_check) / 1000) : '-'
+          const busy = c.isBusy('guard:' + account.serial)
+          const button = (key, text, action, extra, disabled) => h('button', {
+            key, type: 'button', className: 'onm-btn small', disabled: busy || disabled,
+            onClick: () => c.guardControl(account.serial, action, extra),
+          }, text)
+          return h('div', { className: 'onm-guard-row', key: account.serial },
+            h('div', { className: 'onm-guard-main' },
+              h('strong', null, label),
+              h('span', { className: 'onm-guard-state ' + tone(account.action) },
+                t('guard.' + (account.action || 'idle'))),
+              h('span', { className: 'onm-guard-msg' }, account.message || ''),
+              h('span', { className: 'onm-guard-next' },
+                tf(t, 'guard.next', { time: when, reason: account.next_reason || t('guard.noReason') }))),
+            h('div', { className: 'onm-guard-actions' },
+              button('check', t('guard.checkNow'), 'check_now'),
+              button('defer', t('guard.defer'), 'defer', { minutes: 30 }),
+              button('skip', t('guard.skip'), 'skip_period'),
+              account.takeover
+                ? button('takeover', t('guard.release'), 'release')
+                : button('takeover', t('guard.takeover'), 'takeover'),
+              account.paused
+                ? button('pause', t('guard.resume'), 'resume')
+                : button('pause', t('guard.pause'), 'pause'),
+              button('stop', t('guard.stop'), 'stop')))
+        })))
     }
 
     function Overview(props) {
@@ -4055,6 +4108,13 @@ window.__ModuleLoader__.load({
 .onm-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .onm-account-select{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-secondary)}
 .onm-account-select select{max-width:min(240px,65vw)}
+.onm-guard{margin:18px 0 0}.onm-guard-list{display:grid;gap:8px}
+.onm-guard-row{align-items:center;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:10px;display:flex;gap:12px;justify-content:space-between;padding:10px 12px}
+.onm-guard-main{display:grid;gap:2px;min-width:0}
+.onm-guard-state{color:var(--dsw-alias-label-secondary);font-size:12px}
+.onm-guard-state.good{color:var(--dsw-alias-brand-primary)}.onm-guard-state.warn{color:var(--dsw-alias-label-warn,#c98a00)}
+.onm-guard-msg,.onm-guard-next{color:var(--dsw-alias-label-tertiary);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onm-guard-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .onm-accounts{margin:0 0 18px}.onm-accounts h2{margin:0 0 9px}
 .onm-workbench{display:grid;grid-template-columns:minmax(0,298px) minmax(0,1fr);gap:14px;align-items:start;margin:0 0 18px}
 .onm-workbench>.onm-accounts{margin:0}
