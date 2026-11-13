@@ -5,9 +5,8 @@
  *  - It never hardcodes a checkout path. The console service is reached through
  *    a configurable URL (default http://127.0.0.1:8787), so the plugin can be
  *    installed from GitHub on any machine.
- *  - Starting/stopping the console is optional. It only works when a console
- *    checkout is configured (config, env, or a neighbouring checkout); without
- *    one the page connects to an already running console and hides the controls.
+ *  - The plugin manages the installed service. A configured checkout supplies
+ *    OAS updates and development tools.
  *
  * Configuration (first match wins):
  *   ~/.dsh/onmyoji-oas.json   { "consoleUrl": "...", "root": "...", "oasRoot": "...", "baselineDir": "..." }
@@ -89,7 +88,6 @@ const MODULE_DEFS = [
 ]
 const moduleStates = new Map()
 const runtimeOperations = new Set()
-const NO_ROOT_MESSAGE = `未找到 OAS 控制台目录（需要 start.sh 与 web/server.py）。请先启动控制台，或在 ${CONFIG_PATH} 中配置 root。`
 
 function readConfigFile() {
   try {
@@ -250,35 +248,12 @@ function sendJSON(res, status, value) {
   res.end(JSON.stringify(value))
 }
 
-function runScript(root, args, port, timeoutMs = 165000) {
-  return new Promise((resolvePromise) => {
-    const script = process.platform === 'win32' ? 'bash' : '/bin/bash'
-    let settled = false
-    let timer
-    const finish = (result) => {
-      if (settled) return
-      settled = true
-      clearTimeout(timer)
-      resolvePromise(result)
-    }
-    const child = spawn(script, [join(root, 'start.sh'), ...args], {
-      cwd: root,
-      env: { ...process.env, PORT: String(port) },
-      detached: true,
-      stdio: 'ignore',
-    })
-    child.on('error', (error) => finish({ ok: false, message: error.message }))
-    child.on('exit', (code, signal) => finish({ ok: code === 0, code, signal }))
-    child.unref()
-    timer = setTimeout(() => finish({ ok: false, message: '启动脚本执行超时' }), timeoutMs)
-  })
-}
-
-async function waitHealthy(settings, timeoutMs = 60000) {
+async function waitHealthy(settings, child, timeoutMs = 180000) {
   const deadline = Date.now() + timeoutMs
   while (Date.now() < deadline) {
     const health = await probeHealth(settings)
-    if (health.ok) return true
+    if (child.exitCode !== null || child.signalCode !== null) return false
+    if (health.ok && (!health.health?.instance || health.health.instance.pid === child.pid)) return true
     await new Promise((done) => setTimeout(done, 600))
   }
   return false
@@ -331,13 +306,9 @@ async function backendStatus(settings) {
     mode: health.health?.mode,
     url: settings.consoleHref,
     root: settings.root,
-    canStart: Boolean(settings.root),
+    canStart: false,
     configPath: settings.configPath,
-    message: health.ok
-      ? '控制台服务已连接'
-      : settings.root
-        ? '控制台服务未运行'
-        : NO_ROOT_MESSAGE,
+    message: health.ok ? '控制台服务已连接' : '请在「诊断 → 服务」启动或安装服务',
   }
 }
 
@@ -350,67 +321,11 @@ async function handleControl(req, res, settings) {
     sendJSON(res, 200, await backendStatus(settings))
     return
   }
-  if (method !== 'POST') {
-    sendJSON(res, 405, { ok: false, message: '仅支持 GET status / POST start / POST stop' })
+  if (method === 'POST' && ['start', 'stop', 'restart'].includes(action)) {
+    await runRuntimeAction(res, settings, action)
     return
   }
-  if (!settings.root) {
-    sendJSON(res, 400, {
-      ok: false,
-      running: false,
-      canStart: false,
-      url: settings.consoleHref,
-      configPath: settings.configPath,
-      message: NO_ROOT_MESSAGE,
-    })
-    return
-  }
-  if (action === 'start') {
-    if (existsSync(join(settings.backendDir, 'installed.json'))) {
-      sendJSON(res, 409, {
-        ok: false, running: false, canStart: false, url: settings.consoleHref,
-        message: '已安装便携后端时不要启动源码后端（数据目录不同，面板会连到仓库 data）。'
-          + '请在「诊断」里用便携后端的启动按钮。',
-      })
-      return
-    }
-    const current = await probeHealth(settings)
-    if (current.ok) {
-      sendJSON(res, 200, { ...(await backendStatus(settings)), message: '控制台服务已在运行' })
-      return
-    }
-    const launched = await runScript(settings.root, [], settings.port)
-    const healthy = await waitHealthy(settings)
-    sendJSON(res, healthy ? 200 : 500, {
-      ok: healthy,
-      running: healthy,
-      canStart: true,
-      url: settings.consoleHref,
-      root: settings.root,
-      configPath: settings.configPath,
-      scriptExit: launched,
-      message: healthy
-        ? '控制台服务已启动'
-        : `控制台服务启动失败${launched.message ? `：${launched.message}` : ''}（查看 start.sh 或配置的 root）`,
-    })
-    return
-  }
-  if (action === 'stop') {
-    const stopped = await runScript(settings.root, ['--stop'], settings.port)
-    const health = await probeHealth(settings)
-    sendJSON(res, 200, {
-      ok: !health.ok,
-      running: health.ok,
-      canStart: true,
-      url: settings.consoleHref,
-      root: settings.root,
-      configPath: settings.configPath,
-      scriptExit: stopped,
-      message: health.ok ? '停止指令已执行，但服务仍在响应' : '控制台服务已停止',
-    })
-    return
-  }
-  sendJSON(res, 404, { ok: false, message: `未知操作：${action}` })
+  sendJSON(res, 405, { ok: false, message: '请在「诊断 → 服务」管理服务' })
 }
 
 function readJSONBody(req) {
@@ -1114,8 +1029,10 @@ async function backendRuntimeStatus(settings) {
   const bundledOas = existsSync(join(oasDir, 'tasks')) && Boolean(manifest?.oas_commit)
   const oasInstalled = gitOas || bundledOas
   const coreVersion = String(manifest?.core_version || installedMeta.version || '')
-  const oasVersion = String(manifest?.oas_commit || '')
-  const oasUpstreamVersion = String(manifest?.oas_upstream || '')
+  let syncedRevision = ''
+  try { syncedRevision = readFileSync(join(oasDir, '.onmyoji-oas-revision'), 'utf8').trim() } catch { /* bundled version */ }
+  const oasVersion = syncedRevision || String(manifest?.oas_commit || '')
+  const oasUpstreamVersion = syncedRevision ? '' : String(manifest?.oas_upstream || '')
   const product = manifest?.product === true
   const health = installed ? await probeHealth(settings) : { ok: false }
   const running = Boolean(health.ok && (health.health?.instance
@@ -1543,13 +1460,7 @@ async function ownsPortablePort(settings) {
   } catch { return false }
 }
 
-async function startBackendRuntime(settings) {
-  const targetHost = new URL(settings.consoleHref).hostname
-  if (!['127.0.0.1', 'localhost', '[::1]', '::1'].includes(targetHost)) throw new Error('便携进程只能在本机控制台地址启动；远程地址仅支持连接')
-  if (installStates.get(settings.backendDir)?.running || [...moduleStates.entries()].some(([id, state]) => id.startsWith(settings.backendDir + ':') && state.running)) throw new Error('正在安装后端或组件，请等待完成')
-  const status = await backendRuntimeStatus(settings)
-  if (!status.installed) throw new Error('后端未完整安装，请先安装或修复')
-  if (status.running) return { ...status, ok: true, message: '便携后端已在运行' }
+async function requireFreeServicePort(settings) {
   if ((await probeHealth(settings)).ok) throw new Error('当前地址已有其他或来源未确认的服务；未启动第二个后端')
   const portBusy = await new Promise((done, rejectPromise) => {
     const target = new URL(settings.consoleHref)
@@ -1560,6 +1471,16 @@ async function startBackendRuntime(settings) {
     socket.once('timeout', () => { socket.destroy(); rejectPromise(new Error('目标端口检测超时，未启动后端')) })
   })
   if (portBusy) throw new Error('目标端口已被其他服务占用；未启动后端，请检查控制台地址和端口')
+}
+
+async function startBackendRuntime(settings) {
+  const targetHost = new URL(settings.consoleHref).hostname
+  if (!['127.0.0.1', 'localhost', '[::1]', '::1'].includes(targetHost)) throw new Error('便携进程只能在本机控制台地址启动；远程地址仅支持连接')
+  if (installStates.get(settings.backendDir)?.running || [...moduleStates.entries()].some(([id, state]) => id.startsWith(settings.backendDir + ':') && state.running)) throw new Error('正在安装后端或组件，请等待完成')
+  const status = await backendRuntimeStatus(settings)
+  if (!status.installed) throw new Error('后端未完整安装，请先安装或修复')
+  if (status.running) return { ...status, ok: true, message: '便携后端已在运行' }
+  await requireFreeServicePort(settings)
   const dataDir = join(settings.backendDir, 'data')
   mkdirSync(dataDir, { recursive: true })
   const adb = join(settings.backendDir, 'platform-tools', process.platform === 'win32' ? 'adb.exe' : 'adb')
@@ -1580,15 +1501,27 @@ async function startBackendRuntime(settings) {
   child.unref()
   // The bundled Python launcher execs the interpreter in place. Record the
   // final command after startup so stopping it can still verify its identity.
-  const healthy = await waitHealthy(settings, 180000)
-  let identity
-  try { identity = await processIdentity(child.pid) } catch (error) { child.kill(); throw error }
-  if (!identity) { child.kill(); throw new Error('无法记录后端进程身份，已取消启动') }
-  writeFileSync(join(settings.backendDir, 'backend.pid'), JSON.stringify({ pid: child.pid, identity, root: resolve(settings.backendDir) }))
-  if (!healthy) throw new Error('启动尚未就绪，请查看 backend.log 并刷新状态；不要重复启动')
-  const started = await backendRuntimeStatus(settings)
-  if (!started.running) throw new Error('服务已响应，但来源未能核验为此次便携后端；请检查端口和进程日志')
-  return { ...started, ok: true, message: '后端已启动' }
+  const pidPath = join(settings.backendDir, 'backend.pid')
+  let recorded = false
+  try {
+    if (!(await waitHealthy(settings, child))) throw new Error('服务启动失败，请查看 backend.log')
+    const identity = await processIdentity(child.pid)
+    if (!identity) throw new Error('无法记录服务进程身份')
+    writeFileSync(pidPath, JSON.stringify({ pid: child.pid, identity, root: resolve(settings.backendDir) }))
+    recorded = true
+    const started = await backendRuntimeStatus(settings)
+    if (!started.running) throw new Error('服务已响应，但来源未能核验为此次启动')
+    return { ...started, ok: true, message: '服务已启动' }
+  } catch (error) {
+    if (child.exitCode === null && child.signalCode === null) {
+      // This is the child we just spawned. Wait for its exit before rolling back.
+      const exited = new Promise(done => child.once('exit', done))
+      const forceStop = setTimeout(() => child.kill('SIGKILL'), 5000)
+      try { child.kill(); await exited } finally { clearTimeout(forceStop) }
+    }
+    if (recorded) rmSync(pidPath, { force: true })
+    throw error
+  }
 }
 
 /** 后端是否忙：任务、队列、PAZ 读取/核对、人工接管都算。 */
@@ -1607,7 +1540,9 @@ async function busyState(settings) {
   if (!payload || typeof payload.busy !== 'boolean') {
     return { ok: false, message: '后端忙碌状态格式不受支持，停在当前版本' }
   }
-  return { ok: true, busy: payload.busy, reasons: payload.reasons || [] }
+  const active = Array.isArray(payload.devices) && payload.devices.some(device => device?.busy || device?.takeover)
+  const reasons = Array.isArray(payload.reasons) ? payload.reasons : []
+  return { ok: true, busy: payload.busy || active, reasons: reasons.length ? reasons : ['设备正在执行或被接管'] }
 }
 
 /** 停止、安装、回退共用：有活就拒绝，状态查不到也拒绝（服务不在跑时放行）。 */
@@ -1631,9 +1566,12 @@ async function stopBackendRuntime(settings, options = {}) {
   if (!record || !Number.isSafeInteger(record.pid) || record.pid <= 1 || !record.identity || record.root !== resolve(settings.backendDir)) {
     return { ...(await backendRuntimeStatus(settings)), ok: false, message: '没有可核验的进程记录；未发送停止信号。旧版 PID 需手动核实后处理。' }
   }
+  // 停止是用户的明确意图：只提示会被中断的任务，不再拒绝。
+  // 换版（安装/回退）才拦（见 busyRefusal）。
+  let interrupted = []
   if (!options.force) {
-    const refusal = await busyRefusal(settings)
-    if (refusal) return { ...(await backendRuntimeStatus(settings)), ok: false, message: refusal }
+    const state = await busyState(settings).catch(() => ({ ok: false }))
+    if (state.ok && state.busy) interrupted = state.reasons || []
   }
   const actual = await processIdentity(record.pid)
   if (!actual) { rmSync(pidPath, { force: true }); return { ...(await backendRuntimeStatus(settings)), ok: true, message: '所记录的进程已不存在' } }
@@ -1653,7 +1591,158 @@ async function stopBackendRuntime(settings, options = {}) {
   for (let i = 0; i < 20 && await processIdentity(record.pid) === record.identity; i++) await new Promise(done => setTimeout(done, 100))
   if (await processIdentity(record.pid) === record.identity) throw new Error('进程尚未退出，已保留进程记录，请刷新状态')
   rmSync(pidPath, { force: true })
-  return { ...(await backendRuntimeStatus(settings)), ok: true, message: '已停止经过身份核验的便携后端' }
+  const note = interrupted.length ? `；中断了：${interrupted.slice(0, 4).join('；')}` : ''
+  return { ...(await backendRuntimeStatus(settings)), ok: true,
+    message: `已停止经过身份核验的便携后端${note}` }
+}
+
+const LOCAL_OAS_TASKS = ['HuijuanSuipian', 'Kun28Loop', 'WotuBattle', 'XuwuElite']
+const OAS_RUNTIME_EXCLUDES = [
+  '--exclude=__pycache__/', '--exclude=*.pyc', '--exclude=/log/', '--exclude=/data/',
+  '--exclude=/.onmyoji-oas-revision',
+  '--exclude=/config/deploy.yaml', '--exclude=/config/deploy.yaml.lock', '--exclude=/xuwu_progress.json',
+]
+
+async function stageOasCheckout(source, current, target) {
+  const files = await gitText(source, ['ls-files', '--cached', '-z'])
+  if (!files.ok || !files.stdout) throw new Error('无法读取仓库 OAS/ 的文件清单')
+  const sourceRoot = realpathSync(source)
+  const tracked = new Set(files.stdout.split('\0').filter(Boolean))
+  for (const name of tracked) {
+    if (['data/', 'log/'].some(prefix => name.startsWith(prefix))
+      || ['config/deploy.yaml', 'config/deploy.yaml.lock', 'xuwu_progress.json'].includes(name)) continue
+    const from = join(source, name)
+    const info = lstatSync(from, { throwIfNoEntry: false })
+    if (!info) continue
+    if (!info.isFile() || !realpathSync(from).startsWith(sourceRoot + sep)) {
+      throw new Error(`OAS 文件类型不受支持：${name}`)
+    }
+    const to = join(target, name)
+    mkdirSync(dirname(to), { recursive: true })
+    copyFileSync(from, to)
+    chmodSync(to, info.mode & 0o777)
+  }
+  for (const name of LOCAL_OAS_TASKS) {
+    const relative = join('tasks', name)
+    const to = join(target, relative)
+    if (existsSync(to)) continue
+    const from = [join(source, relative), join(current, relative)].find(path => existsSync(path))
+    if (from) cpSync(from, to, { recursive: true, filter: path => {
+      const info = lstatSync(path)
+      if (info.isSymbolicLink()) throw new Error(`OAS 本地任务包含符号链接：${path}`)
+      return info.isDirectory() ? !path.endsWith(sep + '__pycache__') : /\.(py|png)$/.test(path)
+    } })
+  }
+  if (!existsSync(join(target, 'config', 'template.json')) || !existsSync(join(target, 'tasks', 'base_task.py'))) {
+    throw new Error('仓库 OAS/ 缺少运行所需的文件')
+  }
+}
+
+async function syncOasCheckout(settings, mode) {
+  const status = await backendRuntimeStatus(settings)
+  const source = settings.root && join(settings.root, 'OAS')
+  const current = join(status.consoleDir, 'OAS')
+  if (!source || !existsSync(join(source, '.git'))) throw new Error('请在插件配置中指定包含 OAS Git 仓库的控制台目录')
+  if (!status.installed || !existsSync(current) || lstatSync(current).isSymbolicLink()
+    || existsSync(join(current, '.git')) || sameRealPath(source, current)) {
+    throw new Error('请先安装带有 OAS 的正式服务包')
+  }
+  const stage = mkdtempSync(join(settings.backendDir, '.oas-sync-'))
+  const next = join(stage, 'next')
+  const previous = join(stage, 'previous')
+  const wasRunning = status.running
+  let switched = false
+  let completed = false
+  let stoppedForUpdate = false
+  try {
+    await stageOasCheckout(source, current, next)
+    const diff = await execText('rsync', ['-rcpni', '--delete', ...OAS_RUNTIME_EXCLUDES, next + sep, current + sep])
+    if (!diff.ok) throw new Error(diff.stderr.trim() || '无法比较 OAS 版本')
+    // openrsync also lists timestamp-only changes without -t.
+    const changedFiles = diff.stdout.split('\n').filter(line => line && !/^\.f\.\.[tT]\.{4} /.test(line)).join('\n')
+    if (mode === 'check' || !changedFiles) {
+      return { ok: true, changes: changedFiles, message: changedFiles ? 'OAS 有待同步的改动' : 'OAS 已同步' }
+    }
+
+    const revision = await gitText(source, ['rev-parse', 'HEAD'])
+    if (!revision.ok) throw new Error('无法读取 OAS 版本')
+    const changes = await gitText(source, ['status', '--porcelain', '--untracked-files=no'])
+    if (!changes.ok) throw new Error('无法确认 OAS 工作区状态')
+    writeFileSync(join(next, '.onmyoji-oas-revision'), revision.stdout.trim() + (changes.stdout.trim() ? ' + 本地修改' : ''))
+
+    if (mode === 'offline' && wasRunning) throw new Error('请先在「诊断 → 服务」停止服务，再使用 --no-restart')
+    if (wasRunning) {
+      const stopped = await stopBackendRuntime(settings)
+      if (!stopped.ok) throw new Error(stopped.message)
+      stoppedForUpdate = true
+    } else {
+      await requireFreeServicePort(settings)
+    }
+
+    // The OAS bridge stores live data outside this tree. Carry forward files
+    // also used by older OAS versions inside the deployment.
+    for (const path of ['data', 'log', 'config/deploy.yaml', 'xuwu_progress.json']) {
+      const from = join(current, path)
+      if (existsSync(from)) cpSync(from, join(next, path), { recursive: true })
+    }
+    renameSync(current, previous)
+    renameSync(next, current)
+    switched = true
+    if (mode !== 'offline') await startBackendRuntime(settings)
+    completed = true
+    return { ok: true, message: mode === 'offline' ? 'OAS 已同步，可在面板启动服务' : 'OAS 已同步，服务已就绪' }
+  } catch (error) {
+    if (existsSync(previous)) {
+      try {
+        if (switched) renameSync(current, join(stage, 'failed'))
+        renameSync(previous, current)
+        if (wasRunning) await startBackendRuntime(settings)
+      } catch (recovery) {
+        throw new Error(`${error.message}；恢复服务失败：${recovery.message}${existsSync(previous) ? `；原版保存在 ${previous}` : ''}`)
+      }
+      throw new Error(`${error.message}；已恢复上一版 OAS`)
+    }
+    if (stoppedForUpdate) {
+      try { await startBackendRuntime(settings) } catch (recovery) {
+        throw new Error(`${error.message}；原服务恢复失败：${recovery.message}`)
+      }
+    }
+    throw error
+  } finally {
+    if (completed || !existsSync(previous)) {
+      rmSync(stage, { recursive: true, force: true })
+    }
+  }
+}
+
+async function runRuntimeAction(res, settings, action, mode) {
+  const key = settings.backendDir
+  if (runtimeOperations.has(key) || installStates.get(key)?.running
+    || [...moduleStates.entries()].some(([id, state]) => id.startsWith(key + ':') && state.running)) {
+    sendJSON(res, 409, { ok: false, message: '已有服务维护操作，请稍后重试' })
+    return
+  }
+  runtimeOperations.add(key)
+  try {
+    let result
+    if (action === 'sync-oas') {
+      result = await syncOasCheckout(settings, mode)
+    } else {
+      if (action === 'stop' || action === 'restart') {
+        result = await stopBackendRuntime(settings)
+        if (!result.ok) {
+          sendJSON(res, 409, result)
+          return
+        }
+      }
+      if (action === 'start' || action === 'restart') result = await startBackendRuntime(settings)
+    }
+    sendJSON(res, 200, result)
+  } catch (error) {
+    sendJSON(res, 500, { ok: false, message: String(error?.message || error) })
+  } finally {
+    runtimeOperations.delete(key)
+  }
 }
 
 async function handleBackendRuntime(req, res, settings) {
@@ -1682,7 +1771,7 @@ async function handleBackendRuntime(req, res, settings) {
     return
   }
   if (method !== 'POST') {
-    sendJSON(res, 405, { ok: false, message: '仅支持 GET status/check/log 与 POST install/start/stop/rollback' })
+    sendJSON(res, 405, { ok: false, message: '仅支持 GET status/check/log 与 POST install/start/stop/restart/rollback/sync-oas' })
     return
   }
   try {
@@ -1702,16 +1791,18 @@ async function handleBackendRuntime(req, res, settings) {
       try { sendJSON(res, 200, await restoreBackendBackup(settings)) } finally { runtimeOperations.delete(settings.backendDir) }
       return
     }
-    if (action === 'start') {
-      if (runtimeOperations.has(settings.backendDir)) throw new Error('已有后端维护操作，请稍后重试')
-      runtimeOperations.add(settings.backendDir)
-      try { sendJSON(res, 200, await startBackendRuntime(settings)) } finally { runtimeOperations.delete(settings.backendDir) }
-      return
-    }
-    if (action === 'stop') {
-      if (runtimeOperations.has(settings.backendDir) || installStates.get(settings.backendDir)?.running || [...moduleStates.entries()].some(([id, state]) => id.startsWith(settings.backendDir + ':') && state.running)) throw new Error('已有维护操作，请稍后重试')
-      runtimeOperations.add(settings.backendDir)
-      try { sendJSON(res, 200, await stopBackendRuntime(settings)) } finally { runtimeOperations.delete(settings.backendDir) }
+    if (['start', 'stop', 'restart', 'sync-oas'].includes(action)) {
+      const mode = url.searchParams.get('mode') || 'apply'
+      if (action === 'sync-oas' && !['apply', 'check', 'offline'].includes(mode)) {
+        sendJSON(res, 400, { ok: false, message: '未知的 OAS 同步模式' })
+        return
+      }
+      if (action === 'sync-oas' && (!settings.root || !url.searchParams.has('root')
+        || !sameRealPath(url.searchParams.get('root'), settings.root))) {
+        sendJSON(res, 409, { ok: false, message: '当前仓库与面板配置的控制台目录不一致' })
+        return
+      }
+      await runRuntimeAction(res, settings, action, mode)
       return
     }
     sendJSON(res, 404, { ok: false, message: `未知操作：${action}` })
