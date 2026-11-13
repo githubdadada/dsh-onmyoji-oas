@@ -366,6 +366,14 @@ async function handleControl(req, res, settings) {
     return
   }
   if (action === 'start') {
+    if (existsSync(join(settings.backendDir, 'installed.json'))) {
+      sendJSON(res, 409, {
+        ok: false, running: false, canStart: false, url: settings.consoleHref,
+        message: '已安装便携后端时不要启动源码后端（数据目录不同，面板会连到仓库 data）。'
+          + '请在「诊断」里用便携后端的启动按钮。',
+      })
+      return
+    }
     const current = await probeHealth(settings)
     if (current.ok) {
       sendJSON(res, 200, { ...(await backendStatus(settings)), message: '控制台服务已在运行' })
