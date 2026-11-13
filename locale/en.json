@@ -25,5 +25,15 @@
     "deferred": "Deferred",
     "skipped": "Skipped",
     "idle": "Idle"
+  },
+  "reads": {
+    "title": "PAZ reads",
+    "sub": "Device: {name} (filtered, newest first)",
+    "refresh": "Refresh",
+    "all": "Read all",
+    "reading": "Reading…",
+    "ok": "OK",
+    "failAt": "Failed at {step}",
+    "empty": "No reads for this device today"
   }
 }

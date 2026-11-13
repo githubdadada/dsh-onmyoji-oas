@@ -25,5 +25,15 @@
     "deferred": "已推迟",
     "skipped": "本周期跳过",
     "idle": "空闲"
+  },
+  "reads": {
+    "title": "PAZ 读取记录",
+    "sub": "当前设备：{name}（按设备筛选，新→旧）",
+    "refresh": "刷新",
+    "all": "全部读取",
+    "reading": "读取中…",
+    "ok": "成功",
+    "failAt": "失败于 {step}",
+    "empty": "这台设备今天还没有读取记录"
   }
 }

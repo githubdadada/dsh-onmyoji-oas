@@ -1581,13 +1581,35 @@ async function startBackendRuntime(settings) {
   return { ...started, ok: true, message: '后端已启动' }
 }
 
-async function stopBackendRuntime(settings) {
+/** 正在跑的任务；换版/停止前用它确认可以安全中断。 */
+async function runningTasks(settings) {
+  try {
+    const health = await probeHealth(settings)
+    if (!health.ok) return []
+    const response = await fetch(new URL(`${settings.consoleHref}/api/running`), { signal: AbortSignal.timeout(4000) })
+    if (!response.ok) return []
+    const payload = await response.json()
+    return Object.entries(payload.running || {}).map(([serial, item]) => ({ serial, task: item.task_id }))
+  } catch {
+    return []
+  }
+}
+
+async function stopBackendRuntime(settings, options = {}) {
   const pidPath = join(settings.backendDir, 'backend.pid')
   let record
   try { record = JSON.parse(readFileSync(pidPath, 'utf8')) } catch { /* no verified record */ }
   if (!record && !(await probeHealth(settings)).ok) return { ...(await backendRuntimeStatus(settings)), ok: true, message: '便携后端未运行' }
   if (!record || !Number.isSafeInteger(record.pid) || record.pid <= 1 || !record.identity || record.root !== resolve(settings.backendDir)) {
     return { ...(await backendRuntimeStatus(settings)), ok: false, message: '没有可核验的进程记录；未发送停止信号。旧版 PID 需手动核实后处理。' }
+  }
+  if (!options.force) {
+    const running = await runningTasks(settings)
+    if (running.length) {
+      const who = running.map(item => `${item.serial} ${item.task}`).join('、')
+      return { ...(await backendRuntimeStatus(settings)), ok: false,
+        message: `还有任务在跑（${who}）；等它们结束后再停止或换版，或先到页面停止任务` }
+    }
   }
   const actual = await processIdentity(record.pid)
   if (!actual) { rmSync(pidPath, { force: true }); return { ...(await backendRuntimeStatus(settings)), ok: true, message: '所记录的进程已不存在' } }

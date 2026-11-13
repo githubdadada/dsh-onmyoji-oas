@@ -2215,6 +2215,60 @@ window.__ModuleLoader__.load({
           : h('p', { className: 'onm-card-desc', role: 'status' }, items ? '这个角色还没有绘卷记录。' : '读取中…'))
     }
 
+    /**
+     * PAZ 读取记录：每次读取一个 read_id，按当前设备筛选。
+     * 成功显示实际角色/快照，失败显示停在哪一步和原因（docs/19 读取日志）。
+     */
+    function PazReads({ t, device, revision }) {
+      const [rows, setRows] = useState([])
+      const [error, setError] = useState('')
+      const [busy, setBusy] = useState('')
+      const serial = device?.serial || ''
+      const load = useCallback(() => {
+        if (!serial) return
+        requestJSON(`${API}/task-records/reads?device=${enc(serial)}&limit=20`).then(
+          data => { setRows(data.reads || []); setError('') },
+          failure => setError(failure.message),
+        )
+      }, [serial])
+      useEffect(() => { load() }, [load, revision])
+      async function readAll() {
+        setBusy('all'); setError('')
+        try {
+          await postJSON('/task-records/reads', { serials: [], source: 'all' })
+          load()
+        } catch (failure) { setError(failure.message) } finally { setBusy('') }
+      }
+      const tone = (row) => row.result === 'success' ? 'good' : 'bad'
+      return h('div', { className: 'onm-card onm-reads' },
+        h('div', { className: 'onm-reads-head' },
+          h('strong', null, t('reads.title')),
+          h('span', { className: 'onm-reads-sub' },
+            tf(t, 'reads.sub', { name: (device && device.name) || serial || '-' })),
+          h('button', { type: 'button', className: 'onm-btn small',
+            onClick: load, disabled: !serial }, t('reads.refresh')),
+          h('button', { type: 'button', className: 'onm-btn small',
+            onClick: readAll, disabled: busy === 'all' },
+            t(busy === 'all' ? 'reads.reading' : 'reads.all'))),
+        error ? h('p', { className: 'onm-card-desc fail' }, error) : null,
+        rows.length === 0
+          ? h('p', { className: 'onm-card-desc' }, t('reads.empty'))
+          : h('div', { className: 'onm-reads-list' },
+            rows.map((row) => h('div', { className: 'onm-reads-row', key: row.read_id },
+              h('span', { className: 'onm-reads-when' },
+                fmtTime(Date.parse(row.ended_at || row.started_at) / 1000)),
+              h('span', { className: 'onm-reads-src' }, row.source || '-'),
+              h('span', { className: 'onm-reads-state ' + tone(row) },
+                row.result === 'success' ? t('reads.ok')
+                  : tf(t, 'reads.failAt', { step: row.step || '?' })),
+              h('span', { className: 'onm-reads-role' }, row.account || row.role || '-'),
+              h('span', { className: 'onm-reads-id', title: row.read_id },
+                (row.read_id || '').slice(0, 8)),
+              h('span', { className: 'onm-reads-msg' },
+                row.result === 'success' ? t('reads.ok') : (row.reason || ''))))),
+      )
+    }
+
     function TaskRecords({ t, device, features, warmDevice, warming = false }) {
       const [cycle, setCycle] = useState('daily')
       const [role, setRole] = useState('')
@@ -2320,6 +2374,7 @@ window.__ModuleLoader__.load({
       }
 
       return h('section', { className: 'onm-records', 'aria-label': t('tab.records') },
+        h(PazReads, { t, device, revision }),
         h('div', { className: 'onm-card onm-records-head' },
           h('div', { className: 'onm-records-title' },
             h('div', null,
@@ -4108,6 +4163,13 @@ window.__ModuleLoader__.load({
 .onm-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
 .onm-account-select{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-secondary)}
 .onm-account-select select{max-width:min(240px,65vw)}
+.onm-reads{margin:0 0 14px}.onm-reads-head{align-items:center;display:flex;gap:8px;margin:0 0 8px}
+.onm-reads-sub{color:var(--dsw-alias-label-tertiary);font-size:12px;margin-right:auto}
+.onm-reads-list{display:grid;gap:4px}
+.onm-reads-row{display:grid;gap:8px;grid-template-columns:78px 110px 120px 1fr 64px 2fr;font-size:12px;color:var(--dsw-alias-label-secondary)}
+.onm-reads-state.good{color:var(--dsw-alias-brand-primary)}.onm-reads-state.bad{color:var(--dsw-alias-label-warn,#c98a00)}
+.onm-reads-msg,.onm-reads-role{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onm-reads-id{font-family:ui-monospace,monospace;color:var(--dsw-alias-label-tertiary)}
 .onm-guard{margin:18px 0 0}.onm-guard-list{display:grid;gap:8px}
 .onm-guard-row{align-items:center;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:10px;display:flex;gap:12px;justify-content:space-between;padding:10px 12px}
 .onm-guard-main{display:grid;gap:2px;min-width:0}
