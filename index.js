@@ -1194,6 +1194,8 @@ async function coreUpdateStatus(settings) {
 }
 
 async function installBackendRuntimeAsync(settings, override = {}) {
+  const refusal = await busyRefusal(settings)
+  if (refusal) throw new Error(refusal)
   const bundleUrl = String(override.url || settings.consoleBundleUrl || '').trim()
   const expectedSha = String(override.sha256 || settings.consoleBundleSha256 || '').trim()
   if (!/^[a-f0-9]{64}$/i.test(expectedSha)) throw new Error('缺少可信的核心包 SHA256；请更新索引或配置 consoleBundleSha256')
@@ -1581,18 +1583,36 @@ async function startBackendRuntime(settings) {
   return { ...started, ok: true, message: '后端已启动' }
 }
 
-/** 正在跑的任务；换版/停止前用它确认可以安全中断。 */
-async function runningTasks(settings) {
+/** 后端是否忙：任务、队列、PAZ 读取/核对、人工接管都算。 */
+async function busyState(settings) {
+  let response
   try {
-    const health = await probeHealth(settings)
-    if (!health.ok) return []
-    const response = await fetch(new URL(`${settings.consoleHref}/api/running`), { signal: AbortSignal.timeout(4000) })
-    if (!response.ok) return []
-    const payload = await response.json()
-    return Object.entries(payload.running || {}).map(([serial, item]) => ({ serial, task: item.task_id }))
+    response = await fetch(new URL(`${settings.consoleHref}/api/busy`),
+      { signal: AbortSignal.timeout(4000) })
   } catch {
-    return []
+    return { ok: false, message: '查不到后端忙碌状态，停在当前版本；请确认服务在线后重试' }
   }
+  if (!response.ok) {
+    return { ok: false, message: `查不到后端忙碌状态（HTTP ${response.status}），停在当前版本` }
+  }
+  const payload = await response.json().catch(() => null)
+  if (!payload || typeof payload.busy !== 'boolean') {
+    return { ok: false, message: '后端忙碌状态格式不受支持，停在当前版本' }
+  }
+  return { ok: true, busy: payload.busy, reasons: payload.reasons || [] }
+}
+
+/** 停止、安装、回退共用：有活就拒绝，状态查不到也拒绝（服务不在跑时放行）。 */
+async function busyRefusal(settings) {
+  const health = await probeHealth(settings)
+  if (!health.ok) return ''            // 后端没在跑，没有可中断的工作
+  const state = await busyState(settings)
+  if (!state.ok) return state.message
+  if (state.busy) {
+    const who = (state.reasons || []).slice(0, 4).join('；')
+    return `还有工作在进行（${who}）；等它结束后再停止或换版`
+  }
+  return ''
 }
 
 async function stopBackendRuntime(settings, options = {}) {
@@ -1604,12 +1624,8 @@ async function stopBackendRuntime(settings, options = {}) {
     return { ...(await backendRuntimeStatus(settings)), ok: false, message: '没有可核验的进程记录；未发送停止信号。旧版 PID 需手动核实后处理。' }
   }
   if (!options.force) {
-    const running = await runningTasks(settings)
-    if (running.length) {
-      const who = running.map(item => `${item.serial} ${item.task}`).join('、')
-      return { ...(await backendRuntimeStatus(settings)), ok: false,
-        message: `还有任务在跑（${who}）；等它们结束后再停止或换版，或先到页面停止任务` }
-    }
+    const refusal = await busyRefusal(settings)
+    if (refusal) return { ...(await backendRuntimeStatus(settings)), ok: false, message: refusal }
   }
   const actual = await processIdentity(record.pid)
   if (!actual) { rmSync(pidPath, { force: true }); return { ...(await backendRuntimeStatus(settings)), ok: true, message: '所记录的进程已不存在' } }
@@ -1672,6 +1688,8 @@ async function handleBackendRuntime(req, res, settings) {
     }
     if (action === 'rollback') {
       if (runtimeOperations.has(settings.backendDir)) throw new Error('已有后端维护操作，请稍后重试')
+      const refusal = await busyRefusal(settings)
+      if (refusal) throw new Error(refusal)
       runtimeOperations.add(settings.backendDir)
       try { sendJSON(res, 200, await restoreBackendBackup(settings)) } finally { runtimeOperations.delete(settings.backendDir) }
       return
