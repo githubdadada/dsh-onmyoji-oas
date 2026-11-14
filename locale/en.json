@@ -4,6 +4,9 @@
     "description": "Opens the OnmyojiAutoScript console from a left-sidebar entry: OAS version and updates, tasks, devices, schedules, live screen, and diagnostics."
   },
   "guard": {
+    "daily": "Daily tasks",
+    "weekly": "Weekly tasks",
+    "taskOff": "Guardian off",
     "title": "Account guardian",
     "hint": "Uses PAZ readings to decide what this account should do; exits the game when done and wakes at the next check.",
     "next": "Next check {time} ({reason})",
@@ -35,5 +38,11 @@
     "ok": "OK",
     "failAt": "Failed at {step}",
     "empty": "No reads for this device today"
+  },
+  "actions": {
+    "pauseTask": "Pause (keep game)"
+  },
+  "toast": {
+    "paused": "Paused; game kept"
   }
 }

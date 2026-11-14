@@ -28,6 +28,30 @@ window.__ModuleLoader__.load({
 
     // [key, zh, en] keeps both dictionaries structurally identical.
     const TEXT = [
+      ["guard.daily","每日事项","Daily tasks"],
+      ["guard.weekly","每周事项","Weekly tasks"],
+      ["guard.taskOff","守护已关闭","Guardian off"],
+      ["guard.title","账号守护","Account guardian"],
+      ["guard.hint","按账号进度和任务开放时间检查每日、每周事项。","Checks daily and weekly tasks against account progress and availability."],
+      ["guard.next","下次 {time} 检查（{reason}）","Next check {time} ({reason})"],
+      ["guard.noReason","定期检查","periodic"],
+      ["guard.checkNow","立即检查","Check now"],
+      ["guard.defer","推迟 30 分钟","Defer 30 min"],
+      ["guard.skip","本周期跳过","Skip this period"],
+      ["guard.takeover","接管游戏","Take over"],
+      ["guard.release","交回守护","Hand back"],
+      ["guard.pause","暂停账号","Pause account"],
+      ["guard.resume","恢复账号","Resume account"],
+      ["guard.stop","停止本次","Stop this run"],
+      ["guard.done","已完成","Done"],
+      ["guard.run","已派发","Dispatched"],
+      ["guard.read","需要读取","Needs a read"],
+      ["guard.wait","等待中","Waiting"],
+      ["guard.review","待核对","Needs a look"],
+      ["guard.mismatch","角色不符","Role mismatch"],
+      ["guard.deferred","已推迟","Deferred"],
+      ["guard.skipped","本周期跳过","Skipped"],
+      ["guard.idle","空闲","Idle"],
       ['plans.fixedCount', '固定 {n} 次', 'Fixed: {n} runs'],
       ['plans.defaultCount', '次数跟随任务默认设置；未设置次数的任务按自身规则执行', 'Runs follow task defaults; tasks without run counts use their own rules'],
       ['diag.moduleDescription', '本地模型所需依赖；模型文件需单独放置。', 'Dependencies for local models; model files are supplied separately.'],
@@ -74,7 +98,7 @@ window.__ModuleLoader__.load({
       ['data.maintenance', '维护信息', 'Maintenance'],
       ['diag.currentInstance', '当前连接的运行环境', 'Connected runtime'],
       ['diag.sourceInstance', '源码后端', 'Source backend'],
-      ['diag.portableInstance', '便携后端', 'Portable backend'],
+      ['diag.portableInstance', '面板服务', 'Panel service'],
       ['diag.unknownInstance', '来源未确认；请更新后端后再管理进程', 'Unknown origin; update the backend before managing processes'],
       ['diag.instanceHint', '下方维护按对象分组，停止或重启前请确认当前来源。', 'Maintenance is grouped by target. Check the connected runtime before stopping or restarting.'],
       ['diag.moduleMounted', '当前便携进程已挂载依赖；模型需另行配置', 'Mounted in the portable process; configure a model separately'],
@@ -163,9 +187,6 @@ window.__ModuleLoader__.load({
       ['status.deviceOff', '设备离线', 'Device offline'],
       ['actions.refresh', '刷新', 'Refresh'],
       ['actions.openConsole', '打开原控制台', 'Open console'],
-      ['actions.startService', '启动本地服务', 'Start service'],
-      ['actions.stopService', '停止本地服务', 'Stop service'],
-      ['actions.starting', '正在启动…', 'Starting…'],
       ['actions.docs', '安装文档', 'Install docs'],
       ['actions.repo', 'GitHub 仓库', 'GitHub repo'],
       ['actions.run', '开始', 'Start'],
@@ -251,16 +272,12 @@ window.__ModuleLoader__.load({
       ['overview.heroReadyBody', '当前设备：{name}。提交后会检查游戏状态，再执行任务。', 'Current device: {name}. The game is checked before execution.'],
       ['overview.heroRunTitle', '任务正在执行', 'Task running'],
       ['overview.heroRunBody', '{task} 正在 {device} 上运行，可随时停止。', '{task} is running on {device}; stop it at any time.'],
-      ['overview.heroOfflineTitle', '先启动本地服务', 'Start the local service'],
-      ['overview.heroOfflineBody', '页面已加载，但本地控制台未运行。启动后即可读取 OAS 任务、设备与证据。', 'The page is loaded, but the local console is not running. Start it to read OAS tasks, devices, and evidence.'],
       ['overview.heroIdleTitle', '先连接一台设备', 'Connect a device'],
       ['overview.heroIdleBody', '连接模拟器并确认阴阳师已打开，再开始一键日常或单项任务。', 'Connect an emulator, make sure Onmyoji is open, then start a routine or a single task.'],
-      ['overview.heroRuntimeTitle', '先启动便携后端', 'Start the portable backend'],
+      ['overview.heroRuntimeTitle', '先启动服务', 'Start the service'],
       ['overview.heroRuntimeBody', '后端已安装但未运行，点击启动；首次启动需要几秒。', 'The backend is installed but not running. Start it; the first launch takes a few seconds.'],
-      ['overview.heroInstallTitle', '一键安装后端', 'Install the backend'],
+      ['overview.heroInstallTitle', '安装服务', 'Install the service'],
       ['overview.heroInstallBody', '自动安装 Python、控制台和 OAS；不需要 .app，也不需要手动装 Python。macOS arm64 核心约 534MiB。', 'Installs Python, the console, and OAS automatically; no .app and no manual Python setup. About 700MB on first run.'],
-      ['overview.pathHint', '在仓库根目录运行', 'Run in the repository root'],
-      ['overview.serviceHint', '也可在终端执行 ./start.sh --foreground', 'Or run ./start.sh --foreground in a terminal'],
       ['overview.oneclick', '一键日常', 'Daily routine'],
       ['overview.browseTasks', '浏览任务库', 'Browse tasks'],
       ['overview.manageDevices', '管理设备', 'Manage devices'],
@@ -293,9 +310,6 @@ window.__ModuleLoader__.load({
       ['overview.previewFirst', '请先预览变更', 'Preview changes first'],
       ['overview.steps', '步骤', 'Steps'],
       ['overview.restartNote', '更新后建议重启本地服务，使新代码完全生效。', 'Restart the local service after updating so the new code takes effect.'],
-      ['overview.noRootTitle', '未找到控制台目录', 'Console directory not found'],
-      ['overview.noRootBody', '插件已加载，但没有找到 OAS 控制台仓库。请先启动控制台（./start.sh），或在配置文件中填写 root。', 'The plugin loaded, but no OAS console checkout was found. Start the console (./start.sh) or set root in the config file.'],
-      ['overview.configHint', '配置文件', 'Config file'],
       ['overview.upToDate', '与远端同步', 'Up to date with upstream'],
       ['overview.behind', '远端领先 {n} 个提交', 'Upstream is ahead by {n} commits'],
       ['overview.ahead', '本地领先 {n} 个提交', 'Local is ahead by {n} commits'],
@@ -384,7 +398,6 @@ window.__ModuleLoader__.load({
       ['diag.autostartOn', '已启用', 'Enabled'],
       ['diag.autostartOff', '未启用', 'Disabled'],
       ['diag.exported', '诊断包已生成', 'Diagnostics archive created'],
-      ['diag.stopConfirm', '停止本地服务会中断正在执行的任务，确定停止？', 'Stopping the local service interrupts running tasks. Stop it?'],
       ['diag.exportPath', '路径', 'Path'],
       ['diag.healthOffline', '本地服务不可用', 'The local service is unavailable'],
       ['diag.evidence', '证据库', 'Evidence DB'],
@@ -429,19 +442,17 @@ window.__ModuleLoader__.load({
       ['diag.oasMirrorHint', '在 ~/.dsh/onmyoji-oas.json 填写 oasMirrorUrl', 'Set oasMirrorUrl in ~/.dsh/onmyoji-oas.json'],
       ['diag.oasNotInstalled', '尚未安装 OAS', 'OAS is not installed'],
       ['diag.oasUpdateHint', '下载或更新后请重启控制台，使新代码生效。', 'Restart the console after downloading or updating.'],
-      ['diag.oasRestart', '重启控制台', 'Restart console'],
-      ['diag.oasRestarting', '重启中…', 'Restarting…'],
       ['diag.oasTrackedDirty', '已保护本地修改：镜像更新暂不可用，当前运行不受影响。请先核对并备份修改。', 'The update is blocked by uncommitted tracked changes'],
       ['diag.oasInstallHint', '将克隆到 {path}；目标目录非空时不会覆盖', 'Clones into {path}; a non-empty target is not overwritten'],
-      ['diag.backendRuntime', '便携后端', 'Portable backend'],
+      ['diag.backendRuntime', '服务', 'Service'],
       ['diag.backendRuntimeDesc', '一键安装 Python + 控制台 + OAS；不需要 .app，也不需要手动装 Python', 'Install Python, console, and OAS in one click; no .app and no manual Python setup'],
-      ['diag.backendInstall', '一键安装后端', 'Install backend'],
+      ['diag.backendInstall', '安装服务', 'Install service'],
       ['diag.backendInstalling', '安装中…（首次可能较久）', 'Installing… (the first run can take a while)'],
       ['diag.backendInstallingShort', '安装中…', 'Installing…'],
       ['diag.backendInstalled', '后端已安装', 'Backend installed'],
-      ['diag.backendStart', '启动后端', 'Start backend'],
+      ['diag.backendStart', '启动服务', 'Start service'],
       ['diag.backendStarting', '启动中…', 'Starting…'],
-      ['diag.backendStop', '停止后端', 'Stop backend'],
+      ['diag.backendStop', '停止服务', 'Stop service'],
       ['diag.backendStopping', '停止中…', 'Stopping…'],
       ['diag.backendDir', '安装目录', 'Install directory'],
       ['diag.backendBundle', '安装包', 'Bundle'],
@@ -452,7 +463,7 @@ window.__ModuleLoader__.load({
       ['diag.backendStopped', '未运行', 'Stopped'],
       ['diag.backendNoBundle', '未配置安装包地址', 'Bundle URL is not configured'],
       ['diag.backendConfirmInstall', '将下载并安装核心包到 {dir}，macOS arm64 约 464MiB，继续？', 'Download and install the core package into {dir} (about 464MiB on macOS arm64). Continue?'],
-      ['diag.backendConfirmStop', '停止后端会中断正在执行的任务，继续？', 'Stopping the backend interrupts running tasks. Continue?'],
+      ['diag.backendConfirmStop', '停止服务？', 'Stop the service?'],
       ['diag.backendOas', 'OAS', 'OAS'],
       ['diag.backendOasReady', '已包含', 'Included'],
       ['diag.backendOasMissing', '缺失', 'Missing'],
@@ -478,19 +489,18 @@ window.__ModuleLoader__.load({
       ['diag.moduleRemove', '移除组件', 'Remove module'],
       ['diag.moduleRemoveConfirm', '移除 {name}？请先停止便携后端；模型文件不会被删除。', 'Remove {name}? Stop the portable backend first. Model files are not deleted.'],
       ['diag.moduleInstallConfirm', '将下载 {name}（约 {size}），继续？', 'Download {name} (about {size})?'],
-      ['diag.moduleRestartHint', '安装组件后重启便携后端生效；移除组件前先停止后端。', 'Restart the portable backend after installing; stop it before removing a module.'],
+      ['diag.moduleRestartHint', '安装组件后重启服务生效；移除组件前先停止服务。', 'Restart the service after installing; stop it before removing a module.'],
       ['diag.moduleModelHint', '组件不包含模型；本地模型目录：{path}。依赖安装成功不代表模型已就绪。', 'Models are not included. Local model directory: {path}. Installed dependencies do not mean the model is ready.'],
       ['diag.moduleUnsupported', '当前平台暂不支持该组件', 'This module is not available on this platform'],
       ['diag.moduleSize', '组件大小', 'Module size'],
       ['diag.moduleRequiresCore', '需要核心版本', 'Requires core'],
       ['diag.moduleCoreVersion', '当前核心 {current}，组件需要 {required} 或更高。', 'Current core {current}; this module requires {required} or newer.'],
       ['diag.moduleError', '组件安装失败', 'Module install failed'],
-      ['diag.moduleRestart', '重启便携后端', 'Restart portable backend'],
+      ['diag.moduleRestart', '重启服务', 'Restart service'],
       ['diag.moduleRestarting', '重启中…', 'Restarting…'],
       ['diag.moduleCoreMissing', '请先安装便携后端；组件安装会校验核心版本。', 'Install the portable backend first; module installation validates the core version.'],
-      ['overview.installBackend', '一键安装后端', 'Install backend'],
-      ['overview.installBackendHint', 'macOS arm64 核心约 534MiB，自动装好 Python、控制台和 OAS', 'About 700MB on first run; installs Python, console, and OAS'],
-      ['overview.startBackendRuntime', '启动后端', 'Start backend'],
+      ['overview.installBackend', '安装服务', 'Install service'],
+      ['overview.startBackendRuntime', '启动服务', 'Start service'],
       ['rail.screen', '设备画面', 'Device screen'],
       ['rail.refresh', '刷新画面', 'Refresh screen'],
       ['rail.recent', '最近执行', 'Recent runs'],
@@ -507,7 +517,6 @@ window.__ModuleLoader__.load({
       ['toast.saved', '任务默认配置已保存', 'Task defaults saved'],
       ['toast.toggled', '任务开关已更新', 'Task switch updated'],
       ['toast.backendStarted', '本地服务已启动', 'Local service started'],
-      ['toast.backendStopped', '本地服务已停止', 'Local service stopped'],
       ['toast.connected', '连接指令已发送', 'Connect requested'],
       ['toast.warmed', '拉起指令已发送', 'Warm-up requested'],
       ['toast.deviceAdded', '设备已登记', 'Device registered'],
@@ -887,6 +896,7 @@ window.__ModuleLoader__.load({
             const defs = [['health', '/health'], ['running', '/running']]
             if (dataRef.current.health?.features?.executions) defs.push(['executions', '/executions'])
             if (dataRef.current.health?.features?.manual_queue) defs.push(['queue', '/manual-queue'])
+            if (dataRef.current.health?.features?.guard) defs.push(['guard', '/guard'])
             if (dataRef.current.health?.features?.task_usage) defs.push(['usage', '/task-usage'])
             const tickets = defs.map(([key]) => resourceVersions.current[key] = (resourceVersions.current[key] || 0) + 1)
             const fresh = index => resourceVersions.current[defs[index]?.[0]] === tickets[index]
@@ -974,18 +984,10 @@ window.__ModuleLoader__.load({
         notify(tRef.current('toast.refreshed'))
       }), [loadAll, notify, runAction])
 
-      const startBackend = useCallback(() => runAction('backend', async () => {
-        const result = await requestJSON(CONTROL + '/start', { method: 'POST' })
-        if (!result.running) throw new Error(result.message || tRef.current('toast.failed'))
-        notify(tRef.current('toast.backendStarted'))
-        await loadAll()
-        return true
-      }), [loadAll, notify, runAction])
-
-      const stopBackend = useCallback(() => runAction('backend', async () => {
-        const result = await requestJSON(CONTROL + '/stop', { method: 'POST' })
-        if (result.running) throw new Error(result.message || tRef.current('toast.failed'))
-        notify(tRef.current('toast.backendStopped'))
+      const pauseDevice = useCallback((serial, executionId) => runAction('pause:' + serial, async () => {
+        if (!/^[a-f0-9]{32}$/.test(executionId || '')) throw new Error(tRef.current('execution.statusUnavailable'))
+        const result = await postJSON(`/executions/${enc(executionId)}/pause`, { minutes: 30 })
+        notify(result.execution?.result?.message || tRef.current('toast.paused'))
         await loadAll()
         return true
       }), [loadAll, notify, runAction])
@@ -1330,16 +1332,6 @@ window.__ModuleLoader__.load({
         return true
       }), [loadAll, notify, runAction])
 
-      const restartBackend = useCallback(() => runAction('backend', async () => {
-        const stopped = await requestJSON(CONTROL + '/stop', { method: 'POST' })
-        if (stopped.running) throw new Error(stopped.message || tRef.current('toast.failed'))
-        const started = await requestJSON(CONTROL + '/start', { method: 'POST' })
-        if (!started.running) throw new Error(started.message || tRef.current('toast.failed'))
-        notify(tRef.current('toast.backendStarted'))
-        await loadAll()
-        return true
-      }), [loadAll, notify, runAction])
-
       const checkCoreUpdate = useCallback(() => runAction('backend-runtime:check', async () => {
         const result = await requestJSON(BACKEND_RUNTIME + '/check')
         setCoreCheck(result)
@@ -1433,17 +1425,7 @@ window.__ModuleLoader__.load({
       }), [loadAll, notify, runAction])
 
       const restartBackendRuntime = useCallback(() => runAction('backend-runtime:restart', async () => {
-        const stopped = await requestJSON(BACKEND_RUNTIME + '/stop', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({}),
-        })
-        if (stopped.ok === false) throw new Error(stopped.message || tRef.current('toast.failed'))
-        const started = await requestJSON(BACKEND_RUNTIME + '/start', {
-          method: 'POST',
-          headers: { 'content-type': 'application/json' },
-          body: JSON.stringify({}),
-        })
+        const started = await requestJSON(BACKEND_RUNTIME + '/restart', { method: 'POST' })
         if (started.ok === false) throw new Error(started.message || tRef.current('toast.failed'))
         notify(started.message || tRef.current('toast.backendStarted'))
         await loadAll()
@@ -1499,9 +1481,8 @@ window.__ModuleLoader__.load({
         data, loading, offline, error, busy, isBusy, pendingKeys, localExecutions, toast, shot, updateCheck, oasPreview, oasResult,
         oasRuntimeCheck, oasRuntimeResult, exportResult,
         notify, refresh, loadAll, selectDevice,
-        startBackend, stopBackend, restartBackend,
         runTask, changeQueue, queueToAccount, loadPlan, saveTaskDefaults, toggleTask, guardControl,
-        stopDevice, connectDevice, warmDevice, addDevice, deleteDevice, toggleDevice,
+        stopDevice, pauseDevice, connectDevice, warmDevice, addDevice, deleteDevice, toggleDevice,
         previewSchedule, createSchedule, toggleSchedule, runSchedule, deleteSchedule,
         tickNow, warmAll, exportDiagnose, checkOasUpdate, previewOasUpdate, applyOasUpdate, rollbackOas,
         createBaseline, restoreBaseline, maintenanceResult, installOasRuntime, checkOasRuntime, updateOasRuntime,
@@ -2597,7 +2578,6 @@ window.__ModuleLoader__.load({
           onLeave: (serial) => setTarget(prev => (prev === serial ? '' : prev)),
           onDrop: drop,
         } }),
-        h(GuardPanel, { t, c }),
       )
     }
 
@@ -2620,6 +2600,8 @@ window.__ModuleLoader__.load({
           const label = device ? accountLabel(device) : (account.name || account.serial)
           const when = account.next_check ? fmtTime(Date.parse(account.next_check) / 1000) : '-'
           const busy = c.isBusy('guard:' + account.serial)
+          const items = account.routine?.items || []
+          const switches = account.routine_switches || {}
           const button = (key, text, action, extra, disabled) => h('button', {
             key, type: 'button', className: 'onm-btn small', disabled: busy || disabled,
             onClick: () => c.guardControl(account.serial, action, extra),
@@ -2642,7 +2624,26 @@ window.__ModuleLoader__.load({
               account.paused
                 ? button('pause', t('guard.resume'), 'resume')
                 : button('pause', t('guard.pause'), 'pause'),
-              button('stop', t('guard.stop'), 'stop')))
+              button('stop', t('guard.stop'), 'stop')),
+            ...['daily', 'weekly'].map(cycle => {
+              const rows = items.filter(item => item.cycle === cycle)
+              if (!rows.length) return null
+              return h('details', { key: cycle, className: 'onm-guard-items' },
+                h('summary', null, t('guard.' + cycle)),
+                rows.map(item => {
+                  const enabled = switches[item.switch_id] ?? item.guard_enabled
+                  return h('div', { key: item.switch_id, className: 'onm-guard-item' },
+                    h('label', null,
+                      h('input', {
+                        type: 'checkbox', role: 'switch', checked: enabled, disabled: busy,
+                        onChange: event => c.guardControl(account.serial, 'task_switch', {
+                          task: item.switch_id, enabled: event.target.checked,
+                        }),
+                      }),
+                      ' ', item.name),
+                    h('span', null, enabled ? item.reason : t('guard.taskOff')))
+                }))
+            }))
         })))
     }
 
@@ -2650,7 +2651,6 @@ window.__ModuleLoader__.load({
       const t = props.t
       const c = props.c
       const data = c.data
-      const canStart = data.backend?.canStart === true
       const consoleHref = safeConsoleHref(data.backend?.url)
       const runtime = data.backendRuntime || {}
       const runtimeInstalled = runtime.installed === true
@@ -2677,19 +2677,8 @@ window.__ModuleLoader__.load({
       let heroTitle = t('overview.heroIdleTitle')
       let heroBody = t('overview.heroIdleBody')
       if (c.offline) {
-        if (canStart) {
-          heroTitle = t('overview.heroOfflineTitle')
-          heroBody = t('overview.heroOfflineBody')
-        } else if (runtimeInstalled) {
-          heroTitle = t('overview.heroRuntimeTitle')
-          heroBody = t('overview.heroRuntimeBody')
-        } else if (runtimeCanInstall || runtimeInstalling) {
-          heroTitle = t('overview.heroInstallTitle')
-          heroBody = t('overview.heroInstallBody')
-        } else {
-          heroTitle = canStart ? t('overview.heroOfflineTitle') : t('overview.noRootTitle')
-          heroBody = canStart ? t('overview.heroOfflineBody') : t('overview.noRootBody')
-        }
+        heroTitle = runtimeInstalled ? t('overview.heroRuntimeTitle') : t('overview.heroInstallTitle')
+        heroBody = runtimeInstalled ? t('overview.heroRuntimeBody') : t('overview.heroInstallBody')
       } else if (run) {
         heroTitle = t('overview.heroRunTitle')
         heroBody = tf(t, 'overview.heroRunBody', { task: taskName(data, run.task_id, t), device: device ? (device.name || device.serial) : '' })
@@ -2700,12 +2689,7 @@ window.__ModuleLoader__.load({
 
       const heroActions = []
       if (c.offline) {
-        if (canStart) {
-          heroActions.push(h('button', {
-            key: 'start', type: 'button', className: 'onm-btn primary',
-            onClick: c.startBackend, disabled: c.isBusy('backend'),
-          }, c.isBusy('backend') ? t('actions.starting') : t('actions.startService')))
-        } else if (runtimeInstalled) {
+        if (runtimeInstalled) {
           heroActions.push(h('button', {
             key: 'start-runtime', type: 'button', className: 'onm-btn primary',
             onClick: c.startBackendRuntime,
@@ -2742,28 +2726,6 @@ window.__ModuleLoader__.load({
           h('span', { className: 'onm-eyebrow' }, t('overview.eyebrow')),
           h('h2', null, heroTitle),
           h('p', null, heroBody),
-          c.offline ? h('div', { className: 'onm-hint' },
-            runtimeInstalled
-              ? [
-                  h('span', { key: 'dir-label' }, t('diag.backendDir')),
-                  h('code', { key: 'dir' }, runtime.backendDir || '—'),
-                ]
-              : (runtimeCanInstall || runtimeInstalling)
-                ? [
-                    h('span', { key: 'install-hint' }, t('overview.installBackendHint')),
-                    h('code', { key: 'install-dir' }, runtime.backendDir || '—'),
-                  ]
-                : canStart
-                  ? [
-                      h('span', { key: 'path' }, t('overview.pathHint')),
-                      h('code', { key: 'script' }, './start.sh'),
-                      h('span', { key: 'service' }, t('overview.serviceHint')),
-                    ]
-                  : [
-                      h('span', { key: 'config' }, t('overview.configHint')),
-                      h('code', { key: 'file' }, (data.backend && data.backend.configPath) || '~/.dsh/onmyoji-oas.json'),
-                    ],
-          ) : null,
           h('div', { className: 'onm-hero-actions' }, heroActions),
         ),
         h('section', { key: 'metrics', className: 'onm-grid metrics' },
@@ -3164,6 +3126,11 @@ window.__ModuleLoader__.load({
             h('div', { className: 'onm-row-actions' },
               h(Badge, { tone: ['failed', 'partial'].includes(displayed) ? 'bad' : isActiveExecution(job) || displayed === 'unverified' ? 'warn' : displayed === 'succeeded' ? 'ok' : '' }, t('execution.' + displayed)),
               isActiveExecution(job) ? h('button', {
+                type: 'button', className: 'onm-btn small',
+                disabled: job.state === 'stopping' || c.isBusy('pause:' + job.device),
+                onClick: () => c.pauseDevice(job.device, job.id),
+              }, t('actions.pauseTask')) : null,
+              isActiveExecution(job) ? h('button', {
                 type: 'button', className: 'onm-btn danger small',
                 disabled: job.state === 'stopping' || c.isBusy('stop:' + job.device),
                 onClick: () => c.stopDevice(job.device, job.id),
@@ -3464,7 +3431,6 @@ window.__ModuleLoader__.load({
       const scheduler = c.data.scheduler || {}
       const oas = c.data.oas || {}
       const backend = c.data.backend || {}
-      const canStart = backend.canStart !== false
       const baseline = c.data.baseline || {}
       const baselines = baseline.baselines || []
       const canBaseline = baseline.canBaseline === true
@@ -3479,9 +3445,7 @@ window.__ModuleLoader__.load({
       const portableCanInstall = portable.canInstall === true
       const portableInstalling = portable.installing === true
       const portableError = portable.installError || ''
-      // Product mode: no source backend available. Product users only see the
-      // core package card; source developers keep every advanced tool.
-      const productMode = !(c.data.backend && c.data.backend.canStart === true && !portableInstalled)
+      const productMode = !backend.root
       const modulesState = c.data.modules || {}
       const modules = modulesState.modules || []
       const autostart = (c.data.autostart && c.data.autostart.config) || {}
@@ -3513,13 +3477,6 @@ window.__ModuleLoader__.load({
               type: 'button', className: 'onm-btn small', onClick: c.exportDiagnose,
               disabled: c.offline || c.isBusy('export'),
             }, c.isBusy('export') ? t('actions.exporting') : t('actions.export')),
-            (!c.offline && canStart && kind === 'source') ? h('button', {
-              type: 'button', className: 'onm-btn small',
-              onClick: () => {
-                if (typeof window === 'undefined' || window.confirm(t('diag.stopConfirm'))) c.stopBackend()
-              },
-              disabled: c.isBusy('backend'),
-            }, t('actions.stopService')) : null,
           ),
           c.exportResult
             ? h('div', { className: 'onm-notice ok', style: { marginTop: '12px' } },
@@ -3578,12 +3535,6 @@ window.__ModuleLoader__.load({
                   type: 'button', className: 'onm-btn small', onClick: c.updateOasRuntime,
                   disabled: !runtime.canUpdate || c.isBusy('oas-runtime:update') || runtime.tracked_dirty > 0,
                 }, c.isBusy('oas-runtime:update') ? t('diag.oasUpdating') : t('diag.oasUpdateNow')),
-                (c.data.backend && c.data.backend.canStart !== false)
-                  ? h('button', {
-                      type: 'button', className: 'onm-btn small', onClick: c.restartBackend,
-                      disabled: c.isBusy('backend'),
-                    }, c.isBusy('backend') ? t('diag.oasRestarting') : t('diag.oasRestart'))
-                  : null,
               )
             : null,
           runtimeExists && runtime.tracked_dirty > 0
@@ -3682,6 +3633,12 @@ window.__ModuleLoader__.load({
                   type: 'button', className: 'onm-btn primary small', onClick: c.startBackendRuntime,
                   disabled: maintenanceBusy,
                 }, c.isBusy('backend-runtime:start') ? t('diag.backendStarting') : t('diag.backendStart'))
+              : null,
+            portableRunning
+              ? h('button', {
+                  type: 'button', className: 'onm-btn small', onClick: c.restartBackendRuntime,
+                  disabled: maintenanceBusy,
+                }, c.isBusy('backend-runtime:restart') ? t('diag.moduleRestarting') : t('diag.moduleRestart'))
               : null,
             portableRunning
               ? h('button', {
@@ -3874,7 +3831,7 @@ window.__ModuleLoader__.load({
       const groups = { summary: 'diag.summary', oas: 'diag.maintainOas', environment: 'diag.environment', advanced: 'diag.advanced' }
       const items = {
         oas: [['source-update', 'diag.maintainOas'], ['baseline', 'diag.baseline'], ['oas-runtime', 'diag.mirrorTitle']],
-        environment: [['backend-runtime', 'diag.backendRuntime'], ['modules', 'diag.modules']],
+        environment: [['modules', 'diag.modules']],
         advanced: [['actions', 'diag.actions'], ['paths', 'diag.pathsTitle']],
       }
       // Mount a maintenance panel only after an explicit choice. This also avoids
@@ -3896,6 +3853,7 @@ window.__ModuleLoader__.load({
           h('span', null, t('diag.scheduler') + ' · ' + (scheduler.running ? t('diag.running') : t('diag.stopped'))),
           h('span', null, t('diag.devicesReady') + ' · ' + (scheduler.device_ready ?? '—') + ' / ' + (scheduler.device_total ?? '—'))),
         byKey.offline, byKey['maintenance-result'],
+        byKey['backend-runtime'],
         maintenanceBusy ? h('p', { key: 'maintenance-progress', className: 'onm-notice', role: 'status' }, t('diag.maintenanceBusy')) : null,
         portableError ? h('div', { key: 'install-error', className: 'onm-notice fail', role: 'status' }, portableError) : null,
         h('nav', { key: 'navigation', className: 'onm-diagnostic-nav', 'aria-label': t('diag.title') },
@@ -3911,7 +3869,6 @@ window.__ModuleLoader__.load({
               disabled: c.offline || c.isBusy('export') }, c.isBusy('export') ? t('actions.exporting') : t('actions.export'))),
           c.exportResult ? h('p', { className: 'onm-row-sub', role: 'status' }, c.exportResult.message || t('diag.exported'), ' · ', c.exportResult.path) : null,
           Number(oas.dirty_count || runtime.dirty_count) > 0 ? h('p', { className: 'onm-row-sub', style: { marginTop: '14px' } }, t('diag.localChangesHint')) : null) : null,
-        group === 'environment' && kind === 'source' ? h('p', { key: 'source-hint', className: 'onm-notice' }, t('diag.sourceModeHint')) : null,
         group === 'advanced' ? h('p', { key: 'advanced-hint', className: 'onm-notice' }, t('diag.advancedHint')) : null,
         ...(items[group] || []).map(disclosure),
       ]
@@ -4171,7 +4128,10 @@ window.__ModuleLoader__.load({
 .onm-reads-msg,.onm-reads-role{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .onm-reads-id{font-family:ui-monospace,monospace;color:var(--dsw-alias-label-tertiary)}
 .onm-guard{margin:18px 0 0}.onm-guard-list{display:grid;gap:8px}
-.onm-guard-row{align-items:center;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:10px;display:flex;gap:12px;justify-content:space-between;padding:10px 12px}
+.onm-guard-row{align-items:center;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:10px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:10px 12px}
+.onm-guard-items{flex-basis:100%;padding-top:6px}
+.onm-guard-item{align-items:baseline;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
+.onm-guard-item span{color:var(--dsw-alias-label-secondary);font-size:12px}
 .onm-guard-main{display:grid;gap:2px;min-width:0}
 .onm-guard-state{color:var(--dsw-alias-label-secondary);font-size:12px}
 .onm-guard-state.good{color:var(--dsw-alias-brand-primary)}.onm-guard-state.warn{color:var(--dsw-alias-label-warn,#c98a00)}
@@ -4429,6 +4389,7 @@ window.__ModuleLoader__.load({
               t('data.partial'), ' · ', Object.keys(c.data.resourceErrors).map(key => t('data.' + (['health','catalog','running','devices','schedules','executions'].includes(key) ? key : 'maintenance'))).join(', '),
               h('button', { type: 'button', className: 'onm-btn small', onClick: c.refresh }, t('actions.retry'))) : null,
             tab === 'overview' ? h(AccountWorkbench, { t, c, onOpenTask: openTask }) : null,
+            tab === 'overview' ? h(GuardPanel, { t, c }) : null,
             h(ExecutionPanel, { t, c, onOpenTask: openTask, activeOnly: tab !== 'overview' }),
             tab === 'overview' || tab === 'tasks' ? h(QueuePanel, { t, c, showEmpty: tab === 'overview' }) : null,
             h('div', { className: 'onm-layout' },

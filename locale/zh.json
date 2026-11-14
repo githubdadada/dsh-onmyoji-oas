@@ -4,6 +4,9 @@
     "description": "在左侧栏打开 OnmyojiAutoScript 控制台：OAS 版本与更新、任务库、设备、计划、实时画面与诊断。"
   },
   "guard": {
+    "daily": "每日事项",
+    "weekly": "每周事项",
+    "taskOff": "守护已关闭",
     "title": "账号守护",
     "hint": "按 PAZ 读数决定这个账号现在做什么；做完退出游戏，等下次检查再拉起。",
     "next": "下次 {time} 检查（{reason}）",
@@ -35,5 +38,11 @@
     "ok": "成功",
     "failAt": "失败于 {step}",
     "empty": "这台设备今天还没有读取记录"
+  },
+  "actions": {
+    "pauseTask": "暂停（保留游戏）"
+  },
+  "toast": {
+    "paused": "已暂停；游戏保留"
   }
 }
