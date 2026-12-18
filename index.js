@@ -68,7 +68,18 @@ const DEFAULT_OAS_MIRROR = 'https://github.com/githubdadada/OnmyojiAutoScript.gi
 const DEFAULT_BACKEND_DIR = join(homedir(), '.dsh', 'onmyoji-oas', 'backend')
 const DEFAULT_CONSOLE_BUNDLE = 'https://github.com/githubdadada/onmyoji-backend/releases/latest/download/console-backend-{platform}.tar.gz'
 const DEFAULT_CORE_INDEX = 'https://github.com/githubdadada/onmyoji-backend/releases/download/core-index/core-index.json'
-const PLUGIN_VERSION = '1.6.0'
+const PLUGIN_VERSION = '1.6.1'
+// D07: OAS live state, relative to the OAS checkout root. These paths are
+// written at runtime and are stripped from clean release bundles (see
+// product/build_backend.sh / stageOasCheckout), so they must be carried forward
+// both when a core bundle replaces console/OAS and when an OAS checkout is
+// synced. `.onmyoji-oas-revision` is deliberately NOT listed: it is a marker of
+// a synced dev checkout, not live data, and a clean release bundle must not
+// inherit a stale revision identity.
+const OAS_LIVE_DIRS = ['data', 'log']
+const OAS_LIVE_FILES = ['config/deploy.yaml', 'config/deploy.yaml.lock', 'xuwu_progress.json']
+const OAS_LIVE_PATHS = Object.freeze([...OAS_LIVE_DIRS, ...OAS_LIVE_FILES])
+const OAS_LIVE_ROOT = join('console', 'OAS')
 const DEFAULT_BASELINE_DIR = join(homedir(), '.dsh', 'onmyoji-oas', 'baselines')
 const CORE_BUILDS = { 'darwin-arm64': { version: '1.5.0', sha256: 'db5a33ca70e05ccbe7eb1336514a65b6f48d083fd3c45d130f437bab738c1587' } }
 const installStates = new Map()
@@ -268,6 +279,16 @@ function proxyRequest(req, res, settings) {
   } catch {
     sendJSON(res, 400, { ok: false, message: '请求路径无效' })
     return
+  }
+
+  if (new URL(target, 'http://local').pathname.includes('/api/vision/')) {
+    const origin = req.headers.origin
+    let sameOrigin = !origin
+    try { if (origin) sameOrigin = new URL(origin).host === req.headers.host } catch { /* invalid origin */ }
+    if (!sameOrigin || req.headers['sec-fetch-site'] === 'cross-site') {
+      sendJSON(res, 403, { ok: false, message: '请从本机 DSH 面板访问' })
+      return
+    }
   }
 
   const headers = Object.fromEntries(['accept', 'accept-language', 'content-type', 'content-length', 'cache-control'].filter((key) => req.headers[key] !== undefined).map((key) => [key, req.headers[key]]))
@@ -1118,6 +1139,28 @@ async function coreUpdateStatus(settings) {
   }
 }
 
+async function assertCorePluginCompatible(settings, override, bundleUrl, expectedSha) {
+  // D08: enforce the core's minPlugin at the real install boundary, not only in
+  // /backend-runtime/check. A direct POST /install (or a stale panel) must not
+  // install a core that requires a newer plugin than this build. When the
+  // request carries minPlugin (from the /check snapshot) we trust it; otherwise
+  // consult the live index and apply its requirement only when it describes the
+  // bundle actually being installed (matching sha/url or a fallback install).
+  let required = String(override.minPlugin || '').trim()
+  if (!required && settings.coreIndexUrl) {
+    try {
+      const index = await fetchCoreIndex(settings)
+      const matches = (!override.url && !override.sha256)
+        || (index.sha256 && String(index.sha256).toLowerCase() === String(expectedSha).toLowerCase())
+        || (index.url && String(index.url) === String(bundleUrl))
+      if (matches) required = String(index.minPlugin || '').trim()
+    } catch { /* index unavailable offline: a pinned SHA install stays valid */ }
+  }
+  if (required && !versionAtLeast(PLUGIN_VERSION, required)) {
+    throw new Error(`核心包需要插件 ${required} 或更高版本，当前为 ${PLUGIN_VERSION}`)
+  }
+}
+
 async function installBackendRuntimeAsync(settings, override = {}) {
   const refusal = await busyRefusal(settings)
   if (refusal) throw new Error(refusal)
@@ -1125,6 +1168,9 @@ async function installBackendRuntimeAsync(settings, override = {}) {
   const expectedSha = String(override.sha256 || settings.consoleBundleSha256 || '').trim()
   if (!/^[a-f0-9]{64}$/i.test(expectedSha)) throw new Error('缺少可信的核心包 SHA256；请更新索引或配置 consoleBundleSha256')
   if (!bundleUrl) throw new Error('缺少核心包下载地址')
+  // D08: gate before any download, extraction or file move, so a refused
+  // install leaves the existing backend completely untouched.
+  await assertCorePluginCompatible(settings, override, bundleUrl, expectedSha)
   mkdirSync(settings.backendDir, { recursive: true })
   const current = await backendRuntimeStatus(settings)
   if (current.installed && !override.url) return { ...current, message: '后端已安装' }
@@ -1163,6 +1209,19 @@ async function installBackendRuntimeAsync(settings, override = {}) {
         mkdirSync(dirname(nextPreserved), { recursive: true })
         cpSync(oldPreserved, nextPreserved, { recursive: true, force: true })
       }
+    }
+    // D07: a release bundle ships a clean OAS code tree (build_backend.sh drops
+    // data/log/deploy config before staging). Carry the deployed OAS live state
+    // back into the fresh tree. cpSync(..., recursive) merges into an existing
+    // directory, so even a bundle that ships an empty data/ cannot swallow the
+    // deployed data. OAS_LIVE_PATHS is shared with syncOasCheckout; it excludes
+    // .onmyoji-oas-revision, which must never survive a clean bundle install.
+    for (const rel of OAS_LIVE_PATHS) {
+      const oldLive = join(backup, OAS_LIVE_ROOT, rel)
+      const nextLive = join(settings.backendDir, OAS_LIVE_ROOT, rel)
+      if (!existsSync(oldLive)) continue
+      mkdirSync(dirname(nextLive), { recursive: true })
+      cpSync(oldLive, nextLive, { recursive: true, force: true })
     }
     const coreVersion = String(override.version || manifest.core_version || CORE_BUILDS[manifest.platform]?.version || manifest.version || 'unknown')
     writeFileSync(join(settings.backendDir, 'installed.json'), JSON.stringify({
@@ -1597,10 +1656,13 @@ async function stopBackendRuntime(settings, options = {}) {
 }
 
 const LOCAL_OAS_TASKS = ['HuijuanSuipian', 'Kun28Loop', 'WotuBattle', 'XuwuElite']
+// D07: derive the rsync ignore set from the same shared live-data list, so the
+// diff, the checkout staging and the two carry-forward paths cannot drift apart.
+// The revision marker is an ignore-only entry (never carried forward).
 const OAS_RUNTIME_EXCLUDES = [
-  '--exclude=__pycache__/', '--exclude=*.pyc', '--exclude=/log/', '--exclude=/data/',
-  '--exclude=/.onmyoji-oas-revision',
-  '--exclude=/config/deploy.yaml', '--exclude=/config/deploy.yaml.lock', '--exclude=/xuwu_progress.json',
+  '--exclude=__pycache__/', '--exclude=*.pyc', '--exclude=/.onmyoji-oas-revision',
+  ...OAS_LIVE_DIRS.map((dir) => `--exclude=/${dir}/`),
+  ...OAS_LIVE_FILES.map((file) => `--exclude=/${file}`),
 ]
 
 async function stageOasCheckout(source, current, target) {
@@ -1609,8 +1671,10 @@ async function stageOasCheckout(source, current, target) {
   const sourceRoot = realpathSync(source)
   const tracked = new Set(files.stdout.split('\0').filter(Boolean))
   for (const name of tracked) {
-    if (['data/', 'log/'].some(prefix => name.startsWith(prefix))
-      || ['config/deploy.yaml', 'config/deploy.yaml.lock', 'xuwu_progress.json'].includes(name)) continue
+    // D07: single source of truth for OAS live data (shared with the install
+    // carry-forward path). Directories match by prefix, files exactly.
+    if (OAS_LIVE_DIRS.some(dir => name.startsWith(dir + '/'))
+      || OAS_LIVE_FILES.includes(name)) continue
     const from = join(source, name)
     const info = lstatSync(from, { throwIfNoEntry: false })
     if (!info) continue
@@ -1672,6 +1736,8 @@ async function syncOasCheckout(settings, mode) {
 
     if (mode === 'offline' && wasRunning) throw new Error('请先在「诊断 → 服务」停止服务，再使用 --no-restart')
     if (wasRunning) {
+      const refusal = await busyRefusal(settings)
+      if (refusal) throw new Error(refusal)
       const stopped = await stopBackendRuntime(settings)
       if (!stopped.ok) throw new Error(stopped.message)
       stoppedForUpdate = true
@@ -1679,9 +1745,11 @@ async function syncOasCheckout(settings, mode) {
       await requireFreeServicePort(settings)
     }
 
-    // The OAS bridge stores live data outside this tree. Carry forward files
-    // also used by older OAS versions inside the deployment.
-    for (const path of ['data', 'log', 'config/deploy.yaml', 'xuwu_progress.json']) {
+    // The OAS bridge stores live data inside this tree. D07: use the shared
+    // OAS_LIVE_PATHS set (same one the core installer carries forward), which
+    // also fixes config/deploy.yaml.lock being silently dropped on sync.
+    // .onmyoji-oas-revision is excluded: it is rewritten for the new checkout.
+    for (const path of OAS_LIVE_PATHS) {
       const from = join(current, path)
       if (existsSync(from)) cpSync(from, join(next, path), { recursive: true })
     }
@@ -1728,6 +1796,13 @@ async function runRuntimeAction(res, settings, action, mode) {
     if (action === 'sync-oas') {
       result = await syncOasCheckout(settings, mode)
     } else {
+      if (action === 'restart' || mode === 'maintenance') {
+        const refusal = await busyRefusal(settings)
+        if (refusal) {
+          sendJSON(res, 409, { ok: false, message: refusal })
+          return
+        }
+      }
       if (action === 'stop' || action === 'restart') {
         result = await stopBackendRuntime(settings)
         if (!result.ok) {
@@ -1780,6 +1855,9 @@ async function handleBackendRuntime(req, res, settings) {
         url: url.searchParams.get('url') || '',
         sha256: url.searchParams.get('sha256') || '',
         version: url.searchParams.get('version') || '',
+        // D08: carry the checked index's minPlugin into the install path;
+        // installBackendRuntimeAsync enforces it even for direct POST callers.
+        minPlugin: url.searchParams.get('minPlugin') || '',
       }))
       return
     }

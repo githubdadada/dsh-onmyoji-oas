@@ -37,10 +37,21 @@
     "reading": "Reading…",
     "ok": "OK",
     "failAt": "Failed at {step}",
-    "empty": "No reads for this device today"
+    "empty": "No reads for this device today",
+    "monitor": "Background reading",
+    "interval": "Sampling interval",
+    "minutes": "Every {n} min",
+    "monitor.current": "Next read",
+    "monitor.waiting_device": "Waiting for device",
+    "monitor.takeover": "Waiting for hand-back",
+    "monitor.busy": "Device busy",
+    "monitor.offline": "Waiting for online game",
+    "monitor.role_changed": "Role changed. Enable again.",
+    "monitor.error": "Read failed. Retrying"
   },
   "actions": {
-    "pauseTask": "Pause (keep game)"
+    "pauseTask": "Pause task",
+    "resumeTask": "Resume task"
   },
   "toast": {
     "paused": "Paused; game kept"

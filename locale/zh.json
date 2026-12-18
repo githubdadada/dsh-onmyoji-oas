@@ -37,10 +37,21 @@
     "reading": "读取中…",
     "ok": "成功",
     "failAt": "失败于 {step}",
-    "empty": "这台设备今天还没有读取记录"
+    "empty": "这台设备今天还没有读取记录",
+    "monitor": "后台读取",
+    "interval": "采样间隔",
+    "minutes": "每 {n} 分钟",
+    "monitor.current": "下次读取",
+    "monitor.waiting_device": "等待可用设备",
+    "monitor.takeover": "人工接管，等待交回",
+    "monitor.busy": "设备忙，等待空闲",
+    "monitor.offline": "等待游戏在线",
+    "monitor.role_changed": "角色已变更，请重新开启",
+    "monitor.error": "读取失败，稍后重试"
   },
   "actions": {
-    "pauseTask": "暂停（保留游戏）"
+    "pauseTask": "暂停任务",
+    "resumeTask": "继续任务"
   },
   "toast": {
     "paused": "已暂停；游戏保留"

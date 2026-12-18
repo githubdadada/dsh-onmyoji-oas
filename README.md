@@ -1,7 +1,10 @@
 # 阴阳师 OAS · DSH 左侧入口插件
 
 把 OnmyojiAutoScript 的本地控制台接进 DeepSeek Harness：左侧栏新增「阴阳师 OAS」鸟居入口，
-主区域提供 **总览 / 任务库 / 计划 / 设备 / 诊断**，并可在总览里检查、预览、应用、回滚 OAS 上游更新。
+主区域提供 **值守 / 账号 / 定时 / 执行记录 / 设备 / 诊断**。在值守页点账号可查看进度与守护设置，点下次定时可查看该账号的计划。
+任务库支持拖到账号队列，也可以点任务、选账号和次数后提交。支持组队的任务可直接指定队长和队员设备，两边都排到队首后才一起提交。
+组队派发需要后端报告 `team_queue` 能力。游戏内邀请使用 OAS 的邀请设置；魂土·仅战斗需要先在游戏内组好队。
+OAS 检查、更新与回滚在「诊断」。
 
 插件本身是纯前端 + Host 路由的 DSH bundle，**不包含 Python/FastAPI/OAS 源码**，
 也不硬编码任何本机目录；控制台地址可配置，因此可以从 GitHub 安装到任意机器。
@@ -9,10 +12,8 @@
 ## 环境要求
 
 - DeepSeek Harness（Web profile）。
-- 一个正在运行的 OAS 控制台后端，默认 `http://127.0.0.1:8787`。控制台是独立项目，
-  通常在自己的仓库里用 `./start.sh` 启动；插件不负责安装它。
-- 可选：控制台仓库目录（仅用于在插件里一键启动/停止服务）。没有该目录时，
-  插件仍可连接已运行的控制台，只是隐藏启动/停止按钮。
+- 在「诊断」安装并启动服务，默认地址为 `http://127.0.0.1:8787`。
+- 开发时可配置控制台仓库目录，用于同步 OAS、检查镜像与创建基线。
 
 ## 从 GitHub 安装
 
@@ -74,8 +75,7 @@ plugin_manager install_bundle target="github:githubdadada/dsh-onmyoji-oas#v1.5.1
 ```
 
 - `consoleUrl`：控制台后端地址；支持 `http` / `https`，也可带路径前缀。
-- `root`：控制台仓库目录，必须包含 `start.sh` 与 `web/server.py`；只影响启动/停止。
-  不填时插件只连接已运行的控制台，页面不显示启动/停止。
+- `root`：控制台仓库目录，必须包含 `start.sh` 与 `web/server.py`，供 OAS 同步和开发工具使用。
 - `oasRoot`：OAS 的 git 仓库；默认取 `<root>/OAS`。下载/更新与基线都基于它。
 - `oasMirrorUrl`：你的 GitHub OAS 镜像地址；下载/更新只从这个镜像拉取，不依赖上游是否存活。
   默认 `https://github.com/githubdadada/OnmyojiAutoScript.git`；如果你用别的仓库，
@@ -98,7 +98,7 @@ plugin_manager install_bundle target="github:githubdadada/dsh-onmyoji-oas#v1.5.1
 - **检查更新**：`git fetch <mirror> <branch>` 后比较落后/领先提交，不改工作区。
 - **更新到最新**：只做 `--ff-only` 合并；有未提交的**跟踪文件**改动时拒绝更新，
   未跟踪文件（例如自定义任务目录）不会阻止更新。
-- **重启控制台**：下载/更新后让后端重新导入新 OAS 代码。
+- 仓库更新完成后，运行 `./product/sync_oas.sh` 应用到服务。
 
 这条链路只认你配置的 GitHub 镜像：即使 gitcode 原仓库删除，用户仍可从你的镜像下载和更新。
 
@@ -133,13 +133,13 @@ git -C /Users/psd/Documents/mimo-onmyoji-OAS/data/oas_mirror.git \
 更稳妥的做法是在镜像仓库里加一个定时 GitHub Action，在上游还存活时定期把 gitcode 同步过来；
 上游删除后，仓库里仍保留最后一次同步的完整历史。插件基线作为第二层保险。
 
-## 一键后端（推荐给其他人）
+## 安装服务
 
 插件不依赖 `.app`。它下载一个**便携后端包** `console-backend-<platform>.tar.gz`，
 解压到 `backendDir` 并启动；包内是 Python runtime + 控制台 + OAS + adb，
 用户不需要装 Python、也不需要 macOS 应用。
 
-- 打开「诊断 → 便携后端」或离线首页安装；macOS arm64 核心约 534MiB。已有可启动源码时，离线首页优先提供源码启动入口。
+- 打开「诊断」或离线首页安装；macOS arm64 核心约 534MiB。
 - 安装与启动分开；完整校验、暂存解压并切换成功后，再点「启动后端」。当前已连接其他服务时不启动第二个便携后端。
 - 当前安装器拒绝覆盖完整安装；不提供一键升级/降级承诺。修复不完整安装时原程序文件保留在 `backups/`，数据与模块目录不参与切换；不能把备份存在等同于自动恢复完成。
 - 包内布局：`runtime/`、`console/`、`platform-tools/`、`run.sh`、`manifest.json`。
@@ -199,15 +199,12 @@ GitHub: https://github.com/githubdadada/onmyoji-backend/releases/download/local-
 SHA256: 9c61384bd903a00caafb9f9e9ee2005e2c56bc6a041969d4544d8d41f9cfc21b
 ```
 
-### 源码模式（自用）
+### 从仓库更新 OAS
 
-如果你已有控制台源码，不需要下载后端包：
-
-1. 安装 DSH 插件。
-2. `~/.dsh/onmyoji-oas.json` 里把 `root` 指向控制台目录。
-3. `./start.sh` 启动后端；插件负责页面、启停、OAS 下载/更新。
-
-两种模式可以共存；`root` 的源码后端和便携后端谁在 8787 上跑，插件就连谁。
+将 `~/.dsh/onmyoji-oas.json` 的 `root` 指向控制台仓库。拉取或切换 `OAS/` 分支后，
+在控制台仓库执行 `./product/sync_oas.sh`。服务空闲时更新并重启，启动失败时恢复原版。
+`./start.sh` 调用同一套服务启停接口。需要调试时，可在源码目录执行
+`./start.sh --debug 8877`，使用独立端口和临时数据目录。
 
 ## OAS 基线（离线保底）
 
@@ -275,8 +272,8 @@ git push origin v1.5.1
 
 | 文件 | 作用 |
 | --- | --- |
-| `index.js` | Host 半侧：同源代理 `<consoleUrl>/api/*`，管理可选的 `start.sh`。 |
-| `client.js` | Client 半侧：`sidebar.panellist` 入口 + `main` 面板；总览/任务/计划/设备/诊断。 |
+| `index.js` | Host 半侧：同源代理 `<consoleUrl>/api/*`，管理面板服务的启停与 OAS 同步。 |
+| `client.js` | Client 半侧：`sidebar.panellist` 入口 + `main` 面板；值守、账号、定时、执行记录、设备、诊断。 |
 | `cordis.patch.yml` | 插件行 `onmyoji-console`。 |
 | `locale/{zh,en}.json` | 插件管理页显示名称与说明。 |
 | `icon.svg` | 鸟居图标。 |
@@ -293,4 +290,4 @@ npm pack --dry-run     # 查看会随包发布的文件
 
 - 不嵌入 iframe；页面通过 Host 同源代理调用控制台 REST API，样式只使用 `--dsw-alias-*` 主题变量。
 - 代理只暴露控制台的 `/api/*`；默认指向 `127.0.0.1`，不要把它指向不可信主机。
-- 插件不修改 OAS 源码；上游更新由控制台后端执行并自带备份。
+- OAS 同步将所选仓库的工作树应用到部署目录，启动失败时恢复上一版。

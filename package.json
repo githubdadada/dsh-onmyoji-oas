@@ -1,6 +1,6 @@
 {
   "name": "@local/dsh-onmyoji-console",
-  "version": "1.6.0",
+  "version": "1.6.1",
   "description": "Onmyoji 的 DeepSeek Harness 面板，管理账号、任务队列和定时任务。",
   "type": "module",
   "exports": {

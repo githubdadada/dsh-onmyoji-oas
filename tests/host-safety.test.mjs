@@ -1,6 +1,6 @@
 import { test, after } from 'node:test'
 import assert from 'node:assert/strict'
-import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, symlinkSync, existsSync, readdirSync, rmSync } from 'node:fs'
+import { mkdtempSync, readFileSync, writeFileSync, mkdirSync, symlinkSync, existsSync, readdirSync, rmSync, chmodSync } from 'node:fs'
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { pathToFileURL } from 'node:url'
@@ -14,7 +14,7 @@ after(() => rmSync(root, {recursive:true, force:true}))
 // Export internals from a disposable copy; production exports stay unchanged.
 const source = readFileSync(new URL('../index.js', import.meta.url), 'utf8')
 const copy = join(root, 'host.mjs')
-writeFileSync(copy, source + '\nexport { installBackendRuntimeAsync, backendRuntimeStatus, createBaseline, restoreBaseline, startBackendRuntime, stopBackendRuntime, extractArchive, processIdentity, proxyRequest, installModuleAsync, moduleDefs };\n')
+writeFileSync(copy, source + '\nexport { installBackendRuntimeAsync, backendRuntimeStatus, coreUpdateStatus, assertCorePluginCompatible, createBaseline, restoreBaseline, startBackendRuntime, stopBackendRuntime, extractArchive, processIdentity, proxyRequest, installModuleAsync, moduleDefs, syncOasCheckout, OAS_LIVE_PATHS, OAS_RUNTIME_EXCLUDES };\n')
 const host = await import(pathToFileURL(copy))
 const settings = name => ({backendDir:join(root,name), consoleHref:'http://127.0.0.1:1',
   consoleUrl:new URL('http://127.0.0.1:1'), oasRoot:join(root,'absent')})
@@ -58,6 +58,127 @@ test('core commits only a verified complete staged payload and preserves data', 
   assert.equal((await host.installBackendRuntimeAsync(config)).installed,true)
   assert.equal(readFileSync(join(config.backendDir,'data','keep'),'utf8'),'preserve')
   assert.equal(JSON.parse(readFileSync(join(config.backendDir,'installed.json'))).sha256,hash(archive))
+})
+
+// D07: a core bundle ships a clean console/OAS tree. Runtime state written
+// under that tree must survive the replacement; the dev-checkout revision
+// marker must not (it would falsely label a release bundle as a synced checkout).
+function oasCoreFixture(name) {
+  const archive = packageFixture(name)
+  const content = join(root, name + '-content')
+  mkdirSync(join(content, 'console', 'OAS', 'tasks'), { recursive: true })
+  mkdirSync(join(content, 'console', 'OAS', 'config'), { recursive: true })
+  writeFileSync(join(content, 'console', 'OAS', 'tasks', 'base_task.py'), '# clean release code')
+  writeFileSync(join(content, 'console', 'OAS', 'config', 'template.json'), '{}')
+  execFileSync('tar', ['-czf', archive, '-C', content, '.'])
+  return archive
+}
+
+test('D07: OAS live-data set is shared, lock-aware and excludes the revision marker', () => {
+  assert.deepEqual([...host.OAS_LIVE_PATHS], [
+    'data', 'log', 'config/deploy.yaml', 'config/deploy.yaml.lock', 'xuwu_progress.json'])
+  assert.ok(!host.OAS_LIVE_PATHS.includes('.onmyoji-oas-revision'))
+  for (const dir of ['/data/', '/log/']) {
+    assert.ok(host.OAS_RUNTIME_EXCLUDES.includes('--exclude=' + dir), dir)
+  }
+  for (const file of ['/config/deploy.yaml', '/config/deploy.yaml.lock', '/xuwu_progress.json']) {
+    assert.ok(host.OAS_RUNTIME_EXCLUDES.includes('--exclude=' + file), file)
+  }
+  assert.ok(host.OAS_RUNTIME_EXCLUDES.includes('--exclude=/.onmyoji-oas-revision'))
+})
+
+test('D07: core install carries OAS live data but drops the dev-checkout revision', async () => {
+  const archive = oasCoreFixture('oas-live-core')
+  const config = { ...settings('oas-live-install'),
+    consoleBundleUrl: 'file://' + archive, consoleBundleSha256: hash(archive) }
+  const oas = join(config.backendDir, 'console', 'OAS')
+  for (const dir of ['data', 'log', 'config', 'tasks']) mkdirSync(join(oas, dir), { recursive: true })
+  writeFileSync(join(oas, 'tasks', 'base_task.py'), '# old code')
+  writeFileSync(join(oas, 'data', 'account'), 'live account data')
+  writeFileSync(join(oas, 'log', 'run.log'), 'live log')
+  writeFileSync(join(oas, 'config', 'deploy.yaml'), 'local settings')
+  writeFileSync(join(oas, 'config', 'deploy.yaml.lock'), 'live lock')
+  writeFileSync(join(oas, 'xuwu_progress.json'), 'live progress')
+  writeFileSync(join(oas, '.onmyoji-oas-revision'), 'deadbeef + 本地修改')
+
+  assert.equal((await host.installBackendRuntimeAsync(config)).installed, true)
+  assert.equal(readFileSync(join(oas, 'tasks', 'base_task.py'), 'utf8'), '# clean release code')
+  assert.equal(readFileSync(join(oas, 'data', 'account'), 'utf8'), 'live account data')
+  assert.equal(readFileSync(join(oas, 'log', 'run.log'), 'utf8'), 'live log')
+  assert.equal(readFileSync(join(oas, 'config', 'deploy.yaml'), 'utf8'), 'local settings')
+  assert.equal(readFileSync(join(oas, 'config', 'deploy.yaml.lock'), 'utf8'), 'live lock')
+  assert.equal(readFileSync(join(oas, 'xuwu_progress.json'), 'utf8'), 'live progress')
+  assert.equal(existsSync(join(oas, '.onmyoji-oas-revision')), false)
+})
+
+test('D07: OAS checkout sync also carries the lock file from the shared live set', async () => {
+  const config = settings('oas-lock-sync')
+  const deployed = join(config.backendDir, 'console', 'OAS')
+  const source = join(root, 'oas-lock-checkout', 'OAS')
+  for (const tree of [source, deployed]) {
+    mkdirSync(join(tree, 'tasks'), { recursive: true })
+    mkdirSync(join(tree, 'config'), { recursive: true })
+    writeFileSync(join(tree, 'config', 'template.json'), '{}')
+    writeFileSync(join(tree, 'tasks', 'base_task.py'), '# base')
+  }
+  writeFileSync(join(deployed, 'config', 'deploy.yaml.lock'), 'live lock')
+  writeFileSync(join(source, 'tasks', 'base_task.py'), '# updated')
+  mkdirSync(join(config.backendDir, 'console', 'web'), { recursive: true })
+  mkdirSync(join(config.backendDir, 'data'), { recursive: true })
+  const python = process.platform === 'win32'
+    ? join(config.backendDir, 'runtime', 'python.exe')
+    : join(config.backendDir, 'runtime', 'bin', 'python3')
+  mkdirSync(join(python, '..'), { recursive: true })
+  writeFileSync(python, '# fixture')
+  writeFileSync(join(config.backendDir, 'console', 'web', 'server.py'), '# fixture')
+  writeFileSync(join(config.backendDir, 'installed.json'), '{}')
+  config.root = join(root, 'oas-lock-checkout')
+  git(source, 'init', '-b', 'dev')
+  git(source, 'config', 'user.name', 'Test')
+  git(source, 'config', 'user.email', 'test@invalid')
+  git(source, 'add', '.')
+  git(source, 'commit', '-m', 'OAS fixture')
+  assert.equal((await host.syncOasCheckout(config, 'offline')).ok, true)
+  assert.equal(readFileSync(join(deployed, 'config', 'deploy.yaml.lock'), 'utf8'), 'live lock')
+  assert.equal(readFileSync(join(deployed, 'tasks', 'base_task.py'), 'utf8'), '# updated')
+})
+
+// D08: minPlugin used to be checked only by the /check UI (coreUpdateStatus).
+// A direct POST /install could install a core requiring a newer plugin.
+test('D08: install rejects a core requiring a newer plugin before touching any file', async () => {
+  const archive = packageFixture('d08-reject')
+  const config = { ...settings('d08-reject'),
+    consoleBundleUrl: 'file://' + archive, consoleBundleSha256: hash(archive) }
+  mkdirSync(config.backendDir)
+  writeFileSync(join(config.backendDir, 'sentinel'), 'untouched')
+  await assert.rejects(host.installBackendRuntimeAsync(config, { minPlugin: '9.9.9' }), /插件 9\.9\.9/)
+  assert.equal(readFileSync(join(config.backendDir, 'sentinel'), 'utf8'), 'untouched')
+  assert.equal((await host.backendRuntimeStatus(config)).installed, false)
+  assert.ok(!readdirSync(config.backendDir).some(name => name.startsWith('.core-stage-')))
+})
+
+test('D08: a live core index minPlugin is enforced at install time', async () => {
+  const archive = packageFixture('d08-index')
+  const indexPath = join(root, 'd08-index.json')
+  writeFileSync(indexPath, JSON.stringify({
+    [process.platform + '-' + process.arch]: {
+      coreVersion: '9.0.0', url: 'file://' + archive,
+      sha256: hash(archive), minPlugin: '9.9.9',
+    },
+  }))
+  const config = { ...settings('d08-index'),
+    consoleBundleUrl: 'file://' + archive, consoleBundleSha256: hash(archive),
+    coreIndexUrl: 'file://' + indexPath }
+  assert.equal((await host.coreUpdateStatus(config)).compatible, false)
+  await assert.rejects(host.installBackendRuntimeAsync(config), /插件 9\.9\.9/)
+  assert.equal((await host.backendRuntimeStatus(config)).installed, false)
+})
+
+test('D08: a compatible minPlugin still installs normally', async () => {
+  const archive = packageFixture('d08-ok')
+  const config = { ...settings('d08-ok'),
+    consoleBundleUrl: 'file://' + archive, consoleBundleSha256: hash(archive) }
+  assert.equal((await host.installBackendRuntimeAsync(config, { minPlugin: '1.0.0' })).installed, true)
 })
 
 test('baseline includes staged binary and unstaged changes; tampering fails before clone', async () => {
@@ -110,6 +231,85 @@ test('a non-console listener blocks startup before any child is launched', async
     await assert.rejects(host.startBackendRuntime(config),/端口已被/)
     assert.equal(existsSync(join(config.backendDir,'backend.pid')),false)
   } finally {await new Promise(done=>occupied.close(done))}
+})
+
+test('OAS preview and offline sync preserve runtime data, then replace only the code', async () => {
+  const config = settings('oas-sync')
+  config.root = join(root, 'checkout')
+  const source = join(config.root, 'OAS')
+  const deployed = join(config.backendDir, 'console', 'OAS')
+  const python = process.platform === 'win32' ? join(config.backendDir, 'runtime', 'python.exe')
+    : join(config.backendDir, 'runtime', 'bin', 'python3')
+  for (const tree of [source, deployed]) {
+    mkdirSync(join(tree, 'tasks'), { recursive: true })
+    mkdirSync(join(tree, 'config'))
+    writeFileSync(join(tree, 'config', 'template.json'), '{}')
+    writeFileSync(join(tree, 'tasks', 'base_task.py'), '# base task')
+  }
+  writeFileSync(join(deployed, 'tasks', 'removed.py'), '# old')
+  writeFileSync(join(deployed, 'config', 'deploy.yaml'), 'local settings')
+  writeFileSync(join(source, 'config', 'deploy.yaml'), 'checkout settings')
+  mkdirSync(join(deployed, 'tasks', 'XuwuElite'))
+  writeFileSync(join(deployed, 'tasks', 'XuwuElite', 'script_task.py'), '# custom task')
+  mkdirSync(join(config.backendDir, 'console', 'web'))
+  mkdirSync(join(config.backendDir, 'data'))
+  mkdirSync(join(python, '..'), { recursive: true })
+  writeFileSync(python, '# fixture')
+  writeFileSync(join(config.backendDir, 'console', 'web', 'server.py'), '# fixture')
+  writeFileSync(join(config.backendDir, 'installed.json'), '{}')
+  writeFileSync(join(config.backendDir, 'data', 'account'), 'account data')
+  git(source, 'init', '-b', 'dev')
+  git(source, 'config', 'user.name', 'Test')
+  git(source, 'config', 'user.email', 'test@invalid')
+  git(source, 'add', '.')
+  git(source, 'commit', '-m', 'OAS fixture')
+  writeFileSync(join(source, 'tasks', 'base_task.py'), '# updated worktree')
+  const preview = await host.syncOasCheckout(config, 'check')
+  assert.match(preview.changes, /removed\.py/)
+  assert.doesNotMatch(preview.changes, /template\.json/)
+  assert.equal(readFileSync(join(deployed, 'tasks', 'base_task.py'), 'utf8'), '# base task')
+  assert.equal((await host.syncOasCheckout(config, 'offline')).ok, true)
+  assert.equal(readFileSync(join(deployed, 'tasks', 'base_task.py'), 'utf8'), '# updated worktree')
+  assert.equal(readFileSync(join(deployed, 'config', 'deploy.yaml'), 'utf8'), 'local settings')
+  assert.equal(readFileSync(join(config.backendDir, 'data', 'account'), 'utf8'), 'account data')
+  assert.ok(existsSync(join(deployed, 'tasks', 'XuwuElite', 'script_task.py')))
+  assert.ok(!existsSync(join(deployed, 'tasks', 'removed.py')))
+  assert.equal((await host.syncOasCheckout(config, 'check')).changes, '')
+  if (!psAvailable || process.platform === 'win32') return
+
+  const socket = createServer()
+  await new Promise(done => socket.listen(0, '127.0.0.1', done))
+  config.port = socket.address().port
+  config.consoleHref = `http://127.0.0.1:${config.port}`
+  config.consoleUrl = new URL(config.consoleHref)
+  await new Promise(done => socket.close(done))
+  writeFileSync(python, `#!/bin/sh
+exec "${process.execPath}" "${join(config.backendDir, 'runtime-fixture.cjs')}"
+`, { mode: 0o755 })
+  chmodSync(python, 0o755)
+  writeFileSync(join(config.backendDir, 'runtime-fixture.cjs'), `
+const { existsSync, readFileSync } = require('node:fs')
+const { createServer } = require('node:http')
+if (readFileSync('OAS/tasks/base_task.py', 'utf8') === '# broken') process.exit(1)
+createServer((req, res) => {
+  const busy = req.url === '/api/busy' && existsSync(process.env.ONMYOJI_DATA_DIR + '/busy')
+  res.end(JSON.stringify({ ok: true, busy, reasons: busy ? ['fixture busy'] : [],
+    instance: { kind: 'portable', pid: process.pid, root: process.cwd() } }))
+}).listen(Number(process.env.PORT), '127.0.0.1')
+`)
+  await host.startBackendRuntime(config)
+  try {
+    writeFileSync(join(source, 'tasks', 'base_task.py'), '# broken')
+    const busyMarker = join(config.backendDir, 'data', 'busy')
+    writeFileSync(busyMarker, '')
+    await assert.rejects(host.syncOasCheckout(config, 'apply'), /fixture busy/)
+    rmSync(busyMarker)
+    await assert.rejects(host.syncOasCheckout(config, 'apply'), /已恢复上一版 OAS/)
+    assert.equal(readFileSync(join(deployed, 'tasks', 'base_task.py'), 'utf8'), '# updated worktree')
+    assert.equal((await host.backendRuntimeStatus(config)).running, true)
+  } finally {
+    await host.stopBackendRuntime(config, { force: true })
+  }
 })
 
 test('proxy preserves API body and target while stripping synthetic host credentials', async () => {

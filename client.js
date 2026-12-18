@@ -28,9 +28,157 @@ window.__ModuleLoader__.load({
 
     // [key, zh, en] keeps both dictionaries structurally identical.
     const TEXT = [
+      ['theme.title', '外观', 'Appearance'],
+      ['theme.system', '跟随系统', 'System'],
+      ['theme.light', '浅色', 'Light'],
+      ['theme.dark', '深色', 'Dark'],
+      ['duty.collapse', '收起侧栏', 'Collapse sidebar'],
+      ['duty.expand', '展开侧栏', 'Expand sidebar'],
+      ['records.progress', 'PAZ 任务进度', 'PAZ progress'],
+      ['records.openTask', '配置任务', 'Configure task'],
+      ['records.returnCurrent', '回到当前周期', 'Return to current period'],
+      ['execution.paz', 'PAZ 已核实', 'Verified by PAZ'],
+      ['execution.script', '脚本已结束，结果待核对', 'Script finished, verification pending'],
+      ['records.remaining', '只看未完成和待确认', 'Hide completed'],
+      ['records.allDone', '当前列表已全部完成', 'All listed tasks are complete'],
+      ['records.snapshotHint', '正在查看历史记录', 'Viewing a historical snapshot'],
+      ['plans.shortDefault', '默认次数', 'Default count'],
+      ['plans.more', '规则与记录', 'Rule and history'],
+      ['plans.timed', '按定时执行', 'Scheduled'],
+      ['duty.paz', '查看账号进度', 'View progress'],
+      ['duty.mismatch', '请核对角色绑定', 'Check character binding'],
+      ['duty.queueHold', '队列暂停中', 'Queue paused'],
+      ['devices.progress', '账号进度', 'Progress'],
+      ['devices.manageTitle', '模拟器与设备', 'Emulators and devices'],
+      ['diag.overview', '服务状态', 'Service status'],
+      ['diag.readError', '部分状态读取失败', 'Some checks failed'],
+      ['records.guardItems', '单项守护设置', 'Task automation settings'],
+      ['history.review', '需关注', 'Needs attention'],
+      ['history.filter', '执行状态', 'Execution status'],
+      ['duty.work', '值守', 'Watchdesk'],
+      ['duty.console', 'DSH 控制面板', 'DSH Console'],
+      ['duty.history', '执行记录', 'Run history'],
+      ["vision.title", "AI API 与费用", "AI APIs and costs"],
+      ["vision.mimo", "小米 MiMo", "Xiaomi MiMo"],
+      ["vision.qwen", "阿里云百炼 · 通义千问", "Alibaba Cloud · Qwen"],
+      ["vision.compatible", "自定义兼容接口", "Custom compatible API"],
+      ["vision.active", "当前恢复接口", "Active recovery API"],
+      ["vision.legacy", "DeepSeek（环境配置）", "DeepSeek (environment)"],
+      ["vision.off", "关闭", "Off"],
+      ["vision.provider", "服务商", "Provider"],
+      ["vision.enable", "启用此接口", "Use this API"],
+      ["vision.disable", "关闭 AI 恢复", "Disable AI recovery"],
+      ["vision.useLegacy", "使用环境配置", "Use environment configuration"],
+      ["vision.model", "模型", "Model"],
+      ["vision.endpoint", "API 地址", "API URL"],
+      ["vision.key", "API 密钥", "API key"],
+      ["vision.keepKey", "留空保留已保存的密钥", "Leave blank to keep the saved key"],
+      ["vision.tokenField", "输出限制参数", "Output limit parameter"],
+      ["vision.currency", "自定义价格币种", "Custom rate currency"],
+      ["vision.inRate", "输入价 / 百万 token", "Input price / million tokens"],
+      ["vision.cacheRate", "缓存输入价 / 百万 token", "Cached input price / million tokens"],
+      ["vision.outRate", "输出价 / 百万 token", "Output price / million tokens"],
+      ["vision.save", "保存配置", "Save configuration"],
+      ["vision.saved", "配置已保存，下次任务生效", "Saved. Applies to new tasks."],
+      ["vision.note", "每次使用一张截图，最多输出 96 token，每个任务最多调用两次。用量按供应商返回记录，费用按每百万 token 单价估算。留空使用已知默认价：DeepSeek 峰时美元价、小米境内人民币价。其他价格可自行填写。", "One screenshot per call, up to 96 output tokens and two calls per task. Usage comes from the API. Costs are estimates. Blank rates use supported defaults: DeepSeek peak USD or MiMo China CNY. Enter rates for other models."],
+      ["vision.usage", "用量范围", "Usage period"],
+      ["vision.today", "今日（北京时间）", "Today (Beijing time)"],
+      ["vision.all", "累计", "All time"],
+      ["vision.empty", "暂无调用记录", "No calls recorded"],
+      ["vision.calls", "调用", "Calls"],
+      ["vision.input", "输入 token", "Input tokens"],
+      ["vision.cached", "缓存 token", "Cached tokens"],
+      ["vision.output", "输出 token", "Output tokens"],
+      ["vision.total", "总 token", "Total tokens"],
+      ["vision.cost", "预估费用", "Estimated cost"],
+      ["vision.unpriced", "待计费数据", "Calls without estimates"],
+      ['duty.devices', '设备与诊断', 'Devices & diagnostics'],
+      ['duty.tracks', '账号任务', 'Account tasks'],
+      ['duty.tracksHint', '点账号查看日常、周常进度和守护设置。', 'Select an account to see daily and weekly progress and guard settings.'],
+      ['duty.findTask', '添加任务', 'Add task'],
+      ['duty.target', '派发账号', 'Target account'],
+      ['duty.addFor', '为 {name} 添加任务', 'Add a task for {name}'],
+      ['duty.onlineCount', '{online} / {total} 在线', '{online} / {total} online'],
+      ['duty.matches', '{count} 项', '{count} tasks'],
+      ['duty.clear', '清空搜索', 'Clear search'],
+      ['duty.takeover', '人工接管中', 'Manual control'],
+      ['duty.manualRun', '人工接管中，本次操作会直接运行任务。', 'Manual control is active. This will run the task immediately.'],
+      ['duty.manualWait', '人工接管中，交回后才能执行队列。', 'The queue will wait until you hand back control.'],
+      ['duty.pausedWait', '队列已暂停，继续队列后才会执行。', 'The task will wait until you resume the queue.'],
+      ['duty.missingTarget', '原账号已不可用，请重新选择', 'Original account unavailable. Choose another account.'],
+      ['duty.accountDevice', '账号 / 设备', 'Account / device'],
+      ['duty.running', '正在执行', 'Running'],
+      ['duty.next', '下次定时', 'Next schedule'],
+      ['duty.noRun', '暂无执行', 'No active task'],
+      ['duty.noDevices', '暂无可用设备', 'No available devices'],
+      ['duty.openDevices', '查看设备', 'View devices'],
+      ['duty.drop', '拖入任务', 'Drop a task'],
+      ['duty.dropBlocked', '暂停派发', 'Dispatch unavailable'],
+      ['duty.waitingTeam', '等待组队', 'Waiting for team'],
+      ['duty.teamHead', '等待另一台设备轮到此任务', 'Waiting for the other device to reach this job'],
+      ['duty.noHistory', '暂无执行结果', 'No recent results'],
+      ['duty.allHistory', '查看全部记录', 'View all history'],
+      ['duty.bank', '任务库', 'Task library'],
+      ['duty.bankHint', '点击设置次数，拖入队列按默认值派发。', 'Click to set the count, or drag to a queue to dispatch with defaults.'],
+      ['tasks.resetFilters', '清除搜索和筛选', 'Reset search and filters'],
+      ['tasks.catalogEmpty', '任务库暂时没有任务', 'The task library is empty'],
+      ['data.schedulesUnavailable', '定时状态暂不可用', 'Schedule status unavailable'],
+      ['data.readFailed', '{name}读取失败', 'Could not load {name}'],
+      ['data.errorDetails', '查看错误详情', 'Show error details'],
+      ['account.switchDevice', '切换账号', 'Switch account'],
+      ['account.allProgress', '全部账号进度', 'Progress for all accounts'],
+      ['account.guardNotManaged', '这台设备尚未纳入账号守护。', 'Automation has not been set up for this device.'],
+      ['account.guardReaderUnsupported', '当前设备不支持平安志读取，无法开启账号守护。', 'Account automation requires Pinganzhi reading support for this device.'],
+      ['account.noReading', '待采集', 'Awaiting data'],
+      ['account.readFailed', '读取失败', 'Read failed'],
+      ['task.submitting', '正在提交…', 'Submitting…'],
+      ['task.chooseAccount', '请先选择已连接的账号', 'Choose a connected account'],
+      ['task.deviceDisabled', '该设备已停用，可在设备页启用', 'This device is disabled. Enable it in Devices.'],
+      ['duty.accounts', '全部账号', 'All accounts'],
+      ['duty.team', '组队', 'Team'],
+      ['duty.leader', '队长', 'Leader'],
+      ['duty.member', '队员', 'Member'],
+      ['duty.swap', '对调队长与队员', 'Swap leader and member'],
+      ['duty.needsWait', '需等待', 'Will wait'],
+      ['duty.teamWait', '所选设备都轮到这组任务后，再一起提交。', 'The team starts once it reaches the front of every selected queue.'],
+      ['duty.teamReady', '整组提交，所有设备就绪后一起执行。', 'The whole team starts when every selected device is ready.'],
+      ['duty.teamSubmit', '提交组队', 'Submit team'],
+      ['duty.teamTwo', '请选择两台不同、在线且未被人工接管的设备。', 'Choose two distinct online devices that are not under manual control.'],
+      ['duty.teamUpgrade', '组队派发需更新后端。', 'Update the backend for team dispatch.'],
+      ['duty.teamQueued', '组队任务已加入所选设备的队列。', 'Team added to the selected device queues.'],
+      ['duty.secondMember', '第二名队员（可选）', 'Second member (optional)'],
+      ['duty.teamDistinct', '请选择不同的在线设备，且设备未被人工接管。', 'Choose distinct online devices that are not under manual control.'],
+      ['duty.courtyardPreset', '两台出发前先在庭院换御魂', 'Apply saved souls on both devices before starting'],
+      ['duty.courtyardGroup', '庭院分组名称或序号', 'Courtyard group name or number'],
+      ['duty.courtyardTeam', '庭院预设名称或序号', 'Courtyard preset name or number'],
+      ['duty.invite', '请先确认队长的 OAS 邀请设置指向所选队员。', 'Check that the leader’s OAS invitation settings target the selected member.'],
+      ['duty.wotu', '请先在游戏内组好队。此任务只执行战斗。', 'Form the team in the game first. This task only runs battles.'],
+      ['duty.cancelTeam', '取消整组排队', 'Remove both team jobs'],
+      ['duty.pauseTeam', '暂停整组', 'Pause team'],
+      ['duty.resumeTeam', '继续整组', 'Resume team'],
+      ['duty.stopTeam', '停止整组', 'Stop team'],
+      ['duty.byAccount', '筛选账号', 'Filter by account'],
+      ["reads.title", "PAZ 读取记录", "PAZ reads"],
+      ["reads.sub", "当前设备：{name}（按设备筛选，新→旧）", "Device: {name} (filtered, newest first)"],
+      ["reads.refresh", "刷新", "Refresh"],
+      ["reads.all", "全部读取", "Read all"],
+      ["reads.reading", "读取中…", "Reading…"],
+      ["reads.ok", "成功", "OK"],
+      ["reads.failAt", "失败于 {step}", "Failed at {step}"],
+      ["reads.empty", "这台设备今天还没有读取记录", "No reads for this device today"],
+      ["reads.monitor", "后台读取", "Background reading"],
+      ["reads.interval", "采样间隔", "Sampling interval"],
+      ["reads.minutes", "每 {n} 分钟", "Every {n} min"],
+      ["reads.monitor.current", "下次读取", "Next read"],
+      ["reads.monitor.waiting_device", "等待可用设备", "Waiting for device"],
+      ["reads.monitor.takeover", "人工接管，等待交回", "Waiting for hand-back"],
+      ["reads.monitor.busy", "设备忙，等待空闲", "Device busy"],
+      ["reads.monitor.offline", "等待游戏在线", "Waiting for online game"],
+      ["reads.monitor.role_changed", "角色已变更，请重新开启", "Role changed. Enable again."],
+      ["reads.monitor.error", "读取失败，稍后重试", "Read failed. Retrying"],
       ["guard.daily","每日事项","Daily tasks"],
       ["guard.weekly","每周事项","Weekly tasks"],
-      ["guard.taskOff","守护已关闭","Guardian off"],
+      ["guard.taskOff","守护已关闭；已启用的定时可继续接手","Automation is off; enabled schedules can take over"],
       ["guard.title","账号守护","Account guardian"],
       ["guard.hint","按账号进度和任务开放时间检查每日、每周事项。","Checks daily and weekly tasks against account progress and availability."],
       ["guard.next","下次 {time} 检查（{reason}）","Next check {time} ({reason})"],
@@ -38,9 +186,9 @@ window.__ModuleLoader__.load({
       ["guard.checkNow","立即检查","Check now"],
       ["guard.defer","推迟 30 分钟","Defer 30 min"],
       ["guard.skip","本周期跳过","Skip this period"],
-      ["guard.takeover","接管游戏","Take over"],
+      ["guard.takeover","我来操作","Take over"],
       ["guard.release","交回守护","Hand back"],
-      ["guard.pause","暂停账号","Pause account"],
+      ["guard.pause","暂停守护","Pause automation"],
       ["guard.resume","恢复账号","Resume account"],
       ["guard.stop","停止本次","Stop this run"],
       ["guard.done","已完成","Done"],
@@ -119,7 +267,13 @@ window.__ModuleLoader__.load({
       ['execution.failed', '执行失败', 'Failed'],
       ['execution.succeeded', '已完成', 'Completed'],
       ['execution.unverified', '结果待核对', 'Result needs review'],
+      ['execution.skipped', '本次未执行', 'Skipped this run'],
+      ['execution.controlsUnavailable', '暂时无法确认这次执行，暂停和停止不可用。', 'Pause and stop are unavailable until this run is identified.'],
+      ['execution.paused', '已暂停', 'Paused'],
       ['execution.stopped', '已停止', 'Stopped'],
+      ['execution.interrupted', '已中断，结果待核对', 'Interrupted; result needs review'],
+      // D05：能力缺失（UNSUPPORTED）不得显示成普通失败；Badge 另有专用文案。
+      ['execution.unsupported', '能力暂缺，需人工补齐', 'Capability gap; manual follow-up needed'],
       ['execution.unknown', '结果待确认，请刷新运行状态', 'Result unknown; refresh execution status'],
       ['execution.stopping', '正在停止', 'Stopping'],
       ['execution.running', '运行中', 'Running'],
@@ -128,6 +282,35 @@ window.__ModuleLoader__.load({
       ['actions.retryTask', '重新运行', 'Run again'],
       ['actions.settings', '设置', 'Settings'],
       ['actions.stopTask', '停止任务', 'Stop task'],
+      ['actions.pauseTask', '暂停任务', 'Pause task'],
+      ['actions.resumeTask', '继续任务', 'Resume task'],
+      ['home.workbench', '拖动派任务', 'Assign tasks by dragging'],
+      ['home.closeWorkbench', '返回任务列表', 'Return to task list'],
+      ['home.collapseWorkbench', '收起拖动区', 'Collapse drag-and-drop'],
+      ['home.progress', '一键日常待执行', 'Daily routine remaining'],
+      ['home.noProgress', '查看平安志读数', 'Check account readings'],
+      ['home.accountSettings', '查看账号进度', 'View account progress'],
+      ['home.viewSchedules', '查看定时', 'View schedules'],
+      ['account.automation', '日常与周常守护', 'Daily and weekly automation'],
+      ['account.readDetails', '后台读取与历史记录', 'Background reads and history'],
+      ['account.manualHint', '想自己玩时可接管游戏。结束后交回守护。', 'Take over to play manually. Return control when you are done.'],
+      ['account.moreControls', '更多守护操作', 'More automation controls'],
+      ['tasks.operatingOn', '任务将交给 {account}。可在详情里更换执行账号。', 'Tasks go to {account}. You can change the target in task details.'],
+      ['tasks.pickAccount', '先在顶部选择执行账号。', 'Select an account at the top to run tasks.'],
+      ['tasks.details', '任务详情', 'Task details'],
+      ['plans.create', '新建定时', 'New schedule'],
+      ['plans.resume', '恢复定时', 'Resume schedule'],
+      ['plans.pause', '暂停定时', 'Pause schedule'],
+      ['devices.current', '当前设备', 'Current device'],
+      ['devices.reconnect', '重新连接', 'Reconnect'],
+      ['devices.autoFrozen', '自动打开游戏已关闭', 'Automatic game launch is off'],
+      ['devices.manualMode', '你正在操作游戏', 'You have control of the game'],
+      ['devices.details', '连接设置', 'Connection settings'],
+      ['diag.serviceActions', '管理后台服务', 'Manage background service'],
+      ['diag.recheck', '重新检查', 'Check again'],
+      ['diag.exportSupport', '导出诊断报告', 'Export diagnostic report'],
+      ['diag.healthy', '后台服务正常', 'Background service is healthy'],
+      ['diag.recover', '检查连接或启动后台服务。', 'Check the connection or start the background service.'],
       ['panel.label', 'Onmyoji', 'Onmyoji'],
       ['app.title', 'Onmyoji', 'Onmyoji'],
       ['account.current', '当前账号', 'Current account'],
@@ -140,12 +323,15 @@ window.__ModuleLoader__.load({
       ['account.noNext', '暂无定时任务', 'No scheduled tasks'],
       ['account.idle', '空闲', 'Idle'],
       ['account.recordRole', '查看角色', 'View character'],
+      ['account.logInCharacter', '在此设备登录所选角色', 'Log in as selected character'],
+      ['account.switchingCharacter', '正在切换并核对角色', 'Switching and verifying character'],
+      ['account.characterSwitch', '切换游戏角色', 'Switch game character'],
       ['account.bindingHint', '当前账号未绑定角色。可读取账号数据，或选择已有角色档案。', 'No character is linked. Read this account or select a saved character.'],
       ['account.bindingAvailable', '已读取当前角色。绑定后，支持账号核对的任务可使用这个档案。', 'Character data is available. Link it to use account checks for supported tasks.'],
       ['account.otherRecord', '正在查看其他角色的档案。', 'Viewing a different character’s records.'],
       ['account.bindingChanged', '读到的角色与原绑定不同，请核对后更新绑定。', 'The observed character differs from the linked character. Review the binding.'],
       ['queue.title', '任务队列', 'Task queue'],
-      ['queue.add', '排队', 'Queue'],
+      ['queue.add', '加入队列', 'Add to queue'],
       ['queue.added', '已加入该账号的任务队列', 'Added to this account’s queue'],
       ['queue.pause', '暂停队列', 'Pause queue'],
       ['queue.resume', '继续队列', 'Resume queue'],
@@ -159,7 +345,7 @@ window.__ModuleLoader__.load({
       ['queue.unavailable', '暂时无法读取队列，请刷新', 'Queue unavailable. Refresh to retry.'],
       ['queue.unsupported', '当前后端不支持手动队列，请更新后端', 'This backend has no manual queue; update the backend'],
       ['queue.dragTitle', '任务库', 'Task library'],
-      ['queue.dragHint', '拖到右侧账号卡片，账号空闲即开始，忙则排队；点任务也能选账号', 'Drag onto an account card: idle accounts start at once, busy ones queue. Opening a task also lets you pick an account'],
+      ['queue.dragHint', '把任务拖到目标账号。空闲时立即开始，忙时加入队列。也可以点开任务选择账号。', 'Drag a task onto an account. It starts when idle or joins the queue. You can also open a task to pick an account.'],
       ['queue.dragEmpty', '没有匹配的任务', 'No task matches'],
       ['queue.dragCount', '{n} 项 · 常用在前', '{n} tasks · most used first'],
       ['queue.search', '搜索任务、模块或说明', 'Search tasks, modules or notes'],
@@ -189,7 +375,7 @@ window.__ModuleLoader__.load({
       ['actions.openConsole', '打开原控制台', 'Open console'],
       ['actions.docs', '安装文档', 'Install docs'],
       ['actions.repo', 'GitHub 仓库', 'GitHub repo'],
-      ['actions.run', '开始', 'Start'],
+      ['actions.run', '运行一次', 'Run once'],
       ['actions.running', '执行中…', 'Running…'],
       ['actions.save', '保存为默认', 'Save defaults'],
       ['actions.saving', '保存中…', 'Saving…'],
@@ -198,7 +384,7 @@ window.__ModuleLoader__.load({
       ['actions.enable', '启用', 'Enable'],
       ['actions.disable', '停用', 'Disable'],
       ['actions.connect', '连接', 'Connect'],
-      ['actions.warm', '拉起游戏', 'Launch game'],
+      ['actions.warm', '打开游戏', 'Open game'],
       ['actions.setCurrent', '设为当前', 'Use device'],
       ['actions.add', '添加设备', 'Add device'],
       ['actions.adding', '添加中…', 'Adding…'],
@@ -230,11 +416,11 @@ window.__ModuleLoader__.load({
       ['records.pending', '未完成', 'Incomplete'],
       ['records.unknown', '待确认', 'Unknown'],
       ['records.unavailable', '未开放', 'Unavailable'],
-      ['records.observed', '账号记录', 'Account record'],
+      ['records.observed', 'PAZ 读数', 'PAZ reading'],
       ['records.verified', 'OAS 已验证', 'Verified by OAS'],
       ['records.manual', '手动标记', 'Marked manually'],
       ['records.empty', '暂无角色记录', 'No character records yet'],
-      ['records.capture', '读取账号数据', 'Read account data'],
+      ['records.capture', '读取 PAZ', 'Read PAZ'],
       ['records.capturing', '正在读取账号数据…', 'Reading account data…'],
       ['records.capturedNotice', '已更新当前角色的任务进度', 'Task progress updated for the current character'],
       ['records.selectDevice', '请选择在线且支持读取的账号。游戏未就绪时可用「拉起游戏」。', 'Select an online account that supports reading. Use Launch game if it is not ready.'],
@@ -315,7 +501,7 @@ window.__ModuleLoader__.load({
       ['overview.ahead', '本地领先 {n} 个提交', 'Local is ahead by {n} commits'],
       ['overview.checkFailed', '检查失败', 'Check failed'],
       ['task.expired', '已过期', 'Expired'],
-      ['task.frozen', '代码冻结', 'Frozen'],
+      ['task.frozen', '已冻结', 'Frozen'],
       ['task.unwired', '尚无入口', 'No entry'],
       ['task.disabled', '已停用', 'Disabled'],
       ['task.enabled', '已启用', 'Enabled'],
@@ -327,9 +513,12 @@ window.__ModuleLoader__.load({
       ['task.note', '说明', 'Note'],
       ['task.device', '运行设备', 'Device'],
       ['task.advanced', '高级信息', 'Advanced'],
+      ['task.options.more', '更多选项', 'More options'],
+      ['task.options.advanced', '高级选项（一般无需修改）', 'Advanced options (usually not needed)'],
+      ['task.options.count', '项', 'items'],
       ['task.energy', '体力', 'Energy'],
       ['task.disabledReason.expired', '活动已过期', 'The event has expired'],
-      ['task.disabledReason.frozen', 'OAS 代码门禁已冻结', 'The OAS code gate is frozen'],
+      ['task.disabledReason.frozen', '这项任务暂时无法运行', 'This task cannot run while frozen'],
       ['task.disabledReason.unwired', '此任务还没有执行入口', 'This task has no execution entry yet'],
       ['task.disabledReason.off', '任务已停用', 'The task is disabled'],
       ['task.disabledReason.noDevice', '所选设备离线', 'The selected device is offline'],
@@ -350,6 +539,12 @@ window.__ModuleLoader__.load({
       ['tasks.all', '全部', 'All'],
       ['tasks.ready', '已启用', 'Enabled'],
       ['tasks.daily', '每日', 'Daily'],
+      ['tasks.dailyDungeons', '日常副本', 'Daily dungeons'],
+      ['tasks.clearSearch', '清空搜索', 'Clear search'],
+      ['tasks.orochiName', '八岐大蛇（御魂）', 'Orochi (Souls)'],
+      ['tasks.orochiDescription', '刷取御魂。可设置次数，选择单人、队长或队员。', 'Farm Souls. Set the number of runs and choose solo, leader, or member.'],
+      ['tasks.legacySouls', '御魂（旧入口）', 'Souls (legacy)'],
+      ['tasks.legacySoulsDescription', '请到「任务 → 日常副本」使用「八岐大蛇（御魂）」。', 'Use Orochi (Souls) under Tasks → Daily dungeons.'],
       ['tasks.weekly', '每周', 'Weekly'],
       ['tasks.event', '活动', 'Event'],
       ['tasks.found', '找到 {n} 项 · 已显示 {m} 项', '{n} found · {m} shown'],
@@ -364,9 +559,12 @@ window.__ModuleLoader__.load({
       ['plans.existing', '已创建的计划', 'Created schedules'],
       ['plans.count', '{n} 项计划，{m} 项启用', '{n} schedules, {m} enabled'],
       ['plans.paused', '已暂停', 'Paused'],
+      ['plans.guardianNext', '守护下次检查 {time}', 'Next automation check {time}'],
       ['plans.enabled', '已启用', 'Enabled'],
+      ['plans.guardianManaged', '由守护执行', 'Managed by guardian'],
+      ['plans.takeoverHeld', '人工接管中，定时暂缓', 'Scheduled runs held during takeover'],
       ['plans.runOnce', '运行一次', 'Run once'],
-      ['plans.noPlans', '还没有计划，可先用上面的自然语言规则创建一项', 'No schedule yet; create one with the rule above'],
+      ['plans.noPlans', '此范围内还没有定时计划', 'No schedules in this view'],
       ['plans.ruleMissing', '规则未提供', 'Rule unavailable'],
       ['devices.eyebrow', 'DEVICES', 'DEVICES'],
       ['devices.title', '设备', 'Devices'],
@@ -374,11 +572,15 @@ window.__ModuleLoader__.load({
       ['devices.subtitle', '管理模拟器连接、账号标记与手动拉起', 'Manage emulator connections, account labels, and warm-up'],
       ['devices.serial', 'ADB serial', 'ADB serial'],
       ['devices.name', '显示名称', 'Display name'],
+      ['devices.observedCharacter', '最近读取的角色', 'Last read character'],
+      ['devices.rename', '改名', 'Rename'],
+      ['devices.renameSave', '保存名称', 'Save name'],
+      ['devices.renameCancel', '取消', 'Cancel'],
+      ['devices.renamed', '设备名称已更新', 'Device name updated'],
       ['devices.namePlaceholder', '我的模拟器', 'My emulator'],
       ['devices.serialPlaceholder', '127.0.0.1:5555', '127.0.0.1:5555'],
       ['devices.addTitle', '添加设备', 'Add device'],
       ['devices.manage', '设备管理 · 启停与删除', 'Manage devices · enable and delete'],
-      ['devices.loginCharacter', '账号角色', 'Account'],
       ['devices.running', '正在执行', 'Running'],
       ['devices.noDevices', '尚未登记设备，可在下方添加模拟器的 ADB 地址', 'No device registered; add an emulator ADB address below'],
       ['devices.offlineHint', '设备离线时先启动模拟器，再点「连接」', 'Start the emulator first, then press Connect'],
@@ -612,11 +814,32 @@ window.__ModuleLoader__.load({
       return (data.catalog || []).find((item) => item.id === id) || null
     }
 
+    const DAILY_DUNGEON_IDS = new Set([
+      'orochi', 'awaken', 'exploration', 'wotu_battle', 'sougenbi',
+      'eternitysea', 'goryourealm', 'bondlingfairyland',
+    ])
+
+    function taskDisplayName(task, t) {
+      if (task.id === 'orochi') return t('tasks.orochiName')
+      if (task.id === 'soul_dungeon') return t('tasks.legacySouls')
+      return task.name || task.id
+    }
+
+    function normalizeTaskSearch(value) {
+      return String(value || '').toLowerCase().replace(/[\s()（）·]/g, '')
+    }
+
+    function taskMatchesSearch(task, t, query) {
+      return !query || [taskDisplayName(task, t), task.name, task.id, task.note, task.source]
+        .some(value => normalizeTaskSearch(value).includes(query))
+    }
+
     function taskName(data, id, t) {
+      if (id === '__character_switch__') return t('account.characterSwitch')
       if (id === 'kekkai_inspection') return '结界卡巡检'
       if (id === 'mail') return '邮件领取'
       const task = taskById(data, id)
-      return task ? (task.name || task.id) : (id || t('common.unknown'))
+      return task ? taskDisplayName(task, t) : (id || t('common.unknown'))
     }
 
     function cycleLabel(t, cycle) {
@@ -657,22 +880,62 @@ window.__ModuleLoader__.load({
     }
 
     function isActiveExecution(job) {
-      return ['preparing', 'running', 'stopping'].includes(job.state)
+      return ['preparing', 'running', 'stopping'].includes(job.state) || (job.state === 'paused' && !job.finished_at)
     }
 
+    function canControlExecution(id) {
+      return /^[a-f0-9]{32}$/.test(id || '')
+    }
+
+    // ⚠️ D05：后端已用 status_code / capability_gap 结构化区分「能力缺失」
+    // (UNSUPPORTED)，不得在面板退化成普通 failed；这里给出独立展示态。
+    const UNSUPPORTED_LABEL = '能力暂缺，需人工补齐'
+    function unsupportedResult(result) {
+      const r = result || {}
+      const gap = r.capability_gap || r.business?.capability_gap || ''
+      const code = r.status_code || r.status || ''
+      return String(gap) === 'UNSUPPORTED' || String(code) === 'UNSUPPORTED'
+    }
+    function executionBadgeLabel(displayed, t) {
+      // 专用文案独立于 locale.bind（测试里 t 常为恒等映射），保证一定可读。
+      return displayed === 'unsupported' ? UNSUPPORTED_LABEL : t('execution.' + displayed)
+    }
     function displayedResultState(result, state) {
       const actual = state || result?.state || (result?.stopped ? 'stopped' : result?.partial ? 'partial' : result?.ok ? 'succeeded' : 'failed')
+      // 能力缺失优先于一切结果态：不能对根本不支持的场景显示"执行失败"或去做复查。
+      if (unsupportedResult(result)) return 'unsupported'
       // 按账号计划暂停（角色与绑定不符）时，是"等人核对"，不是执行失败。
       if (result?.business?.needs_review === true) return 'unverified'
+      if (actual === 'succeeded' && result?.skipped === true) return 'skipped'
       return actual === 'succeeded' && result?.business?.verified === false ? 'unverified' : actual
+    }
+
+    function jobResult(job) {
+      const state = displayedResultState(job.result, job.state)
+      return state === 'succeeded' && job.result?.business?.verified !== true ? 'unverified' : state
+    }
+
+    function resultLabel(job, state, t) {
+      if (state === 'unverified' && displayedResultState(job.result, job.state) === 'succeeded') return t('execution.script')
+      if (state !== 'succeeded') return executionBadgeLabel(state, t)
+      const evidence = job.result?.business
+      if (evidence?.verified === true && evidence.verification_source === 'paz') return t('execution.paz')
+      return t('execution.succeeded')
+    }
+
+    function resultTone(state) {
+      if (['failed', 'partial'].includes(state)) return 'bad'
+      if (['unverified', 'unsupported', 'interrupted', 'unknown'].includes(state)) return 'warn'
+      return state === 'succeeded' ? 'ok' : ''
     }
 
     function executionRows(c) {
       const jobs = [...(c.data.executions || []), ...(c.localExecutions || [])]
       const external = Object.entries(c.data.running || {}).filter(([serial]) =>
         !jobs.some((job) => job.device === serial && isActiveExecution(job)))
-        .map(([device, run]) => ({ id: 'external-' + device, device, task_id: run.task_id,
-          state: 'running', created_at: run.started_at, external: true }))
+        .map(([device, run]) => ({ id: canControlExecution(run.execution_id) ? run.execution_id : 'external-' + device,
+          device, task_id: run.task_id, state: run.stopping ? 'stopping' : run.paused_at != null ? 'paused' : 'running',
+          created_at: run.started_at }))
       return [...external, ...jobs].sort((a, b) => Number(b.created_at || 0) - Number(a.created_at || 0))
     }
 
@@ -690,9 +953,14 @@ window.__ModuleLoader__.load({
         (enabled.find(item => item.online) || enabled[0])?.serial || ''
     }
 
+    function instanceLabel(device) {
+      return (device.name !== device.serial && device.name) || device.instance_name || device.serial
+    }
+
     function accountLabel(device) {
-      const name = device.name || device.serial
-      return device.login_character && device.login_character !== name ? `${name} · ${device.login_character}` : name
+      const name = instanceLabel(device)
+      const character = device.observed_character
+      return character && character !== name ? `${character} · ${name}` : name
     }
 
     function canReadAccount(features, serial) {
@@ -716,8 +984,10 @@ window.__ModuleLoader__.load({
       if (task.entry_state === 'unwired') return t('task.disabledReason.unwired')
       if (task.enabled === false) return t('task.disabledReason.off')
       const device = c.data.devices.find((item) => item.serial === serial)
-      if (!device || device.enabled === false || !device.online) return t('task.disabledReason.noDevice')
-      if (c.isBusy('run:' + serial) || (!queue && executionRows(c).some((job) => job.device === serial && isActiveExecution(job)))) {
+      if (!device) return t('task.chooseAccount')
+      if (device.enabled === false) return t('task.deviceDisabled')
+      if (!device.online) return t('task.disabledReason.noDevice')
+      if (c.isBusy('run:' + serial) || c.isBusy('queue:' + serial) || (!queue && executionRows(c).some((job) => job.device === serial && isActiveExecution(job)))) {
         return t('task.disabledReason.busy')
       }
       return ''
@@ -729,9 +999,12 @@ window.__ModuleLoader__.load({
     }
 
     async function requestJSON(path, options = {}) {
-      const { timeoutMs = options.method && options.method !== 'GET' ? 180000 : 12000, ...init } = options
+      const { timeoutMs = options.method && options.method !== 'GET' ? 180000 : 12000, signal, ...init } = options
       const controller = new AbortController()
-      const timer = timeoutMs ? setTimeout(() => controller.abort(), timeoutMs) : null
+      const abort = () => controller.abort()
+      if (signal?.aborted) abort()
+      else signal?.addEventListener('abort', abort, { once: true })
+      const timer = timeoutMs ? setTimeout(abort, timeoutMs) : null
       try {
         const response = await fetch(path, { cache: 'no-store', ...init, signal: controller.signal })
         const text = await response.text()
@@ -745,9 +1018,12 @@ window.__ModuleLoader__.load({
         }
         return value
       } catch (error) {
-        if (error.name === 'AbortError') throw new Error(ZH['error.timeout'])
+        if (error.name === 'AbortError' && !signal?.aborted) throw new Error(ZH['error.timeout'])
         throw error
-      } finally { if (timer) clearTimeout(timer) }
+      } finally {
+        if (timer) clearTimeout(timer)
+        signal?.removeEventListener('abort', abort)
+      }
     }
 
     async function postJSON(path, body) {
@@ -841,18 +1117,23 @@ window.__ModuleLoader__.load({
             ['oasRuntime', OAS_RUNTIME + '/status'], ['backendRuntime', BACKEND_RUNTIME + '/status'],
             ['modules', MODULES + '/status'],
           ]
-          if (dataRef.current.health?.features?.manual_queue) defs.push(['queue', API + '/manual-queue'])
-          if (dataRef.current.health?.features?.guard) defs.push(['guard', API + '/guard'])
-          if (dataRef.current.health?.features?.task_usage) defs.push(['usage', API + '/task-usage'])
+          // Start optional reads as soon as health advertises them, including on first open.
+          defs.push(['queue', API + '/manual-queue', 'manual_queue'], ['guard', API + '/guard', 'guard'],
+            ['usage', API + '/task-usage', 'task_usage'])
           const tickets = defs.map(([key]) => resourceVersions.current[key] = (resourceVersions.current[key] || 0) + 1)
           const fresh = index => resourceVersions.current[defs[index][0]] === tickets[index]
-          const results = await Promise.allSettled(defs.map(([, path]) => requestJSON(path)))
+          const health = requestJSON(API + '/health')
+          const results = await Promise.allSettled(defs.map(async ([key, path, feature]) => {
+            if (key === 'health') return health
+            if (feature && !(await health.catch(() => null))?.features?.[feature]) return undefined
+            return requestJSON(path)
+          }))
           if (!mounted.current) return
           setData((prev) => {
           const patch = {}, resourceErrors = { ...prev.resourceErrors }
           results.forEach((result, index) => {
             const key = defs[index][0]
-            if (!fresh(index)) return
+            if (!fresh(index) || (result.status === 'fulfilled' && result.value === undefined)) return
             delete resourceErrors[key]
             if (result.status !== 'fulfilled') {
               if (key !== 'executions' || dataRef.current.health?.features?.executions) {
@@ -881,6 +1162,8 @@ window.__ModuleLoader__.load({
             setError(results[0].status === 'rejected' ? results[0].reason?.message || tRef.current('toast.failed') : '')
           }
           setLoading(false)
+          return results[0].value?.ok === true && results.every((result, index) =>
+            result.status === 'fulfilled' || (defs[index][0] === 'executions' && !results[0].value?.features?.executions))
         })()
         loadInFlight.current = work
         work.finally(() => { loadInFlight.current = null }).catch(() => {})
@@ -932,7 +1215,7 @@ window.__ModuleLoader__.load({
         return () => { clearInterval(timer); clearInterval(refreshTimer) }
       }, [loadAll])
 
-      const runAction = useCallback(async (key, operation) => {
+      const runAction = useCallback(async (key, operation, onError) => {
         if (pending.current.has(key)) return undefined
         const maintenance = value => /^(backend|module:|baseline:|oas-runtime:|oas:apply|oas:rollback)/.test(value)
         if (maintenance(key) && [...pending.current].some(maintenance)) {
@@ -943,7 +1226,9 @@ window.__ModuleLoader__.load({
         setPendingKeys([...pending.current])
         try { return await operation() }
         catch (exception) {
-          notify(exception?.message || tRef.current('toast.failed'), 'fail')
+          const message = exception?.message || tRef.current('toast.failed')
+          if (onError) onError(message)
+          else notify(message, 'fail')
           return undefined
         } finally {
           pending.current.delete(key)
@@ -953,22 +1238,25 @@ window.__ModuleLoader__.load({
 
       const selectDevice = useCallback((serial) => {
         try { localStorage.setItem('onmyoji.device', serial) } catch { /* storage is optional */ }
+        resourceVersions.current.plan = (resourceVersions.current.plan || 0) + 1
         setData((prev) => Object.assign({}, prev, { device: serial, plan: null }))
       }, [])
 
       // Per-account daily plan: which steps this account already finished today.
       // Read-only on the backend — it never touches the emulator.
       const loadPlan = useCallback(async (serial) => {
-        if (!serial) {
-          if (mounted.current) setData((prev) => Object.assign({}, prev, { plan: null }))
-          return null
+        if (!serial) return null
+        const ticket = resourceVersions.current.plan = (resourceVersions.current.plan || 0) + 1
+        const update = (plan) => {
+          if (!mounted.current) return
+          setData(prev => prev.device === serial && resourceVersions.current.plan === ticket ? { ...prev, plan } : prev)
         }
         try {
           const value = await requestJSON(API + '/oneclick/plan?serial=' + enc(serial))
-          if (mounted.current) setData((prev) => Object.assign({}, prev, { plan: value }))
+          update(value.serial === serial ? value : null)
           return value
         } catch {
-          if (mounted.current) setData((prev) => Object.assign({}, prev, { plan: null }))
+          update(null)
           return null
         }
       }, [])
@@ -980,20 +1268,21 @@ window.__ModuleLoader__.load({
       }, [data.device, Boolean(data.health?.features?.daily_plan), data.refreshedAt, offline, loadPlan])
 
       const refresh = useCallback(() => runAction('refresh', async () => {
-        await loadAll()
-        notify(tRef.current('toast.refreshed'))
+        const complete = await loadAll()
+        if (complete) notify(tRef.current('toast.refreshed'))
+        else notify(tRef.current('data.partial'), 'fail')
       }), [loadAll, notify, runAction])
 
-      const pauseDevice = useCallback((serial, executionId) => runAction('pause:' + serial, async () => {
-        if (!/^[a-f0-9]{32}$/.test(executionId || '')) throw new Error(tRef.current('execution.statusUnavailable'))
-        const result = await postJSON(`/executions/${enc(executionId)}/pause`, { minutes: 30 })
-        notify(result.execution?.result?.message || tRef.current('toast.paused'))
+      const pauseDevice = useCallback((serial, executionId, resume = false) => runAction('pause:' + serial, async () => {
+        if (!canControlExecution(executionId)) throw new Error(tRef.current('execution.statusUnavailable'))
+        const result = await postJSON(`/executions/${enc(executionId)}/${resume ? 'resume' : 'pause'}`)
+        notify(result.message)
         await loadAll()
         return true
       }), [loadAll, notify, runAction])
 
       const stopDevice = useCallback((serial, executionId) => runAction('stop:' + serial, async () => {
-        if (!/^[a-f0-9]{32}$/.test(executionId || '')) throw new Error(tRef.current('execution.statusUnavailable'))
+        if (!canControlExecution(executionId)) throw new Error(tRef.current('execution.statusUnavailable'))
         const path = `/executions/${enc(executionId)}/stop`
         const result = await postJSON(path)
         notify(result.message || tRef.current('toast.stopped'))
@@ -1001,7 +1290,7 @@ window.__ModuleLoader__.load({
         return true
       }), [loadAll, notify, runAction])
 
-      const runTask = useCallback((taskId, device, count, options, reportAccount = false, queue = false) => runAction('run:' + device, async () => {
+      const runTask = useCallback((taskId, device, count, options, reportAccount = false, queue = false, onError) => runAction('run:' + device, async () => {
         if (!device) throw new Error(tRef.current('toast.noDevice'))
         const current = dataRef.current
         if (current.resourceErrors.running) throw new Error(tRef.current('execution.statusUnavailable'))
@@ -1011,13 +1300,15 @@ window.__ModuleLoader__.load({
         if (reportAccount) body.report_account = true
         if (queue) {
           await postJSON(`/devices/${enc(device)}/manual-queue`, body)
-          notify(tRef.current('queue.added'))
+          const target = current.devices.find(item => item.serial === device)
+          notify([target && accountLabel(target), tRef.current('queue.added')].filter(Boolean).join(' · '))
           await loadAll()
           return true
         }
         if (current.health?.features?.executions) {
           await postJSON(`/devices/${enc(device)}/executions`, body)
-          notify(tRef.current('execution.submitted'))
+          const target = current.devices.find(item => item.serial === device)
+          notify([target && accountLabel(target), tRef.current('execution.submitted')].filter(Boolean).join(' · '))
           await loadAll()
           return true
         }
@@ -1039,7 +1330,7 @@ window.__ModuleLoader__.load({
             ? { ...job, state: 'unknown', result: { ok: false, message: exception.message } } : job))
           throw exception
         } finally { await loadAll() }
-      }), [loadAll, notify, runAction])
+      }, onError), [loadAll, notify, runAction])
 
       // 账号守护的用户控制：暂停/恢复、推迟、本周期跳过、接管/交回、立即检查、停止本次。
       const guardControl = useCallback((serial, action, extra) => runAction('guard:' + serial, async () => {
@@ -1076,7 +1367,25 @@ window.__ModuleLoader__.load({
         return true
       }), [loadAll, notify, runAction])
 
-      const saveTaskDefaults = useCallback((taskId, assignedDevice, count, options) => runAction('save:' + taskId, async () => {
+      const queueTeam = useCallback((taskId, leader, member, count, courtyardPreset, onError, secondMember = '') => runAction('team:' + taskId, async () => {
+        const current = dataRef.current
+        if (!current.health?.features?.team_queue) throw new Error(tRef.current('duty.teamUpgrade'))
+        if (secondMember && !current.health.features.team_queue_three) throw new Error(tRef.current('duty.teamUpgrade'))
+        const serials = secondMember ? [leader, member, secondMember] : [leader, member]
+        if (new Set(serials).size !== serials.length || !serials.every(serial =>
+          current.devices.some(device => device.serial === serial && device.online && device.enabled !== false))) {
+          throw new Error(tRef.current('duty.teamDistinct'))
+        }
+        const request = { task_id: taskId, leader, member, count }
+        if (secondMember) request.second_member = secondMember
+        if (courtyardPreset) request.courtyard_preset = courtyardPreset
+        await postJSON('/manual-queue/team', request)
+        notify(tRef.current('duty.teamQueued'))
+        await loadAll()
+        return true
+      }, onError), [loadAll, notify, runAction])
+
+      const saveTaskDefaults = useCallback((taskId, assignedDevice, count, options, onError) => runAction('save:' + taskId, async () => {
         const body = { device: assignedDevice || '', options: options || {} }
         if (count !== undefined && count !== null && count !== '') body.count = Number(count)
         if (dataRef.current.health?.features?.task_defaults) {
@@ -1097,7 +1406,7 @@ window.__ModuleLoader__.load({
         notify(tRef.current('toast.saved'))
         await loadAll()
         return true
-      }), [loadAll, notify, runAction])
+      }, onError), [loadAll, notify, runAction])
 
       const toggleTask = useCallback((taskId, enabled) => runAction('toggle:' + taskId, async () => {
         await postJSON(`/tasks/${enc(taskId)}/enabled`, { enabled })
@@ -1114,12 +1423,18 @@ window.__ModuleLoader__.load({
       }), [loadAll, notify, runAction])
 
       const warmDevice = useCallback((serial) => runAction('warm:' + serial, async () => {
-        const result = await postJSON('/autostart/warmup', { serial })
-        if (result.result?.ok === false && !result.result?.skipped) throw new Error(result.result.message || tRef.current('toast.failed'))
-        notify(result.result?.message || tRef.current('toast.warmed'))
+        const { result } = await postJSON('/autostart/warmup', { serial })
+        const ready = result?.ok === true
+        notify(result?.message || tRef.current(ready ? 'toast.warmed' : 'toast.failed'), ready ? 'ok' : 'fail')
+        await loadAll()
+        return ready
+      }), [loadAll, notify, runAction])
+
+      const switchCharacter = useCallback((serial, role) => runAction('switch-character:' + serial, async () => {
+        await postJSON('/autostart/warmup', { serial, role })
         await loadAll()
         return true
-      }), [loadAll, notify, runAction])
+      }), [loadAll, runAction])
 
       const addDevice = useCallback((serial, name) => runAction('device:add', async () => {
         const result = await postJSON('/devices', { serial, name })
@@ -1127,6 +1442,15 @@ window.__ModuleLoader__.load({
         await loadAll()
         return true
       }), [loadAll, notify, runAction])
+
+      const renameDevice = useCallback((serial, name, onError) => runAction('device:rename:' + serial, async () => {
+        await requestJSON(API + '/devices/' + enc(serial), {
+          method: 'PATCH', headers: { 'content-type': 'application/json' }, body: JSON.stringify({ name }),
+        })
+        notify(tRef.current('devices.renamed'))
+        await loadAll()
+        return true
+      }, onError), [loadAll, notify, runAction])
 
       const deleteDevice = useCallback((serial) => runAction('device:delete:' + serial, async () => {
         await deleteJSON(`/devices/${enc(serial)}`)
@@ -1352,10 +1676,11 @@ window.__ModuleLoader__.load({
           ? '?url=' + encodeURIComponent(target.url)
             + '&sha256=' + encodeURIComponent(target.sha256)
             + '&version=' + encodeURIComponent(target.coreVersion)
+            + '&minPlugin=' + encodeURIComponent(target.minPlugin || '')
           : ''
         const before = await requestJSON(BACKEND_RUNTIME + '/status')
         if (before.running) {
-          const stopped = await requestJSON(BACKEND_RUNTIME + '/stop', {
+          const stopped = await requestJSON(BACKEND_RUNTIME + '/stop?mode=maintenance', {
             method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify({}),
           })
           if (stopped.ok === false) throw new Error(stopped.message || tRef.current('toast.failed'))
@@ -1368,6 +1693,7 @@ window.__ModuleLoader__.load({
         if (started.ok === false) throw new Error(started.message || tRef.current('toast.failed'))
         const deadline = Date.now() + 30 * 60 * 1000
         let status = null
+        let installed = false
         while (Date.now() < deadline) {
           await sleep(2000)
           status = await requestJSON(BACKEND_RUNTIME + '/status')
@@ -1376,9 +1702,12 @@ window.__ModuleLoader__.load({
           if (status.installError) throw new Error(status.installError)
           if (!status.installing && status.installed
             && (!target || !target.coreVersion || status.coreVersion === target.coreVersion)
-            && (target || status.installed !== before.installed)) break
+            && (target || status.installed !== before.installed)) {
+            installed = true
+            break
+          }
         }
-        if (!status || !status.installed) throw new Error('后端安装超时，请查看安装日志')
+        if (!installed) throw new Error('后端安装超时，请查看安装日志')
         // First install and updates both start immediately; failed start restores the previous core.
         const running = await requestJSON(BACKEND_RUNTIME + '/start', {
           method: 'POST',
@@ -1481,8 +1810,8 @@ window.__ModuleLoader__.load({
         data, loading, offline, error, busy, isBusy, pendingKeys, localExecutions, toast, shot, updateCheck, oasPreview, oasResult,
         oasRuntimeCheck, oasRuntimeResult, exportResult,
         notify, refresh, loadAll, selectDevice,
-        runTask, changeQueue, queueToAccount, loadPlan, saveTaskDefaults, toggleTask, guardControl,
-        stopDevice, pauseDevice, connectDevice, warmDevice, addDevice, deleteDevice, toggleDevice,
+        runTask, changeQueue, queueToAccount, queueTeam, loadPlan, saveTaskDefaults, toggleTask, guardControl,
+        stopDevice, pauseDevice, connectDevice, warmDevice, switchCharacter, addDevice, renameDevice, deleteDevice, toggleDevice,
         previewSchedule, createSchedule, toggleSchedule, runSchedule, deleteSchedule,
         tickNow, warmAll, exportDiagnose, checkOasUpdate, previewOasUpdate, applyOasUpdate, rollbackOas,
         createBaseline, restoreBaseline, maintenanceResult, installOasRuntime, checkOasRuntime, updateOasRuntime,
@@ -1492,12 +1821,15 @@ window.__ModuleLoader__.load({
       }
     }
 
-    function Dot() {
-      return h('span', { className: 'onm-dot', 'aria-hidden': true })
+    function Dot({ online } = {}) {
+      const state = typeof online === 'boolean' ? (online ? ' onm-dot-online' : ' onm-dot-offline') : ''
+      return h('span', { className: 'onm-dot' + state, 'aria-hidden': true })
     }
 
-    function Badge(props) {
-      return h('span', { className: 'onm-badge' + (props.tone ? ' ' + props.tone : '') }, props.children)
+    function Badge({ tone, online, children }) {
+      const connected = typeof online === 'boolean'
+      return h('span', { className: 'onm-badge' + (tone ? ' ' + tone : '') + (connected ? ' onm-connection-badge' : '') },
+        connected ? h(Dot, { online }) : null, children)
     }
 
     function Field(props) {
@@ -1509,6 +1841,14 @@ window.__ModuleLoader__.load({
 
     function Empty(props) {
       return h('div', { className: 'onm-empty' }, props.children || props.t('common.empty'))
+    }
+
+    function ResourceEmpty({ t, c, resource, label, children }) {
+      const error = c.data.resourceErrors?.[resource]
+      return h('div', { className: 'onm-empty', role: 'status' },
+        c.loading ? t('common.loading') : error ? tf(t, 'data.readFailed', { name: t(label) }) : children,
+        error && !c.loading ? h('button', { type: 'button', className: 'onm-btn small',
+          disabled: c.isBusy('refresh'), onClick: c.refresh }, t('actions.retry')) : null)
     }
 
     function PanelIcon(props) {
@@ -1523,58 +1863,6 @@ window.__ModuleLoader__.load({
         h('path', { d: 'M7 5.6 5.9 20' }),
         h('path', { d: 'M17 5.6 18.1 20' }),
         h('path', { d: 'M10.2 13.4h3.6' }),
-      )
-    }
-
-    function Header(props) {
-      const t = props.t
-      const c = props.c
-      const device = currentDevice(c.data)
-      const serviceChip = h('span', { className: 'onm-chip ' + (c.offline ? 'bad' : 'ok') },
-        h(Dot, null), c.offline ? t('status.off') : t('status.on'))
-      const deviceChip = h('span', { className: 'onm-chip ' + (device ? (device.online ? 'ok' : 'warn') : '') },
-        h(Dot, null), device ? (device.online ? t('status.deviceOn') : t('status.deviceOff')) : t('common.notSelected'))
-
-      const registered = c.data.devices.filter(item => item.enabled !== false || item.serial === device?.serial)
-      const options = registered.length
-        ? registered.map((item) => h('option', { key: item.serial, value: item.serial },
-            accountLabel(item) + (item.online ? '' : ' · ' + t('common.offline'))))
-        : [h('option', { key: 'none', value: '' }, t('common.none'))]
-
-      return h('header', { className: 'onm-head' },
-        h('div', { className: 'onm-brand' },
-          h('span', { className: 'onm-brand-mark', 'aria-hidden': true }, '京'),
-          h('h1', { className: 'onm-title' }, t('app.title')),
-        ),
-        h('div', { className: 'onm-head-actions' },
-          serviceChip,
-          deviceChip,
-          h('label', { className: 'onm-account-select' },
-            h('span', null, t('account.current')),
-            h('select', {
-              className: 'onm-select',
-              value: device ? device.serial : '',
-              onChange: (event) => c.selectDevice(event.target.value),
-            }, options),
-          ),
-          h('button', {
-            type: 'button', className: 'onm-btn ghost small',
-            onClick: c.refresh, disabled: c.isBusy('refresh'),
-          }, c.isBusy('refresh') ? t('common.loading') : t('actions.refresh')),
-        ),
-      )
-    }
-
-    const TABS = ['overview', 'records', 'tasks', 'plans', 'devices', 'diagnostics']
-
-    function TabBar(props) {
-      return h('nav', { className: 'onm-tabs', 'aria-label': props.t('app.title') },
-        TABS.map((id) => h('button', {
-          key: id, type: 'button',
-          className: 'onm-tab' + (props.tab === id ? ' active' : ''),
-          onClick: () => props.setTab(id),
-          'aria-current': props.tab === id ? 'page' : undefined,
-        }, props.t('tab.' + id))),
       )
     }
 
@@ -2200,26 +2488,56 @@ window.__ModuleLoader__.load({
      * PAZ 读取记录：每次读取一个 read_id，按当前设备筛选。
      * 成功显示实际角色/快照，失败显示停在哪一步和原因（docs/19 读取日志）。
      */
-    function PazReads({ t, device, revision }) {
+    function PazReads({ t, device, revision, monitorSupported, onSample, visible = true }) {
       const [rows, setRows] = useState([])
+      const [monitor, setMonitor] = useState(null)
       const [error, setError] = useState('')
       const [busy, setBusy] = useState('')
       const serial = device?.serial || ''
-      const load = useCallback(() => {
-        if (!serial) return
-        requestJSON(`${API}/task-records/reads?device=${enc(serial)}&limit=20`).then(
-          data => { setRows(data.reads || []); setError('') },
-          failure => setError(failure.message),
-        )
+      const load = useCallback(async () => {
+        if (!serial) return null
+        return requestJSON(`${API}/task-records/reads?device=${enc(serial)}&limit=20`)
       }, [serial])
-      useEffect(() => { load() }, [load, revision])
+      const [refresh, setRefresh] = useState(0)
+      const lastSample = useRef(null)
+      useEffect(() => {
+        let active = true
+        async function poll() {
+          try {
+            const data = await load()
+            if (!active || !data) return
+            setRows(data.reads || [])
+            setMonitor(data.monitor || null)
+            const id = (data.reads || []).find(row => row.result === 'success')?.read_id || ''
+            if (id && lastSample.current !== null && id !== lastSample.current) onSample()
+            lastSample.current = id
+          } catch (failure) {
+            if (active) setError(failure.message)
+          }
+        }
+        poll()
+        const timer = monitorSupported || device.online ? setInterval(poll, 15000) : null
+        return () => { active = false; if (timer !== null) clearInterval(timer) }
+      }, [load, device?.online, monitorSupported, onSample, refresh, revision])
+      async function configure(enabled, interval_minutes) {
+        setBusy('monitor'); setError('')
+        try {
+          const data = await requestJSON(`${API}/task-records/reads`, {
+            method: 'PUT', headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ serial, enabled, interval_minutes }),
+          })
+          setMonitor(data.monitor)
+          setRefresh(value => value + 1)
+        } catch (failure) { setError(failure.message) } finally { setBusy('') }
+      }
       async function readAll() {
         setBusy('all'); setError('')
         try {
           await postJSON('/task-records/reads', { serials: [], source: 'all' })
-          load()
+          setRefresh(value => value + 1)
         } catch (failure) { setError(failure.message) } finally { setBusy('') }
       }
+      if (!visible) return null
       const tone = (row) => row.result === 'success' ? 'good' : 'bad'
       return h('div', { className: 'onm-card onm-reads' },
         h('div', { className: 'onm-reads-head' },
@@ -2227,10 +2545,22 @@ window.__ModuleLoader__.load({
           h('span', { className: 'onm-reads-sub' },
             tf(t, 'reads.sub', { name: (device && device.name) || serial || '-' })),
           h('button', { type: 'button', className: 'onm-btn small',
-            onClick: load, disabled: !serial }, t('reads.refresh')),
+            onClick: () => { setError(''); setRefresh(value => value + 1) }, disabled: !serial }, t('reads.refresh')),
           h('button', { type: 'button', className: 'onm-btn small',
             onClick: readAll, disabled: busy === 'all' },
             t(busy === 'all' ? 'reads.reading' : 'reads.all'))),
+        monitorSupported && monitor ? h('div', { className: 'onm-hstack' },
+          h('label', null,
+            h('input', { type: 'checkbox', checked: monitor.enabled, disabled: !!busy,
+              onChange: event => configure(event.target.checked, monitor.interval_minutes) }),
+            t('reads.monitor')),
+          h('select', { className: 'onm-select', 'aria-label': t('reads.interval'),
+            value: monitor.interval_minutes, disabled: !monitor.enabled || !!busy,
+            onChange: event => configure(true, Number(event.target.value)) },
+          [1, 2, 5, 10, 30, 60].map(minutes => h('option', { key: minutes, value: minutes },
+            tf(t, 'reads.minutes', { n: minutes })))),
+          monitor.enabled && monitor.state ? h('span', { className: 'onm-reads-sub', title: monitor.message || '' },
+            t(`reads.monitor.${monitor.state}`) + (monitor.next_at ? ' · ' + fmtTime(monitor.next_at) : '')) : null) : null,
         error ? h('p', { className: 'onm-card-desc fail' }, error) : null,
         rows.length === 0
           ? h('p', { className: 'onm-card-desc' }, t('reads.empty'))
@@ -2250,11 +2580,29 @@ window.__ModuleLoader__.load({
       )
     }
 
-    function TaskRecords({ t, device, features, warmDevice, warming = false }) {
+    // A PAZ field is not a task ID. Only offer a shortcut for the matching guardian
+    // decision and reading; never infer an executable or count from a translated name.
+    function recordTask(c, view, group, cycle, item, serial) {
+      if (!c || !serial || c.offline || c.data.resourceErrors.guard || c.data.resourceErrors.catalog ||
+          !group?.role || group.role !== view?.bindings?.[serial] || view.role_mismatch ||
+          (view.device_role && view.device_role !== group.role) || !view.today || group.period !== view.today ||
+          item.observed?.source !== 'snapshot' || item.observed.done !== false || item.observed.available === false ||
+          recordStatus(item).done || !item.observed.at) return null
+      const account = c.data.guard?.accounts?.find(row => row.serial === serial)
+      const plan = account?.routine?.items?.find(row => row.cycle === cycle && row.record_id === item.id)
+      if (!plan || plan.role !== group.role || plan.action !== 'run' || !plan.enabled ||
+          Date.parse(plan.captured) !== Date.parse(item.observed.at)) return null
+      const task = taskById(c.data, plan.task_id)
+      return isRunnable(task) ? { task, count: plan.count ?? undefined } : null
+    }
+
+    function TaskRecords({ t, c, onOpenTask, device, features, warmDevice, warming = false, automation, onAccountRead,
+      switchCharacter, switching = false, executions = [] }) {
       const [cycle, setCycle] = useState('daily')
       const [role, setRole] = useState('')
       const [snapshot, setSnapshot] = useState('')
       const [revision, setRevision] = useState(0)
+      const refreshAfterSample = useCallback(() => setRevision(value => value + 1), [])
       const [pane, setPane] = useState('records')
       const [scrollTitle, setScrollTitle] = useState('')
       const showRecords = pane === 'records'
@@ -2267,7 +2615,7 @@ window.__ModuleLoader__.load({
       const supportedDevice = canReadAccount(features, device?.serial) && device?.enabled !== false
       const canCapture = supportedDevice && device.online
       const params = new URLSearchParams({ cycle, role, snapshot })
-      if (device?.serial && !role) params.set('device', device.serial)
+      if (device?.serial) params.set('device', device.serial)
       const query = params.toString()
       const view = result?.query === query ? result.data : null
       const loadError = result?.query === query ? result.error : null
@@ -2275,6 +2623,9 @@ window.__ModuleLoader__.load({
       const boundRole = device ? view?.bindings?.[device.serial] : ''
       const visibleRole = view?.role && (!device || [role, boundRole, view.device_role].includes(view.role)) ? view.role : ''
       const group = visibleRole ? view?.groups[0] : null
+      const deviceBusy = executions.some(job => job.device === device?.serial && isActiveExecution(job))
+      const switchJob = executions.find(job => job.device === device?.serial
+        && job.task_id === '__character_switch__' && job.request?.role === visibleRole)
       const items = group?.items.filter(item => !group.hidden.includes(item.id)) || []
       const completed = items.filter(item => recordStatus(item).done === true).length
 
@@ -2292,17 +2643,18 @@ window.__ModuleLoader__.load({
       }
 
       useEffect(() => {
-        let current = true
-        requestJSON(`${API}/task-records?${query}`).then(
-          data => { if (current) setResult({ query, revision, data }) },
+        const controller = new AbortController()
+        const { signal } = controller
+        requestJSON(`${API}/task-records?${query}`, { signal }).then(
+          data => { if (!signal.aborted) setResult({ query, revision, data }) },
           failure => {
-            if (current) setResult(previous => ({
+            if (!signal.aborted) setResult(previous => ({
               query, revision, error: failure,
               data: previous?.query === query ? previous.data : null,
             }))
           },
         )
-        return () => { current = false }
+        return () => controller.abort()
       }, [query, revision])
 
       async function uploadSnapshot(file, preview) {
@@ -2346,6 +2698,7 @@ window.__ModuleLoader__.load({
           setSnapshot('')
           setRevision(value => value + 1)
           setNotice(t('records.capturedNotice'))
+          onAccountRead?.()
         } catch (failure) {
           setError(failure.status === 404 ? t('records.captureUnsupported') : failure.message)
         } finally {
@@ -2354,12 +2707,14 @@ window.__ModuleLoader__.load({
         }
       }
 
+      const [showReads, setShowReads] = useState(false)
+      const [remaining, setRemaining] = useState(false)
+      const visibleItems = remaining ? items.filter(item => !recordStatus(item).done) : items
       return h('section', { className: 'onm-records', 'aria-label': t('tab.records') },
-        h(PazReads, { t, device, revision }),
         h('div', { className: 'onm-card onm-records-head' },
           h('div', { className: 'onm-records-title' },
             h('div', null,
-              h('h2', { className: 'onm-card-title' }, t('tab.records')),
+              h('h2', { className: 'onm-card-title' }, t('records.progress')),
               group ? h('p', { className: 'onm-card-desc' }, [group.name, group.server, group.period].filter(Boolean).join(' · ')) : null),
             h('div', { className: 'onm-hstack' },
               h('button', { type: 'button', className: 'onm-btn small', disabled: loading || !!busy,
@@ -2383,6 +2738,12 @@ window.__ModuleLoader__.load({
               onChange: event => { setRole(event.target.value); setSnapshot('') },
             }, !visibleRole ? h('option', { value: '' }, t('account.recordRole')) : null,
             view.roles.map(item => h('option', { key: item.role, value: item.role }, [item.name, item.server].filter(Boolean).join(' · '))))) : null,
+            features?.character_switch && supportedDevice && visibleRole && switchCharacter ? h('button', {
+              className: 'onm-btn small', type: 'button',
+              disabled: !canCapture || !!busy || warming || switching || deviceBusy,
+              onClick: () => switchCharacter(device.serial, visibleRole),
+            }, t(switching || (switchJob && isActiveExecution(switchJob))
+              ? 'account.switchingCharacter' : 'account.logInCharacter')) : null,
             visibleRole && view?.snapshots.length ? h('label', null, t('records.snapshot'), h('select', {
               className: 'onm-select', value: snapshot, onChange: event => setSnapshot(event.target.value),
             }, h('option', { value: '' }, t('records.current')),
@@ -2391,15 +2752,24 @@ window.__ModuleLoader__.load({
               className: 'onm-btn small', type: 'button',
               disabled: !!busy || view.bindings?.[device.serial] === view.role, onClick: bindCurrent,
             }, view.bindings?.[device.serial] === view.role ? '已绑定当前账号' : '绑定到当前账号') : null),
+          switchJob?.result?.message ? h('p', { className: 'onm-row-sub', role: 'status' },
+            switchJob.result.message) : null,
           view && device && !boundRole ? h('p', { className: 'onm-row-sub' },
             t(view.device_role ? 'account.bindingAvailable' : 'account.bindingHint')) : null,
-          boundRole && visibleRole && visibleRole !== boundRole ? h('p', { className: 'onm-row-sub' },
-            t(visibleRole === view.device_role ? 'account.bindingChanged' : 'account.otherRecord')) : null,
+          snapshot ? h('div', { className: 'onm-snapshot' }, t('records.snapshotHint'),
+            h('button', { type: 'button', className: 'onm-duty-link', onClick: () => setSnapshot('') }, t('records.returnCurrent'))) : null,
+          view?.role_mismatch ? h('p', { className: 'onm-snapshot', role: 'status' }, t('account.bindingChanged')) :
+            boundRole && visibleRole && visibleRole !== boundRole ? h('p', { className: 'onm-snapshot', role: 'status' },
+              t(visibleRole === view.device_role ? 'account.bindingChanged' : 'account.otherRecord')) : null,
           group && showRecords ? h('div', { className: 'onm-records-progress' },
             h('div', { className: 'onm-records-title' },
               h('strong', null, tf(t, 'records.summary', { done: completed, total: items.length })),
               h('span', null, group.captured ? tf(t, 'records.captured', { time: fmtTime(group.captured) }) : t('records.noCapture'))),
-            items.length ? h('progress', { value: completed, max: items.length, 'aria-label': t('records.done') }) : null) : null),
+            items.length ? h('progress', { value: completed, max: items.length, 'aria-label': t('records.done') }) : null,
+            items.length ? h('label', { className: 'onm-hstack' },
+              h('input', { type: 'checkbox', checked: remaining, onChange: event => setRemaining(event.target.checked) }),
+              t('records.remaining')) : null) : null),
+        automation,
         loading ? h('p', { className: 'onm-card-desc', role: 'status' }, t('common.loading')) : null,
         busy === 'capture' ? h('p', { className: 'onm-card-desc', role: 'status' }, t('records.capturing')) : null,
         error ? h('p', { className: 'onm-notice fail', role: 'alert' }, error) : null,
@@ -2415,7 +2785,9 @@ window.__ModuleLoader__.load({
         }) : null,
         pane === 'scroll' && visibleRole ? h(ScrollAssistant, { key: visibleRole, role: visibleRole, initialTitle: scrollTitle }) : null,
         pane === 'scroll' ? h(ScrollReferences) : null,
-        showRecords && items.length ? h('div', { className: 'onm-records-grid', 'data-cycle': cycle }, items.map(item => {
+        showRecords && items.length && !visibleItems.length ? h('div', { className: 'onm-empty', role: 'status' }, t('records.allDone')) : null,
+        showRecords && visibleItems.length ? h('div', { className: 'onm-records-grid', 'data-cycle': cycle }, visibleItems.map(item => {
+          const link = !snapshot && !loading && !loadError && onOpenTask && recordTask(c, view, group, cycle, item, device?.serial)
           const { status, source } = recordStatus(item)
           const count = item.observed?.current != null && item.observed?.target != null
             ? `${item.observed.current}/${item.observed.target}` : ''
@@ -2424,8 +2796,16 @@ window.__ModuleLoader__.load({
             h('div', { className: 'onm-record-detail' },
               h('span', { className: 'onm-record-status' }, t('records.' + status)),
               count ? h('span', null, count) : null,
-              source ? h('span', null, t('records.' + source)) : null))
+              source ? h('span', { title: item.observed?.at ? fmtTime(item.observed.at) : undefined }, t('records.' + source)) : null),
+            link ? h('button', { type: 'button', className: 'onm-duty-link onm-record-run', disabled: !!busy || warming || switching,
+              onClick: () => onOpenTask(link.task.id, { count: link.count }, device.serial) },
+              t('records.openTask') + ' · ' + taskDisplayName(link.task, t) + (link.count ? ' × ' + link.count : '') + ' →') : null)
         })) : null,
+        device ? h('details', { className: 'onm-card onm-details',
+          onToggle: (event) => setShowReads(event.currentTarget.open) },
+          h('summary', null, t('account.readDetails')),
+          h(PazReads, { key: device.serial, t, device, revision, onSample: refreshAfterSample,
+            monitorSupported: Boolean(features?.account_monitor && supportedDevice), visible: showReads })) : null,
         !loadError || loadError.status !== 404 ? h('details', { className: 'onm-card onm-details' },
           h('summary', null, t('records.import')),
           h('input', { type: 'file', accept: '.json,application/json', 'aria-label': t('records.file'), disabled: busy,
@@ -2444,7 +2824,7 @@ window.__ModuleLoader__.load({
     function AccountCards({ t, c, dnd }) {
       const { data } = c
       const devices = data.devices.filter(item => item.enabled !== false)
-      if (c.offline || devices.length < 2) return null
+      if (c.offline || devices.length < (dnd ? 1 : 2)) return null
       const jobs = executionRows(c).filter(isActiveExecution)
       const handing = Boolean(dnd && dnd.active)
       return h('section', { className: 'onm-accounts', 'aria-label': t('account.list') },
@@ -2452,7 +2832,7 @@ window.__ModuleLoader__.load({
         h('div', { className: 'onm-account-grid' + (handing ? ' handing' : '') }, devices.map(device => {
           const selected = device.serial === data.device
           const active = jobs.find(job => job.device === device.serial)
-          const next = data.schedules.filter(item => item.enabled && item.next_run && scheduleTarget(data, item) === device.serial)
+          const next = data.schedules.filter(item => item.enabled && !item.managed_by && item.next_run && scheduleTarget(data, item) === device.serial)
             .sort((left, right) => left.next_run - right.next_run)[0]
           const waiting = data.queue?.items.filter(item => item.device === device.serial && ['queued', 'dispatching'].includes(item.state)).length
           const paused = data.queue?.paused.includes(device.serial)
@@ -2502,23 +2882,25 @@ window.__ModuleLoader__.load({
      * The whole task library for the drag column, filtered by keyword and
      * ordered by usage. Non-runnable tasks stay listed but cannot be dragged.
      */
-    function handoverTasks(data, query = '') {
-      const search = String(query || '').trim().toLowerCase()
+    function handoverTasks(data, query = '', t = key => ZH[key] || key) {
+      const search = normalizeTaskSearch(query)
       return (data.catalog || [])
-        .filter((task) => !search || [task.name, task.id, task.note, task.source]
-          .some((value) => String(value || '').toLowerCase().includes(search)))
+        .filter(task => taskMatchesSearch(task, t, search))
         .sort(taskSort(data))
+    }
+
+    function canShowWorkbench(c) {
+      return !c.offline && Boolean(c.data.health?.features?.manual_queue)
+        && c.data.devices.some(item => item.enabled !== false)
     }
 
     function AccountWorkbench({ t, c, onOpenTask }) {
       const data = c.data
-      const devices = (data.devices || []).filter(item => item.enabled !== false)
       const [carried, setCarried] = useState('')
       const [target, setTarget] = useState('')
       const [query, setQuery] = useState('')
-      const ready = !c.offline && Boolean(data.health?.features?.manual_queue) && devices.length >= 2
-      if (!ready) return h(AccountCards, { t, c })
-      const tasks = handoverTasks(data, query)
+      if (!canShowWorkbench(c)) return h(AccountCards, { t, c })
+      const tasks = handoverTasks(data, query, t)
       const clear = () => { setCarried(''); setTarget('') }
       const drop = (serial, taskId) => {
         const task = taskById(data, taskId || carried)
@@ -2530,6 +2912,7 @@ window.__ModuleLoader__.load({
       return h('div', { className: 'onm-workbench' + (carried ? ' handing' : '') },
         h('section', { className: 'onm-card onm-handover', 'aria-label': t('queue.dragTitle') },
           h('h2', { className: 'onm-card-title' }, t('queue.dragTitle')),
+          h('p', { className: 'onm-card-desc onm-handover-note' }, t('queue.dragHint')),
           h('input', {
             className: 'onm-input onm-handover-search', type: 'search', value: query,
             placeholder: t('queue.search'), 'aria-label': t('queue.search'),
@@ -2538,7 +2921,7 @@ window.__ModuleLoader__.load({
           h('p', { className: 'onm-card-desc' }, tf(t, 'queue.dragCount', { n: tasks.length })),
           tasks.length
             ? h('ul', { className: 'onm-handover-list' }, tasks.map(task => {
-                const label = task.name || task.id
+                const label = taskDisplayName(task, t)
                 const runnable = isRunnable(task)
                 const used = usageCount(data, task.id)
                 const meta = [cycleLabel(t, task.cycle), used ? tf(t, 'queue.used', { n: used }) : '']
@@ -2570,8 +2953,7 @@ window.__ModuleLoader__.load({
                     h('strong', null, label),
                     h('span', { className: 'onm-handover-meta' }, meta)))
               }))
-            : h('p', { className: 'onm-card-desc' }, t('queue.dragEmpty')),
-          h('p', { className: 'onm-card-desc onm-handover-note' }, t('queue.dragHint'))),
+            : h('p', { className: 'onm-card-desc' }, t('queue.dragEmpty'))),
         h(AccountCards, { t, c, dnd: {
           active: Boolean(carried), taskId: carried, target,
           onEnter: setTarget,
@@ -2587,18 +2969,21 @@ window.__ModuleLoader__.load({
      */
     function GuardPanel({ t, c }) {
       const data = c.data
-      const accounts = (data.guard && data.guard.accounts) || []
-      if (!accounts.length || c.offline) return null
+      const accounts = (data.guard?.accounts || []).filter(account => account.serial === data.device)
+      if (!data.device || c.offline || !data.guard || data.resourceErrors?.guard) return null
+      const readerDevices = data.health?.features?.account_reader_devices
+      const emptyHint = Array.isArray(readerDevices) && !readerDevices.includes(data.device)
+        ? 'account.guardReaderUnsupported' : 'account.guardNotManaged'
       const tone = (action) => action === 'done' ? 'good'
         : action === 'mismatch' || action === 'review' ? 'warn'
           : action === 'wait' ? 'muted' : ''
-      return h('section', { className: 'onm-guard', 'aria-label': t('guard.title') },
-        h('h2', { className: 'onm-card-title' }, t('guard.title')),
-        h('p', { className: 'onm-card-desc' }, t('guard.hint')),
+      return h('section', { className: 'onm-card onm-guard', 'aria-label': t('account.automation') },
+        h('h2', { className: 'onm-card-title' }, t('account.automation')),
+        h('p', { className: 'onm-card-desc' }, t(accounts.length ? 'account.manualHint' : emptyHint)),
         h('div', { className: 'onm-guard-list' }, accounts.map((account) => {
           const device = (data.devices || []).find((item) => item.serial === account.serial)
           const label = device ? accountLabel(device) : (account.name || account.serial)
-          const when = account.next_check ? fmtTime(Date.parse(account.next_check) / 1000) : '-'
+          const when = account.next_check ? fmtTime(account.next_check) : '—'
           const busy = c.isBusy('guard:' + account.serial)
           const items = account.routine?.items || []
           const switches = account.routine_switches || {}
@@ -2610,22 +2995,26 @@ window.__ModuleLoader__.load({
             h('div', { className: 'onm-guard-main' },
               h('strong', null, label),
               h('span', { className: 'onm-guard-state ' + tone(account.action) },
-                t('guard.' + (account.action || 'idle'))),
+                t(account.takeover ? 'duty.takeover' : account.paused ? 'plans.paused' : 'guard.' + (account.action || 'idle'))),
               h('span', { className: 'onm-guard-msg' }, account.message || ''),
               h('span', { className: 'onm-guard-next' },
                 tf(t, 'guard.next', { time: when, reason: account.next_reason || t('guard.noReason') }))),
             h('div', { className: 'onm-guard-actions' },
-              button('check', t('guard.checkNow'), 'check_now'),
-              button('defer', t('guard.defer'), 'defer', { minutes: 30 }),
-              button('skip', t('guard.skip'), 'skip_period'),
               account.takeover
                 ? button('takeover', t('guard.release'), 'release')
                 : button('takeover', t('guard.takeover'), 'takeover'),
               account.paused
                 ? button('pause', t('guard.resume'), 'resume')
                 : button('pause', t('guard.pause'), 'pause'),
-              button('stop', t('guard.stop'), 'stop')),
-            ...['daily', 'weekly'].map(cycle => {
+              h('details', { className: 'onm-details onm-guard-more' },
+                h('summary', null, t('account.moreControls')),
+                button('check', t('guard.checkNow'), 'check_now'),
+                button('defer', t('guard.defer'), 'defer', { minutes: 30 }),
+                button('skip', t('guard.skip'), 'skip_period'),
+                button('stop', t('guard.stop'), 'stop'))),
+            items.length ? h('details', { className: 'onm-guard-config' },
+              h('summary', null, t('records.guardItems')),
+              ['daily', 'weekly'].map(cycle => {
               const rows = items.filter(item => item.cycle === cycle)
               if (!rows.length) return null
               return h('details', { key: cycle, className: 'onm-guard-items' },
@@ -2643,177 +3032,8 @@ window.__ModuleLoader__.load({
                       ' ', item.name),
                     h('span', null, enabled ? item.reason : t('guard.taskOff')))
                 }))
-            }))
+            })) : null)
         })))
-    }
-
-    function Overview(props) {
-      const t = props.t
-      const c = props.c
-      const data = c.data
-      const consoleHref = safeConsoleHref(data.backend?.url)
-      const runtime = data.backendRuntime || {}
-      const runtimeInstalled = runtime.installed === true
-      const runtimeRunning = runtime.running === true
-      const runtimeCanInstall = runtime.canInstall === true
-      const runtimeInstalling = runtime.installing === true
-      const device = currentDevice(data)
-      const online = !!(device && device.online)
-      // The plan belongs to the account currently selected in the header.
-      const plan = data.plan && Array.isArray(data.plan.steps) && data.plan.serial === (device ? device.serial : '')
-        ? data.plan : null
-      const run = device ? data.running[device.serial] : null
-      const runnable = (data.catalog || []).filter(isRunnable)
-      const oasTasks = (data.catalog || []).filter((item) => String(item.source || '').indexOf('OAS:') === 0)
-      const nextSchedule = (data.schedules || [])
-        .filter((item) => item.enabled && item.next_run && scheduleTarget(data, item) === device?.serial)
-        .sort((left, right) => left.next_run - right.next_run)[0]
-      const quickIds = ['courtyard_affairs', 'kekkai_foster', 'bounty', 'daily_gift', 'hyakki', 'guild_collective']
-      let quick = quickIds.map((id) => taskById(data, id)).filter(Boolean).filter(isRunnable).slice(0, 4)
-      if (quick.length < 4) {
-        quick = quick.concat(runnable.filter((item) => item.id !== 'daily_oneclick' && !quick.some((picked) => picked.id === item.id)).slice(0, 4 - quick.length))
-      }
-
-      let heroTitle = t('overview.heroIdleTitle')
-      let heroBody = t('overview.heroIdleBody')
-      if (c.offline) {
-        heroTitle = runtimeInstalled ? t('overview.heroRuntimeTitle') : t('overview.heroInstallTitle')
-        heroBody = runtimeInstalled ? t('overview.heroRuntimeBody') : t('overview.heroInstallBody')
-      } else if (run) {
-        heroTitle = t('overview.heroRunTitle')
-        heroBody = tf(t, 'overview.heroRunBody', { task: taskName(data, run.task_id, t), device: device ? (device.name || device.serial) : '' })
-      } else if (online) {
-        heroTitle = t('overview.heroReadyTitle')
-        heroBody = tf(t, 'overview.heroReadyBody', { name: device.name || device.serial })
-      }
-
-      const heroActions = []
-      if (c.offline) {
-        if (runtimeInstalled) {
-          heroActions.push(h('button', {
-            key: 'start-runtime', type: 'button', className: 'onm-btn primary',
-            onClick: c.startBackendRuntime,
-            disabled: c.isBusy('backend-runtime:start'),
-          }, c.isBusy('backend-runtime:start') ? t('diag.backendStarting') : t('overview.startBackendRuntime')))
-        } else if (runtimeCanInstall || runtimeInstalling || c.isBusy('backend-runtime:install')) {
-          heroActions.push(h('button', {
-            key: 'install-runtime', type: 'button', className: 'onm-btn primary',
-            onClick: () => {
-              if (typeof window === 'undefined' || window.confirm(tf(t, 'diag.backendConfirmInstall', { dir: runtime.backendDir || '' }))) {
-                c.installBackendRuntime()
-              }
-            },
-            disabled: c.isBusy('backend-runtime:install') || runtimeInstalling,
-          }, (c.isBusy('backend-runtime:install') || runtimeInstalling) ? t('diag.backendInstalling') : t('overview.installBackend')))
-        }
-        heroActions.push(h('a', {
-          key: 'console', className: 'onm-btn ghost', href: consoleHref, target: '_blank', rel: 'noreferrer',
-        }, t('actions.openConsole') + ' ↗'))
-      } else {
-        heroActions.push(h('button', {
-          key: 'oneclick', type: 'button', className: 'onm-btn primary',
-          onClick: () => props.onOpenTask('daily_oneclick'),
-          disabled: !online,
-        }, t('overview.oneclick')))
-        heroActions.push(h('button', {
-          key: 'tasks', type: 'button', className: 'onm-btn ghost',
-          onClick: () => props.onTab(online ? 'tasks' : 'devices'),
-        }, online ? t('overview.browseTasks') : t('overview.manageDevices')))
-      }
-
-      return [
-        h('section', { key: 'hero', className: 'onm-hero' },
-          h('span', { className: 'onm-eyebrow' }, t('overview.eyebrow')),
-          h('h2', null, heroTitle),
-          h('p', null, heroBody),
-          h('div', { className: 'onm-hero-actions' }, heroActions),
-        ),
-        h('section', { key: 'metrics', className: 'onm-grid metrics' },
-          h('div', { className: 'onm-card onm-metric' },
-            h('span', null, t('overview.metricDevice')),
-            h('strong', { title: device ? (device.name || device.serial) : '' }, device ? (device.name || device.serial) : t('common.notSelected')),
-            h('em', null, online ? t('status.deviceOn') : t('status.deviceOff')),
-          ),
-          h('div', { className: 'onm-card onm-metric' },
-            h('span', null, t('overview.metricTasks')),
-            h('strong', null, String(runnable.length)),
-            h('em', null, t('overview.metricOas') + ' · ' + oasTasks.length),
-          ),
-          h('div', { className: 'onm-card onm-metric' },
-            h('span', null, t('overview.metricNext')),
-            h('strong', { title: nextSchedule ? (nextSchedule.task_name || nextSchedule.task_id) : '' },
-              nextSchedule ? String(nextSchedule.next_run_str) : t('common.none')),
-            h('em', null, nextSchedule ? (nextSchedule.task_name || nextSchedule.task_id) : t('plans.noPlans')),
-          ),
-        ),
-        h('div', { key: 'lists', className: 'onm-grid two' },
-          h('section', { className: 'onm-card' },
-            h('div', { className: 'onm-card-head' },
-              h('div', null,
-                h('h2', { className: 'onm-card-title' }, t('overview.frequent')),
-                h('p', { className: 'onm-card-desc' }, t('overview.allTasks')),
-              ),
-              h('button', { type: 'button', className: 'onm-btn ghost small', onClick: () => props.onTab('tasks') }, t('overview.allTasks')),
-            ),
-            quick.length
-              ? quick.map((task) => h('div', { key: task.id, className: 'onm-row' },
-                  h('div', { className: 'onm-row-main' },
-                    h('div', { className: 'onm-row-title' }, task.name || task.id),
-                    h('div', { className: 'onm-row-sub' }, cycleLabel(t, task.cycle) + ' · ' + task.id),
-                  ),
-                  h('div', { className: 'onm-row-actions' },
-                    h('button', { type: 'button', className: 'onm-btn small', onClick: () => props.onOpenTask(task.id) }, t('task.setup')),
-                  ),
-                ))
-              : h(Empty, { t }, t('common.empty')),
-          ),
-          h('section', { className: 'onm-card' },
-            h('div', { className: 'onm-card-head' },
-              h('div', null,
-                h('h2', { className: 'onm-card-title' }, plan ? t('plan.title') : t('overview.sequence')),
-                h('p', { className: 'onm-card-desc' }, plan ? t('plan.hint') : t('overview.oneclick')),
-              ),
-              plan ? h('button', { type: 'button', className: 'onm-btn small',
-                onClick: () => props.onOpenTask('daily_oneclick') }, t('actions.run')) : null,
-            ),
-            plan && plan.mismatch ? h('div', { className: 'onm-notice fail', role: 'alert' },
-              tf(t, 'plan.mismatch', { observed: plan.observed_role || '—', bound: plan.bound_role || '—' })) : null,
-            plan && !plan.mismatch && plan.counts
-              ? h('p', { className: 'onm-row-sub' },
-                  tf(t, 'plan.counts', {
-                    run: plan.counts.run || 0, skipped: plan.counts.skipped || 0,
-                  }))
-              : null,
-            plan && plan.role_state === 'unknown'
-              ? h('p', { className: 'onm-row-sub' }, t('plan.noRole')) : null,
-            h('div', { className: 'onm-plan-list' },
-              (plan ? plan.steps.map(step => step.task_id) : (data.oneclick && data.oneclick.sequence ? data.oneclick.sequence.slice(0, 6) : []))
-                .map((id, index) => {
-              const task = taskById(data, id)
-              const step = plan ? plan.steps.find(item => item.task_id === id) : null
-              const frozen = (data.oneclick?.frozen || []).indexOf(id) !== -1 || (task && task.entry_state === 'frozen')
-              const off = task && task.enabled === false
-              const sundayOnly = (data.oneclick?.sunday_only || []).indexOf(id) !== -1 && new Date().getDay() !== 0
-              const planned = step ? step.bucket : ''
-              const label = planned === 'skipped' ? t('plan.skipped')
-                : planned === 'done' ? t('plan.done')
-                  : planned === 'review' ? t('plan.review')
-                    : planned === 'run' ? t('plan.run')
-                      : frozen ? t('task.frozen') : off ? t('task.disabled') : sundayOnly ? t('overview.sunday') : t('kind.must_do')
-              const tone = planned === 'skipped' ? '' : planned === 'review' ? 'warn' : planned === 'run' ? 'info' : frozen || off ? '' : 'ok'
-              return h('div', { key: id, className: 'onm-row' },
-                h('div', { className: 'onm-row-main' },
-                  h('div', { className: 'onm-row-title' }, String(index + 1).padStart(2, '0') + ' · ' + taskName(data, id, t)),
-                  h('div', { className: 'onm-row-sub' }, step ? step.reason : id),
-                ),
-                h(Badge, { tone }, label),
-              )
-            }).concat((plan ? plan.steps.length : (data.oneclick && data.oneclick.sequence ? data.oneclick.sequence.length : 0))
-              ? []
-              : [h(Empty, { key: 'empty', t }, t('common.empty'))])),
-          ),
-        ),
-      ]
     }
 
     function OasCard(props) {
@@ -2925,24 +3145,33 @@ window.__ModuleLoader__.load({
     function Tasks(props) {
       const { t, c } = props
       const { search, filter, visible = 24 } = props.draft
-      const query = search.trim().toLowerCase()
+      const selected = currentDevice(c.data)
+      const query = normalizeTaskSearch(search)
+      const sort = taskSort(c.data)
+      const featured = ['orochi', 'awaken']
+      const rank = task => featured.includes(task.id) ? featured.indexOf(task.id) : featured.length
       const list = c.data.catalog.filter((task) => {
         if (filter === 'ready' && !isRunnable(task)) return false
+        if (filter === 'dailyDungeons' && !DAILY_DUNGEON_IDS.has(task.id)) return false
         if (['daily', 'weekly', 'event'].includes(filter) && task.cycle !== filter) return false
-        return !query || [task.name, task.id, task.note, task.source]
-          .some((value) => String(value || '').toLowerCase().includes(query))
-      }).sort(taskSort(c.data))
+        return taskMatchesSearch(task, t, query)
+      }).sort((left, right) => (filter === 'dailyDungeons' ? rank(left) - rank(right) : 0) || sort(left, right))
       const updateFilter = (patch) => props.onDraft({ ...patch, visible: 24 })
       return [
         h('div', { key: 'head' },
-          h('h2', { className: 'onm-page-title' }, t('tasks.title')),
-          h('p', { className: 'onm-page-desc' }, t('tasks.subtitle'))),
+          h('div', { className: 'onm-card-head' },
+            h('h2', { className: 'onm-page-title' }, t('tasks.title')),
+            canShowWorkbench(c) && props.onOpenWorkbench ? h('button', { className: 'onm-btn small', type: 'button',
+              onClick: props.onOpenWorkbench }, t('home.workbench')) : null),
+          h('p', { className: 'onm-page-desc' }, selected
+            ? tf(t, 'tasks.operatingOn', { account: accountLabel(selected) })
+            : t('tasks.pickAccount'))),
         h('div', { key: 'filters', className: 'onm-toolbar' },
           h('input', { className: 'onm-input', type: 'search', value: search,
             placeholder: t('tasks.search'), 'aria-label': t('tasks.search'),
             onChange: (e) => updateFilter({ search: e.target.value }) }),
           h('div', { className: 'onm-segmented', role: 'group', 'aria-label': t('tasks.title') },
-            ['all', 'ready', 'daily', 'weekly', 'event'].map((id) => h('button', {
+            ['all', 'dailyDungeons', 'daily', 'weekly', 'event', 'ready'].map((id) => h('button', {
               key: id, type: 'button', className: 'onm-seg' + (filter === id ? ' active' : ''),
               'aria-pressed': filter === id, onClick: () => updateFilter({ filter: id }),
             }, t('tasks.' + id))))),
@@ -2958,7 +3187,8 @@ window.__ModuleLoader__.load({
               const reason = taskRunReason(c, task, t, serial, queue)
               const action = t(queue ? 'queue.add' : 'actions.run')
               const state = taskState(t, task)
-              const summary = [device?.name || serial || t('common.notSelected')]
+              const label = taskDisplayName(task, t)
+              const summary = [device ? accountLabel(device) : serial || t('common.notSelected')]
               if (task.count?.supported) summary.push((task.count.value ?? task.count.default) + ' ' + t('common.count'))
               for (const meta of Object.values(task.options || {})) {
                 const value = meta.value === undefined ? meta.default : meta.value
@@ -2966,21 +3196,23 @@ window.__ModuleLoader__.load({
               }
               return h('article', { key: task.id, className: 'onm-task-row' + (isRunnable(task) ? '' : ' off') },
                 h('div', { className: 'onm-row-main' },
-                  h('h3', { className: 'onm-task-title' }, task.name || task.id),
+                  h('h3', { className: 'onm-task-title' }, label),
                   h('p', { className: 'onm-row-sub' }, summary.filter(Boolean).join(' · ')),
                   reason ? h('p', { className: 'onm-row-sub' }, reason) : null),
                 h('div', { className: 'onm-row-actions' },
                   h(Badge, { tone: state.tone }, state.label),
                   h('button', { type: 'button', className: 'onm-btn small',
                     onClick: () => props.onOpenTask(task.id),
-                    'aria-label': (task.name || task.id) + ' · ' + t('actions.settings') }, t('actions.settings')),
+                    'aria-label': label + ' · ' + t('tasks.details') }, t('tasks.details')),
                   h('button', { type: 'button', className: 'onm-btn primary small', disabled: !!reason,
                     title: reason || summary.join(' · '),
-                    'aria-label': (task.name || task.id) + ' · ' + action,
+                    'aria-label': label + ' · ' + action,
                     onClick: () => c.runTask(task.id, serial,
                       task.count?.supported ? (task.count.value ?? task.count.default) : undefined, taskDefaults(task), false, queue),
                   }, action)))
-            }), !list.length ? h('div', { className: 'onm-empty' }, t('tasks.noMatch')) : null),
+            }), !list.length ? h('div', { className: 'onm-empty' }, t('tasks.noMatch'),
+              query ? h('button', { type: 'button', className: 'onm-btn small',
+                onClick: () => updateFilter({ search: '' }) }, t('tasks.clearSearch')) : null) : null),
         visible < list.length ? h('button', { key: 'more', type: 'button', className: 'onm-btn small',
           onClick: () => props.onDraft({ visible: visible + 24 }) }, t('actions.more')) : null,
       ]
@@ -3014,12 +3246,12 @@ window.__ModuleLoader__.load({
         error ? h('p', { className: 'onm-notice fail', role: 'alert' }, error) : null)
     }
 
-    function ReportHistory({ t, c }) {
+    function ReportHistory({ t, c, scope }) {
       const [open, setOpen] = useState(false)
       const [all, setAll] = useState(false)
       const [revision, setRevision] = useState(0)
       const [result, setResult] = useState(null)
-      const device = all ? '' : currentDevice(c.data)?.serial || ''
+      const device = scope ?? (all ? '' : currentDevice(c.data)?.serial || '')
       const query = new URLSearchParams({ device }).toString()
       useEffect(() => {
         if (!open) return
@@ -3034,8 +3266,8 @@ window.__ModuleLoader__.load({
         h('summary', null, '已保存的执行复盘'),
         open ? h('div', null,
           h('div', { className: 'onm-hstack' },
-            h('label', { className: 'onm-hstack' },
-              h('input', { type: 'checkbox', checked: all, onChange: e => setAll(e.target.checked) }), '全部设备'),
+            scope === undefined ? h('label', { className: 'onm-hstack' },
+              h('input', { type: 'checkbox', checked: all, onChange: e => setAll(e.target.checked) }), '全部设备') : null,
             h('button', { className: 'onm-btn small', type: 'button', onClick: () => setRevision(value => value + 1) }, '刷新')),
           current?.error ? h('p', { role: 'alert' }, current.error) : null,
           !current ? h('p', { role: 'status' }, '读取中…') : null,
@@ -3044,47 +3276,6 @@ window.__ModuleLoader__.load({
             h('strong', null, taskName(c.data, recap.task, t)),
             h('p', { className: 'onm-row-sub' }, [recap.device, fmtTime(recap.started_at), !recap.ended_at && '结束未确认'].filter(Boolean).join(' · ')),
             h(ExecutionReport, { recap })))) : null)
-    }
-
-    function QueuePanel({ t, c, showEmpty }) {
-      const device = currentDevice(c.data)
-      if (!c.data.health?.features?.manual_queue || !device) return null
-      const serial = device.serial
-      const queue = c.data.queue
-      const paused = queue?.paused.includes(serial)
-      const items = (queue?.items || []).filter(item => item.device === serial)
-      const waiting = items.filter(item => item.state === 'queued')
-      const dispatching = items.find(item => item.state === 'dispatching')
-      const issue = [...items].reverse().find(item => item.state === 'interrupted' ||
-        (item.state === 'failed' && !item.execution_id))
-      if (!showEmpty && !paused && !waiting.length && !dispatching && !issue) return null
-      const unavailable = !queue || !!c.data.resourceErrors.queue
-      const busy = c.isBusy('queue:' + serial) || unavailable || c.offline
-
-      return h('section', { className: 'onm-card onm-queue', 'aria-label': t('queue.title') },
-        h('div', { className: 'onm-row' },
-          h('div', { className: 'onm-row-main' },
-            h('h2', { className: 'onm-card-title' }, t('queue.title')),
-            h('p', { className: 'onm-row-sub' }, [device.name || serial, paused ? t('queue.paused') : '',
-              unavailable ? t('queue.unavailable') : waiting.length ? tf(t, 'queue.waiting', { count: waiting.length }) : t('queue.empty')].filter(Boolean).join(' · '))),
-          h('button', { type: 'button', className: 'onm-btn small', disabled: busy,
-            onClick: () => c.changeQueue(serial, paused ? 'resume' : 'pause') }, t(paused ? 'queue.resume' : 'queue.pause'))),
-        dispatching ? h('p', { className: 'onm-row-sub' }, taskName(c.data, dispatching.request.task_id, t) + ' · ' + t('queue.dispatching')) : null,
-        waiting.length ? h('ol', { className: 'onm-queue-list' }, waiting.map((item, index) => {
-          const label = taskName(c.data, item.request.task_id, t)
-          const details = [item.request.count ? `${item.request.count} ${t('common.count')}` : '', item.message].filter(Boolean).join(' · ')
-          return h('li', { key: item.id, className: 'onm-row' },
-            h('div', { className: 'onm-row-main' }, h('strong', null, label), details ? h('div', { className: 'onm-row-sub' }, details) : null),
-            h('div', { className: 'onm-row-actions' },
-              index ? h('button', { type: 'button', className: 'onm-btn small', disabled: busy,
-                'aria-label': label + ' · ' + t('queue.moveUp'),
-                onClick: () => c.changeQueue(serial, 'move_up', item.id, waiting[index - 1].id) }, t('queue.moveUp')) : null,
-              h('button', { type: 'button', className: 'onm-btn small', disabled: busy,
-                'aria-label': label + ' · ' + t('queue.cancel'),
-                onClick: () => c.changeQueue(serial, 'cancel', item.id) }, t('queue.cancel'))))
-        })) : null,
-        issue ? h('p', { className: 'onm-row-sub' }, [taskName(c.data, issue.request.task_id, t),
-          issue.state === 'interrupted' ? t('queue.interrupted') : t('execution.failed'), issue.message].filter(Boolean).join(' · ')) : null)
     }
 
     /** 一键日常跑完后按账号给出「已完成 / 已跳过 / 待核对」。 */
@@ -3106,37 +3297,45 @@ window.__ModuleLoader__.load({
         }))
     }
 
-    function ExecutionPanel({ t, c, onOpenTask, activeOnly = false }) {
-      const rows = executionRows(c).filter(job => !c.data.device || job.device === c.data.device)
+    function ExecutionPanel({ t, c, onOpenTask, activeOnly = false, scope = c.data.device, filter = 'all', onAccount }) {
+      const rows = executionRows(c).filter(job => !scope || job.device === scope).filter(job => {
+        if (filter === 'active') return isActiveExecution(job)
+        if (filter !== 'review') return true
+        return !isActiveExecution(job) && ['warn', 'bad'].includes(resultTone(jobResult(job)))
+      })
       const active = rows.filter(isActiveExecution)
       const latest = rows.filter((job) => !isActiveExecution(job))
       if (activeOnly && !active.length) return null
       const renderJob = (job) => {
         const device = c.data.devices.find((item) => item.serial === job.device)
         const result = job.result || {}
-        const displayed = displayedResultState(result, job.state)
+        const displayed = jobResult(job)
+        const active = isActiveExecution(job)
+        const controllable = canControlExecution(job.id)
         const steps = result.business?.steps || []
         const buckets = result.business?.result_buckets
         return h('div', { key: job.id, className: 'onm-execution' },
           h('div', { className: 'onm-row' },
             h('div', { className: 'onm-row-main' },
               h('div', { className: 'onm-row-title' }, taskName(c.data, job.task_id, t)),
-              h('div', { className: 'onm-row-sub' }, (device?.name || job.device) + ' · ' + fmtTime(job.created_at)),
-              result.message ? h('div', { className: 'onm-row-sub' }, result.message) : null),
+              h('div', { className: 'onm-row-sub' },
+                device && onAccount ? h('button', { className: 'onm-duty-link', type: 'button',
+                  onClick: () => onAccount(device.serial) }, instanceLabel(device)) : device?.name || job.device,
+                ' · ' + fmtTime(job.created_at)),
+              result.message ? h('div', { className: 'onm-row-sub' }, result.message) : null,
+              active && !controllable ? h('div', { className: 'onm-row-sub' }, t('execution.controlsUnavailable')) : null),
             h('div', { className: 'onm-row-actions' },
-              h(Badge, { tone: ['failed', 'partial'].includes(displayed) ? 'bad' : isActiveExecution(job) || displayed === 'unverified' ? 'warn' : displayed === 'succeeded' ? 'ok' : '' }, t('execution.' + displayed)),
-              isActiveExecution(job) ? h('button', {
-                type: 'button', className: 'onm-btn small',
-                disabled: job.state === 'stopping' || c.isBusy('pause:' + job.device),
-                onClick: () => c.pauseDevice(job.device, job.id),
-              }, t('actions.pauseTask')) : null,
-              isActiveExecution(job) ? h('button', {
+              // ⚠️ D05：能力缺失不是普通失败，用独立展示态 + 专用文案 + 提醒色，
+              // 绝不调用 t('execution.failed')。
+              h(Badge, { tone: active ? 'info' : resultTone(displayed) }, resultLabel(job, displayed, t)),
+              active && controllable ? h(ExecutionPlaybackButton, { t, c, job }) : null,
+              active && controllable ? h('button', {
                 type: 'button', className: 'onm-btn danger small',
-                disabled: job.state === 'stopping' || c.isBusy('stop:' + job.device),
+                disabled: c.offline || job.state === 'stopping' || c.isBusy('stop:' + job.device),
                 onClick: () => c.stopDevice(job.device, job.id),
               }, job.state === 'stopping' ? t('execution.stopping') : t('actions.stopTask'))
-                : h('button', { type: 'button', className: 'onm-btn small',
-                    onClick: () => onOpenTask(job.task_id, job.request, job.device) }, t('actions.settings')))),
+                : !active && taskById(c.data, job.task_id) ? h('button', { type: 'button', className: 'onm-btn small',
+                    onClick: () => onOpenTask(job.task_id, job.request, job.device) }, t('tasks.details')) : null)),
           buckets ? h(BucketSummary, { t, c, buckets }) : null,
           result.business?.run_report ? h(ExecutionReport, { recap: result.business.run_report }) : null,
           result.business && Object.keys(result.business).length ? h('details', { className: 'onm-details' },
@@ -3148,10 +3347,10 @@ window.__ModuleLoader__.load({
       return h('section', { className: 'onm-card onm-executions', 'aria-label': t('execution.title') },
         h('h2', { className: 'onm-card-title' }, t('execution.title')),
         active.map(renderJob),
-        !activeOnly && latest.length ? h('details', { className: 'onm-result-history', open: !active.length },
+        !activeOnly && latest.length ? h('details', { className: 'onm-result-history', open: true },
           h('summary', null, t('rail.recent') + ' · ' + latest.length), latest.map(renderJob)) : null,
-        !activeOnly && c.data.health?.features?.report_history ? h(ReportHistory, { t, c }) : null,
-        !rows.length ? h('p', { className: 'onm-row-sub' }, t('execution.empty')) : null)
+        !activeOnly && c.data.health?.features?.report_history ? h(ReportHistory, { t, c, scope }) : null,
+        !rows.length ? h(ResourceEmpty, { t, c, resource: 'executions', label: 'duty.history' }, t('execution.empty')) : null)
     }
 
     function AccountPlan({ c }) {
@@ -3224,87 +3423,154 @@ window.__ModuleLoader__.load({
           visible.ready ? h('button', { className: 'onm-btn primary small', disabled: busy || queue, onClick: execute }, '确认执行巡检') : null) : null)
     }
 
+    function scheduleTime(schedule, t) {
+      if (!schedule.enabled) return t('common.none')
+      if (schedule.managed_by === 'manual_takeover') return t('plans.takeoverHeld')
+      if (schedule.managed_by === 'guardian') return schedule.guardian_next_check
+        ? tf(t, 'plans.guardianNext', { time: fmtTime(schedule.guardian_next_check) }) : t('common.nextRun') + ' · —'
+      return schedule.next_run_str || (schedule.next_run ? fmtTime(schedule.next_run) : t('common.none'))
+    }
+
     function Plans({ t, c, draft, onDraft }) {
-      const { text, device, preview, editId, allAccounts } = draft
+      const { text, device, preview, editId, allAccounts, creating } = draft
+      const previewAvailable = Boolean(c.data.health?.features?.schedule_preview)
+      const createReason = c.offline ? t('diag.healthOffline') : !previewAvailable ? t('plans.upgradeBackend') : ''
+      const ruleInput = useRef(null)
+      useEffect(() => {
+        if (creating || editId) ruleInput.current?.focus()
+      }, [creating, editId])
+      const rank = item => !item.enabled ? 3 : item.status === 'running' ? 0 : item.managed_by ? 2 : 1
       const schedules = c.data.schedules.filter(item => allAccounts || !c.data.device || scheduleTarget(c.data, item) === c.data.device)
+        .sort((a, b) => rank(a) - rank(b) || (a.next_run || Infinity) - (b.next_run || Infinity))
+      const accountName = serial => {
+        const target = c.data.devices.find(item => item.serial === serial)
+        return target ? accountLabel(target) : serial || t('plans.backendDefault')
+      }
       const change = (patch) => onDraft({ ...patch, preview: null })
       const submit = async (event) => {
         event.preventDefault()
-        if (!text.trim()) return
+        if (!text.trim() || createReason) return
         const result = await c.previewSchedule(text.trim(), device || c.data.device)
         if (result) onDraft({ preview: result, __expected: draft._revision || 0 })
       }
       const confirm = async () => {
-        if (!preview) return
+        if (!preview || createReason) return
         const ok = await c.createSchedule(preview.text, preview.device_serial, editId)
-        if (ok) onDraft({ text: '', device: '', preview: null, editId: null, __expected: draft._revision || 0 })
+        if (ok) onDraft({ text: '', device: '', preview: null, editId: null, creating: false, __expected: draft._revision || 0 })
       }
       return [
-        h('div', { key: 'head' }, h('h2', { className: 'onm-page-title' }, t('plans.title')),
-          h('p', { className: 'onm-page-desc' }, t('plans.reviewHint'))),
-        c.data.health?.features?.account_plans ? h(AccountPlan, { key: 'account-plan', c }) : null,
-        h('section', { key: 'form', className: 'onm-card' },
+        h('div', { key: 'head', className: 'onm-plan-bar' },
+          h('div', { className: 'onm-records-switch' },
+            [true, false].map(all => h('button', { type: 'button', key: String(all), className: 'onm-btn small',
+              'aria-pressed': Boolean(allAccounts) === all, onClick: () => onDraft({ allAccounts: all }) },
+              t(all ? 'account.all' : 'account.current')))),
+          h('span', { className: 'onm-count' }, tf(t, 'duty.matches', { count: schedules.length })),
+          !creating && !editId ? h('button', { type: 'button', className: 'onm-btn primary',
+            disabled: Boolean(createReason), 'aria-describedby': createReason ? 'onm-plan-unavailable' : undefined, onClick: () => onDraft({ creating: true }) }, t('plans.create')) : null),
+        createReason ? h('p', { key: 'unavailable', id: 'onm-plan-unavailable', className: 'onm-row-sub' }, createReason) : null,
+        creating || editId ? h('section', { key: 'form', className: 'onm-card' },
           h('h2', { className: 'onm-card-title' }, editId ? t('plans.edit') : t('plans.addTitle')),
+          h('p', { className: 'onm-card-desc' }, t('plans.reviewHint')),
           h('form', { className: 'onm-form', onSubmit: submit, style: { marginTop: '12px' } },
             h(Field, { label: t('plans.rule'), grow: true }, h('input', {
-              className: 'onm-input', value: text, required: true, maxLength: 1000,
+              className: 'onm-input', value: text, required: true, maxLength: 1000, ref: ruleInput,
               placeholder: t('plans.placeholder'), onChange: (e) => change({ text: e.target.value }),
             })),
             h(Field, { label: t('common.device') }, h('select', {
               className: 'onm-select', value: device || c.data.device,
               onChange: (e) => change({ device: e.target.value }),
             }, !c.data.devices.length ? h('option', { value: '' }, t('common.notSelected')) : null,
-              c.data.devices.map((item) => h('option', { key: item.serial, value: item.serial }, item.name || item.serial)))),
+              c.data.devices.map((item) => h('option', { key: item.serial, value: item.serial }, accountLabel(item))))),
             h('button', { type: 'submit', className: 'onm-btn',
-              disabled: !text.trim() || c.isBusy('schedule:preview') || c.isBusy('schedule:create') || c.offline,
+              disabled: !text.trim() || c.isBusy('schedule:preview') || c.isBusy('schedule:create') || Boolean(createReason),
             }, c.isBusy('schedule:preview') ? t('common.loading') : t('plans.preview'))),
           preview ? h('div', { className: 'onm-notice', style: { marginTop: '14px' } },
             h('div', null,
               h('strong', null, preview.task_name),
-              h('p', null, preview.description + ' · ' + preview.device_name),
+              h('p', null, preview.description + ' · ' + (preview.device_serial ? accountName(preview.device_serial) : preview.device_name)),
               h('p', null, preview.count != null ? tf(t, 'plans.fixedCount', {n:preview.count}) : t('plans.defaultCount')),
               h('p', null, t('common.nextRun') + ': ' + preview.next_run_str),
               (preview.warnings || []).map((warning, i) => h('p', { key: i }, warning))),
             h('button', { type: 'button', className: 'onm-btn primary', onClick: confirm,
-              disabled: c.isBusy('schedule:create') }, c.isBusy('schedule:create') ? t('actions.saving') : t('plans.confirm')))
+              disabled: Boolean(createReason) || c.isBusy('schedule:create') }, c.isBusy('schedule:create') ? t('actions.saving') : t('plans.confirm')))
             : null,
-          editId ? h('button', { type: 'button', className: 'onm-btn small', style: { marginTop: '10px' },
-            onClick: () => onDraft({ text: '', device: '', preview: null, editId: null }) }, t('actions.close')) : null),
-        h('section', { key: 'list' },
-          h('div', { className: 'onm-card-head' }, h('h2', { className: 'onm-card-title' }, t('plans.existing')),
-            c.data.devices.filter(item => item.enabled !== false).length > 1 ? h('div', { className: 'onm-hstack' },
-              [false, true].map(all => h('button', { type: 'button', key: String(all), className: 'onm-btn small',
-                'aria-pressed': Boolean(allAccounts) === all, onClick: () => onDraft({ allAccounts: all }) },
-              t(all ? 'account.all' : 'account.current')))) : null),
-          schedules.map((schedule) => h('article', { key: schedule.id, className: 'onm-card onm-schedule' },
+          h('button', { type: 'button', className: 'onm-btn small', style: { marginTop: '10px' },
+            onClick: () => onDraft({ text: '', device: '', preview: null, editId: null, creating: false }) }, t('actions.close'))) : null,
+        h('section', { key: 'list', className: 'onm-card onm-plans', 'aria-label': t('plans.existing') },
+          schedules.map(schedule => {
+            const serial = scheduleTarget(c.data, schedule)
+            const last = schedule.last_result && { result: schedule.last_result }
+            const managed = schedule.managed_by
+            const busy = ['toggle', 'run', 'delete'].some(action => c.isBusy('schedule:' + action + ':' + schedule.id))
+            return h('article', { key: schedule.id, className: 'onm-schedule' },
             h('div', { className: 'onm-row-main' },
-              h('h3', { className: 'onm-task-title' }, schedule.task_name || taskName(c.data, schedule.task_id, t)),
-              h('div', { className: 'onm-row-sub' }, (c.data.devices.find((item) => item.serial === schedule.device_serial)?.name
-                || schedule.device_serial || t('plans.backendDefault')) + ' · ' + (schedule.next_run_str || t('common.none'))),
-              h('p', { className: 'onm-row-sub' }, schedule.text),
-              h('p', { className: 'onm-row-sub' }, schedule.count != null ? tf(t, 'plans.fixedCount', {n:schedule.count}) : t('plans.defaultCount')),
-              h('p', { className: 'onm-row-sub' }, t('plans.lastResult') + ': ' + (schedule.last_result
-                ? fmtTime(schedule.last_run) + ' · ' + t('execution.' + displayedResultState(schedule.last_result)) + (schedule.last_result.message ? ' · ' + schedule.last_result.message : '')
-                : t('plans.noResult')))),
+              h('div', { className: 'onm-hstack' },
+                h('h3', { className: 'onm-task-title' }, schedule.task_name || taskName(c.data, schedule.task_id, t)),
+                h(Badge, { tone: schedule.status === 'error' ? 'bad' : schedule.enabled ? 'ok' : '' },
+                  schedule.status === 'running' ? t('execution.running') : schedule.enabled ? t('plans.enabled') : t('plans.paused'))),
+              h('div', { className: 'onm-row-sub' }, accountName(serial) + ' · ' +
+                (schedule.count != null ? tf(t, 'plans.fixedCount', { n: schedule.count }) : t('plans.shortDefault')))),
+            h('div', { className: 'onm-plan-next' },
+              h('strong', null, scheduleTime(schedule, t)),
+              h('span', { className: 'onm-row-sub' }, t(managed === 'guardian' ? 'plans.guardianManaged' :
+                managed === 'manual_takeover' ? 'duty.takeover' : schedule.enabled ? 'plans.timed' : 'common.nextRun'))),
             h('div', { className: 'onm-row-actions' },
-              h(Badge, { tone: schedule.status === 'error' ? 'bad' : schedule.enabled ? 'ok' : '' },
-                schedule.status === 'running' ? t('execution.running') : schedule.enabled ? t('plans.enabled') : t('plans.paused')),
               h('button', { type: 'button', className: 'onm-btn small',
-                disabled: c.isBusy('schedule:toggle:' + schedule.id),
-                onClick: () => c.toggleSchedule(schedule.id, !schedule.enabled) }, schedule.enabled ? t('actions.disable') : t('actions.enable')),
+                disabled: c.offline || busy,
+                onClick: () => c.toggleSchedule(schedule.id, !schedule.enabled) }, t(schedule.enabled ? 'plans.pause' : 'plans.resume')),
               h('button', { type: 'button', className: 'onm-btn small',
-                disabled: schedule.status === 'running' || c.isBusy('schedule:run:' + schedule.id),
+                disabled: c.offline || busy || schedule.status === 'running',
                 onClick: () => c.runSchedule(schedule.id) }, c.isBusy('schedule:run:' + schedule.id) ? t('actions.running') : t('plans.runOnce')),
               c.data.health?.features?.schedule_preview ? h('button', { type: 'button', className: 'onm-btn small',
-                disabled: schedule.status === 'running', onClick: () => onDraft({ text: schedule.text,
-                  device: schedule.device_serial || c.data.device, preview: null, editId: schedule.id }),
-              }, t('plans.edit')) : null,
+                disabled: c.offline || busy || schedule.status === 'running' || creating || !!editId, onClick: () => onDraft({ text: schedule.text || '',
+                  device: scheduleTarget(c.data, schedule) || c.data.device, preview: null, editId: schedule.id, creating: false }),
+              }, t('plans.edit')) : null),
+            h('details', { className: 'onm-plan-rule' },
+              h('summary', null, t('plans.more')),
+              h('p', null, schedule.text),
+              !schedule.device_serial ? h('p', null, t('plans.backendDefault')) : null,
+              h('p', null, t('plans.lastResult') + ' · ' + (last
+                ? [fmtTime(schedule.last_run), resultLabel(last, jobResult(last), t), last.result.message].filter(Boolean).join(' · ')
+                : t('plans.noResult'))),
               h('button', { type: 'button', className: 'onm-btn danger small',
-                disabled: schedule.status === 'running' || c.isBusy('schedule:delete:' + schedule.id),
+                disabled: c.offline || busy || schedule.status === 'running',
                 onClick: () => { if (window.confirm(t('plans.deleteConfirm'))) c.deleteSchedule(schedule.id) },
-              }, t('actions.delete'))))),
-          !schedules.length ? h('div', { className: 'onm-card onm-empty' }, t('plans.noPlans')) : null),
+              }, t('actions.delete'))))
+          }),
+          !schedules.length ? h(ResourceEmpty, { t, c, resource: 'schedules', label: 'tab.plans' }, t('plans.noPlans')) : null),
+        c.data.health?.features?.account_plans ? h(AccountPlan, { key: 'account-plan', c }) : null,
       ]
+    }
+
+    function DeviceDisplayName({ t, c, device }) {
+      const [draft, setDraft] = useState(null)
+      const [error, setError] = useState('')
+      const busy = c.isBusy('device:rename:' + device.serial)
+      const name = instanceLabel(device)
+      const value = draft?.trim() || ''
+      const canSave = !c.offline && !busy && value && value !== name
+
+      if (draft === null) {
+        return h('div', { className: 'onm-hstack' },
+          h('h2', { className: 'onm-card-title' }, name),
+          h('button', { type: 'button', className: 'onm-btn small', disabled: c.offline,
+            'aria-label': t('devices.rename') + ' · ' + name,
+            onClick: () => { setError(''); setDraft(name) } }, t('devices.rename')))
+      }
+      return h('form', { className: 'onm-form', onSubmit: async event => {
+        event.preventDefault()
+        if (!canSave) return
+        setError('')
+        if (await c.renameDevice(device.serial, value, setError)) setDraft(null)
+      } },
+        h(Field, { label: t('devices.name'), grow: true },
+          h('input', { className: 'onm-input', value: draft, required: true, maxLength: 120,
+            autoFocus: true, disabled: busy, onChange: event => { setDraft(event.target.value); setError('') } })),
+        h('button', { type: 'submit', className: 'onm-btn primary small', disabled: !canSave },
+          t(busy ? 'actions.saving' : 'devices.renameSave')),
+        h('button', { type: 'button', className: 'onm-btn small', disabled: busy,
+          onClick: () => setDraft(null) }, t('devices.renameCancel')),
+        error ? h('p', { className: 'onm-field-error', role: 'alert' }, error) : null)
     }
 
     function Devices(props) {
@@ -3316,7 +3582,7 @@ window.__ModuleLoader__.load({
       const adding = c.isBusy('device:add')
       const submit = async (event) => {
         event.preventDefault()
-        if (!serial.trim()) return
+        if (c.offline || !serial.trim()) return
         const ok = await c.addDevice(serial.trim(), name.trim())
         if (ok) {
           setSerial('')
@@ -3326,56 +3592,68 @@ window.__ModuleLoader__.load({
       const devices = c.data.devices || []
       return [
         h('div', { key: 'head' },
-          h('span', { className: 'onm-eyebrow' }, t('devices.eyebrow')),
-          h('h2', { className: 'onm-page-title' }, t('devices.title')),
+          h('h2', { className: 'onm-card-title' }, t('devices.manageTitle')),
           h('p', { className: 'onm-page-desc' }, t('devices.subtitle')),
         ),
         devices.length
           ? h('section', { key: 'grid', className: 'onm-grid two' },
               devices.map((device) => {
-                const run = c.data.running[device.serial]
-                return h('article', { key: device.serial, className: 'onm-card' },
+                const run = c.data.executions?.find(job => job.device === device.serial && isActiveExecution(job))
+                  || c.data.running[device.serial]
+                const controlId = run?.id || run?.execution_id
+                return h('article', { key: device.serial, className: 'onm-card onm-device', 'data-selected': device.serial === c.data.device },
                   h('div', { className: 'onm-card-head' },
-                    h('div', null,
-                      h('span', { className: 'onm-eyebrow' }, device.emulator && device.emulator !== 'auto' ? device.emulator : t('devices.guess')),
-                      h('h2', { className: 'onm-card-title' }, device.name || device.serial),
-                    ),
-                    h(Badge, { tone: device.online ? 'ok' : 'bad' }, device.online ? t('common.online') : t('common.offline')),
+                    c.data.health?.features?.device_rename
+                      ? h(DeviceDisplayName, { t, c, device })
+                      : h('h2', { className: 'onm-card-title' }, instanceLabel(device)),
+                    h(Badge, { tone: !c.offline && device.online ? 'ok' : 'bad', online: c.offline ? undefined : Boolean(device.online) }, t(c.offline ? 'status.off' : device.online ? 'common.online' : 'common.offline')),
                   ),
                   h('dl', { className: 'onm-kv' },
-                    h('dt', null, t('devices.serial')),
-                    h('dd', { className: 'onm-mono' }, device.serial),
-                    h('dt', null, t('devices.loginCharacter')),
-                    h('dd', null, device.login_character || t('common.notSet')),
+                    h('dt', null, t('devices.observedCharacter')),
+                    h('dd', null, device.observed_character || t('account.noReading'),
+                      props.onAccount ? h('button', { type: 'button', className: 'onm-duty-link', onClick: () => props.onAccount(device.serial) },
+                        t('devices.progress') + ' →') : null),
                     h('dt', null, t('devices.running')),
-                    h('dd', null, run ? taskName(c.data, run.task_id, t) : t('common.none')),
+                    h('dd', null, run ? taskName(c.data, run.task_id, t) : t(c.offline || c.data.resourceErrors?.running ? 'execution.statusUnavailable' : 'common.none')),
                   ),
+                  c.data.autostart?.config?.frozen_devices?.includes(device.serial)
+                    ? h('p', { className: 'onm-row-sub' }, t('devices.autoFrozen')) : null,
+                  c.data.guard?.accounts?.some(account => account.serial === device.serial && account.takeover)
+                    ? h('p', { className: 'onm-row-sub' }, t('devices.manualMode')) : null,
                   h('div', { className: 'onm-hstack', style: { marginTop: '14px' } },
-                    h('button', { type: 'button', className: 'onm-btn small', onClick: () => c.selectDevice(device.serial) }, t('actions.setCurrent')),
+                    device.serial === c.data.device ? h(Badge, { tone: 'info' }, t('devices.current'))
+                      : h('button', { type: 'button', className: 'onm-btn small', onClick: () => c.selectDevice(device.serial) }, t('actions.setCurrent')),
                     h('button', {
-                      type: 'button', className: 'onm-btn small', onClick: () => c.connectDevice(device.serial),
-                      disabled: c.isBusy('connect:' + device.serial),
-                    }, c.isBusy('connect:' + device.serial) ? t('common.loading') : t('actions.connect')),
+                      type: 'button', className: 'onm-btn small' + (device.online ? '' : ' primary'), onClick: () => c.connectDevice(device.serial),
+                      disabled: c.offline || c.isBusy('connect:' + device.serial),
+                    }, c.isBusy('connect:' + device.serial) ? t('common.loading')
+                      : t(device.online ? 'devices.reconnect' : 'actions.connect')),
                     h('button', {
                       type: 'button', className: 'onm-btn small', onClick: () => c.warmDevice(device.serial),
-                      disabled: c.isBusy('warm:' + device.serial),
+                      disabled: c.offline || c.isBusy('warm:' + device.serial),
                     }, c.isBusy('warm:' + device.serial) ? t('common.loading') : t('actions.warm')),
-                    run ? h('button', {
-                      type: 'button', className: 'onm-btn danger small', onClick: () => c.stopDevice(device.serial, c.data.executions.find(job => job.device === device.serial && isActiveExecution(job))?.id || c.data.running[device.serial]?.execution_id),
-                      disabled: c.isBusy('stop:' + device.serial),
+                    canControlExecution(controlId) ? h(ExecutionPlaybackButton, {
+                      t, c, job: { ...run, id: controlId, device: device.serial },
+                    }) : null,
+                    canControlExecution(controlId) ? h('button', {
+                      type: 'button', className: 'onm-btn danger small', onClick: () => c.stopDevice(device.serial, controlId),
+                      disabled: c.offline || run.state === 'stopping' || run.stopping || c.isBusy('stop:' + device.serial),
                     }, t('actions.stopTask')) : null,
                   ),
+                  h('details', { className: 'onm-details' },
+                    h('summary', null, t('devices.details')),
+                    h('dl', { className: 'onm-kv' },
+                      h('dt', null, t('devices.serial')),
+                      h('dd', { className: 'onm-mono' }, device.serial),
+                      h('dt', null, t('common.device')),
+                      h('dd', null, device.emulator && device.emulator !== 'auto' ? device.emulator : t('devices.guess')))),
                 )
               }),
             )
-          : h('div', { key: 'empty', className: 'onm-card onm-empty' }, t('devices.noDevices')),
-        h('section', { key: 'add', className: 'onm-card' },
-          h('div', { className: 'onm-card-head' },
-            h('div', null,
-              h('h2', { className: 'onm-card-title' }, t('devices.addTitle')),
-              h('p', { className: 'onm-card-desc' }, t('devices.offlineHint')),
-            ),
-          ),
+          : h(ResourceEmpty, { key: 'empty', t, c, resource: 'devices', label: 'tab.devices' }, t('devices.noDevices')),
+        h('details', { key: 'add', className: 'onm-card onm-details', open: devices.length ? undefined : true },
+          h('summary', null, t('devices.addTitle')),
+          h('p', { className: 'onm-card-desc' }, t('devices.offlineHint')),
           h('form', { className: 'onm-form', onSubmit: submit },
             h(Field, { label: t('devices.serial'), grow: true },
               h('input', {
@@ -3391,7 +3669,7 @@ window.__ModuleLoader__.load({
                 onChange: (event) => setName(event.target.value),
               }),
             ),
-            h('button', { type: 'submit', className: 'onm-btn primary', disabled: adding || !serial.trim() },
+            h('button', { type: 'submit', className: 'onm-btn primary', disabled: c.offline || adding || !serial.trim() },
               adding ? t('actions.adding') : t('actions.add')),
           ),
         ),
@@ -3407,12 +3685,12 @@ window.__ModuleLoader__.load({
                 h('button', {
                   type: 'button', className: 'onm-btn small',
                   onClick: () => c.toggleDevice(device.serial, device.enabled === false),
-                  disabled: c.isBusy('device:toggle:' + device.serial),
+                  disabled: c.offline || c.isBusy('device:toggle:' + device.serial),
                 }, device.enabled === false ? t('actions.enable') : t('actions.disable')),
                 h('button', {
                   type: 'button', className: 'onm-btn danger small',
                   onClick: () => { if (window.confirm(tf(t, 'device.deleteConfirm', { name: device.name || device.serial }))) c.deleteDevice(device.serial) },
-                  disabled: c.isBusy('device:delete:' + device.serial),
+                  disabled: c.offline || c.isBusy('device:delete:' + device.serial),
                 }, t('actions.delete')),
               ),
             )),
@@ -3422,11 +3700,110 @@ window.__ModuleLoader__.load({
       ]
     }
 
+    function VisionApiPanel({ t }) {
+      const labels = { deepseek: 'DeepSeek', mimo: t('vision.mimo'), qwen: t('vision.qwen'), compatible: t('vision.compatible') }
+      const [open, setOpen] = useState(false)
+      const [data, setData] = useState(null)
+      const [provider, setProvider] = useState('deepseek')
+      const [period, setPeriod] = useState('today')
+      const [rows, setRows] = useState([])
+      const [message, setMessage] = useState('')
+      const [busy, setBusy] = useState(false)
+      useEffect(() => {
+        if (!open) return
+        let active = true
+        requestJSON(API + '/vision/config').then(result => {
+          if (!active) return
+          setData(result)
+          if (labels[result.active]) setProvider(result.active)
+        }).catch(error => { if (active) setMessage(error.message) })
+        return () => { active = false }
+      }, [open])
+      const refreshUsage = () => requestJSON(API + '/vision/usage?period=' + period).then(result => setRows(result.rows))
+      useEffect(() => {
+        if (!open) return
+        let active = true
+        setRows([])
+        requestJSON(API + '/vision/usage?period=' + period).then(result => {
+          if (active) setRows(result.rows)
+        }).catch(error => { if (active) setMessage(error.message) })
+        return () => { active = false }
+      }, [open, period])
+      const profile = data?.profiles[provider]
+      const preset = data?.presets[provider]
+      const submit = async body => {
+        setBusy(true)
+        setMessage('')
+        try {
+          setData(await postJSON('/vision/config', body))
+          setMessage(t('vision.saved'))
+          return true
+        } catch (error) { setMessage(error.message); return false }
+        finally { setBusy(false) }
+      }
+      const input = (label, attrs) => h('label', { key: attrs.name }, t(label), h('input', attrs))
+      return h('details', { key: 'vision-api', className: 'onm-card onm-details', onToggle: e => {
+        setOpen(e.currentTarget.open)
+        if (!e.currentTarget.open) { setData(null); setMessage('') }
+      } }, h('summary', null, t('vision.title')), !open ? null : h('div', { className: 'onm-stack' },
+        message ? h('p', { role: 'status' }, message) : null,
+        !data ? null : [
+          h('p', { key: 'active', className: 'onm-card-desc' }, t('vision.active') + ' · ' +
+            (labels[data.active] || (data.active === 'legacy' && data.legacy_has_key ? t('vision.legacy') : t('vision.off')))),
+          h('div', { key: 'select', className: 'onm-hstack' },
+            h('label', null, t('vision.provider'), h('select', { value: provider, disabled: busy, onChange: e => setProvider(e.target.value) },
+              Object.entries(labels).map(([id, label]) => h('option', { key: id, value: id }, label)))),
+            h('button', { type: 'button', className: 'onm-btn small', disabled: busy || !profile?.has_key || provider === data.active,
+              onClick: () => submit({ active: provider }) }, t('vision.enable')),
+            h('button', { type: 'button', className: 'onm-btn small', disabled: busy || data.active === 'off',
+              onClick: () => submit({ active: 'off' }) }, t('vision.disable')),
+            data.legacy_has_key && data.active !== 'legacy' ? h('button', { type: 'button', className: 'onm-btn small',
+              disabled: busy, onClick: () => submit({ active: 'legacy' }) }, t('vision.useLegacy')) : null),
+          h('form', { key: 'form-' + provider, className: 'onm-vision-form', onSubmit: async event => {
+            event.preventDefault()
+            const form = event.currentTarget
+            const body = Object.fromEntries(new FormData(form))
+            for (const name of ['input_rate', 'cached_rate', 'output_rate']) body[name] = body[name] === '' ? null : Number(body[name])
+            if (await submit({ ...body, provider })) form.elements.api_key.value = ''
+          } },
+          input('vision.model', { name: 'model', required: true, defaultValue: profile?.model || preset.model, maxLength: 128 }),
+          input('vision.endpoint', { name: 'base_url', type: 'url', required: !preset.base_url, readOnly: !!preset.base_url,
+            defaultValue: profile?.base_url || preset.base_url, placeholder: provider === 'qwen'
+              ? 'https://<workspace>.cn-beijing.maas.aliyuncs.com/compatible-mode/v1' : 'https://api.example.com/v1' }),
+          input('vision.key', { name: 'api_key', type: 'password', autoComplete: 'new-password', required: !profile?.has_key,
+            placeholder: profile?.has_key ? t('vision.keepKey') : '', maxLength: 1024 }),
+          provider === 'compatible' ? h('label', null, t('vision.tokenField'),
+            h('select', { name: 'token_field', defaultValue: profile?.token_field || 'max_tokens' },
+              ['max_tokens', 'max_completion_tokens'].map(value => h('option', { key: value, value }, value)))) : null,
+          h('label', null, t('vision.currency'), h('select', { name: 'currency', defaultValue: profile?.currency || (provider === 'mimo' ? 'CNY' : 'USD') },
+            ['USD', 'CNY'].map(value => h('option', { key: value, value }, value)))),
+          ...[['input_rate', 'vision.inRate'], ['cached_rate', 'vision.cacheRate'], ['output_rate', 'vision.outRate']]
+            .map(([name, label]) => input(label, { name, type: 'number', min: 0, max: 1000000, step: 'any', defaultValue: profile?.[name] ?? '' })),
+          h('div', null, h('button', { type: 'submit', className: 'onm-btn primary small', disabled: busy }, t('vision.save')))),
+        ],
+        h('p', { className: 'onm-card-desc' }, t('vision.note')),
+        h('div', { className: 'onm-hstack' },
+          h('label', null, t('vision.usage'), h('select', { value: period, onChange: e => setPeriod(e.target.value) },
+            h('option', { value: 'today' }, t('vision.today')), h('option', { value: 'all' }, t('vision.all')))),
+          h('button', { type: 'button', className: 'onm-btn small',
+            onClick: () => refreshUsage().catch(error => setMessage(error.message)) }, t('diag.recheck'))),
+        !rows.length ? h('p', { className: 'onm-card-desc' }, t('vision.empty')) :
+          h('div', { className: 'onm-vision-table' }, h('table', null,
+            h('thead', null, h('tr', null, ['model', 'calls', 'input', 'cached', 'output', 'total', 'cost', 'unpriced']
+              .map(key => h('th', { key, scope: 'col' }, t('vision.' + key))))),
+            h('tbody', null, rows.map(row => h('tr', { key: [row.provider, row.model, row.currency].join(':') },
+              h('td', null, (labels[row.provider] || row.provider) + ' · ' + row.model),
+              ...[row.calls, row.input_tokens, row.cached_tokens, row.output_tokens, row.total_tokens,
+                row.estimated_cost == null ? null : row.currency + ' ' + row.estimated_cost.toFixed(6), row.unpriced]
+                .map((v, i) => h('td', { key: i }, v ?? '—')))))))))
+    }
+
     function Diagnostics(props) {
       const t = props.t
       const c = props.c
       const [group, setGroup] = useState('summary')
       const [expanded, setExpanded] = useState('')
+      const [showService, setShowService] = useState(false)
       const health = c.data.health || {}
       const scheduler = c.data.scheduler || {}
       const oas = c.data.oas || {}
@@ -3815,17 +4192,38 @@ window.__ModuleLoader__.load({
 
       ]
       const byKey = Object.fromEntries(sections.filter(Boolean).map(section => [section.key, section]))
+      const service = c.offline ? byKey['backend-runtime']
+        : h('details', { key: 'service', className: 'onm-card onm-details',
+          onToggle: event => setShowService(event.currentTarget.open) },
+          h('summary', null, t('diag.serviceActions')), showService ? byKey['backend-runtime'] : null)
+      const healthy = !c.offline && health.ok === true
+      const partial = Object.keys(c.data.resourceErrors || {}).length > 0
+      const status = h('section', { key: 'connection', className: 'onm-card onm-diagnostic-status', role: 'status' },
+        h(Badge, { tone: healthy ? 'ok' : 'bad', online: healthy }, t(healthy ? 'common.online' : 'diag.healthOffline')),
+        h('span', null, t(kind === 'source' ? 'diag.sourceInstance' : kind === 'portable' ? 'diag.portableInstance' : 'diag.unknownInstance')),
+        h('span', null, t('diag.scheduler') + ' · ' + (!healthy || c.data.resourceErrors?.scheduler || scheduler.running == null
+          ? '—' : t(scheduler.running ? 'diag.running' : 'diag.stopped'))),
+        h('span', null, t('diag.devicesReady') + ' · ' + (!healthy || c.data.resourceErrors?.scheduler ? '—' :
+          (scheduler.device_ready ?? '—') + ' / ' + (scheduler.device_total ?? '—'))))
+      const help = h('section', { key: 'help', className: 'onm-card' },
+        h('h3', { className: 'onm-card-title' }, t(!healthy ? 'diag.healthOffline' : partial ? 'diag.readError' : 'diag.healthy')),
+        h('p', { className: 'onm-card-desc' }, t(healthy ? 'diag.troubleshootHint' : 'diag.recover')),
+        h('div', { className: 'onm-hstack', style: { marginTop: '12px' } },
+          h('button', { type: 'button', className: 'onm-btn small primary', onClick: c.refresh,
+            disabled: c.isBusy('refresh') }, t(c.isBusy('refresh') ? 'common.loading' : 'diag.recheck')),
+          h('button', { type: 'button', className: 'onm-btn small', onClick: c.exportDiagnose,
+            disabled: c.offline || c.isBusy('export') }, t(c.isBusy('export') ? 'actions.exporting' : 'diag.exportSupport'))),
+        c.exportResult ? h('p', { className: 'onm-row-sub', role: 'status' }, c.exportResult.message || t('diag.exported'),
+          c.exportResult.path ? ' · ' + c.exportResult.path : null) : null,
+        !productMode && Number(oas.dirty_count || runtime.dirty_count) > 0
+          ? h('p', { className: 'onm-row-sub', style: { marginTop: '14px' } }, t('diag.localChangesHint')) : null)
       if (productMode) {
         return [
-          h('div', { key: 'title' }, h('h2', { className: 'onm-page-title' }, t('diag.title')),
-            h('p', { className: 'onm-page-desc' }, t('diag.simpleHint'))),
-          h('div', { key: 'connection', className: 'onm-diagnostic-status', role: 'status' },
-            h(Badge, { tone: health.ok ? 'ok' : 'bad' }, health.ok ? t('common.online') : t('diag.healthOffline')),
-            h('span', null, kind === 'source' ? t('diag.sourceInstance') : kind === 'portable' ? t('diag.portableInstance') : t('diag.unknownInstance'))),
+          status,
           byKey.offline, byKey['maintenance-result'],
           maintenanceBusy ? h('p', { key: 'maintenance-progress', className: 'onm-notice', role: 'status' }, t('diag.maintenanceBusy')) : null,
           portableError ? h('div', { key: 'install-error', className: 'onm-notice fail', role: 'status' }, portableError) : null,
-          byKey['backend-runtime'],
+          c.offline ? service : null, help, !c.offline ? service : null, !c.offline ? h(VisionApiPanel, { key: "vision-api", t }) : null,
         ]
       }
       const groups = { summary: 'diag.summary', oas: 'diag.maintainOas', environment: 'diag.environment', advanced: 'diag.advanced' }
@@ -3845,30 +4243,18 @@ window.__ModuleLoader__.load({
           key === 'oas-runtime' ? h('p', { className: 'onm-row-sub' }, t('diag.mirrorHint')) : null,
           byKey[key]) : null)
       return [
-        h('div', { key: 'title' }, h('h2', { className: 'onm-page-title' }, t('diag.title')),
-          h('p', { className: 'onm-page-desc' }, t('diag.simpleHint'))),
-        h('div', { key: 'connection', className: 'onm-diagnostic-status', role: 'status' },
-          h(Badge, { tone: health.ok ? 'ok' : 'bad' }, health.ok ? t('common.online') : t('diag.healthOffline')),
-          h('span', null, kind === 'source' ? t('diag.sourceInstance') : kind === 'portable' ? t('diag.portableInstance') : t('diag.unknownInstance')),
-          h('span', null, t('diag.scheduler') + ' · ' + (scheduler.running ? t('diag.running') : t('diag.stopped'))),
-          h('span', null, t('diag.devicesReady') + ' · ' + (scheduler.device_ready ?? '—') + ' / ' + (scheduler.device_total ?? '—'))),
+        status,
         byKey.offline, byKey['maintenance-result'],
-        byKey['backend-runtime'],
+        c.offline ? service : null,
         maintenanceBusy ? h('p', { key: 'maintenance-progress', className: 'onm-notice', role: 'status' }, t('diag.maintenanceBusy')) : null,
         portableError ? h('div', { key: 'install-error', className: 'onm-notice fail', role: 'status' }, portableError) : null,
         h('nav', { key: 'navigation', className: 'onm-diagnostic-nav', 'aria-label': t('diag.title') },
           Object.entries(groups).map(([key, title]) => h('button', { key, type: 'button',
             className: 'onm-btn small' + (group === key ? ' primary' : ''), 'aria-pressed': group === key,
             onClick: () => { setGroup(key); setExpanded('') } }, t(title)))),
-        group === 'summary' ? h('section', { key: 'help', className: 'onm-card' },
-          h('h3', { className: 'onm-card-title' }, t('diag.summary')),
-          h('p', { className: 'onm-card-desc' }, t('diag.troubleshootHint')),
-          h('div', { className: 'onm-hstack', style: { marginTop: '12px' } },
-            h('button', { type: 'button', className: 'onm-btn small', onClick: c.refresh, disabled: c.isBusy('refresh') }, t('actions.refresh')),
-            h('button', { type: 'button', className: 'onm-btn small', onClick: c.exportDiagnose,
-              disabled: c.offline || c.isBusy('export') }, c.isBusy('export') ? t('actions.exporting') : t('actions.export'))),
-          c.exportResult ? h('p', { className: 'onm-row-sub', role: 'status' }, c.exportResult.message || t('diag.exported'), ' · ', c.exportResult.path) : null,
-          Number(oas.dirty_count || runtime.dirty_count) > 0 ? h('p', { className: 'onm-row-sub', style: { marginTop: '14px' } }, t('diag.localChangesHint')) : null) : null,
+        group === 'summary' ? help : null,
+        group === 'summary' && !c.offline ? h(VisionApiPanel, { key: 'vision-api', t }) : null,
+        !c.offline ? service : null,
         group === 'advanced' ? h('p', { key: 'advanced-hint', className: 'onm-notice' }, t('diag.advancedHint')) : null,
         ...(items[group] || []).map(disclosure),
       ]
@@ -3939,8 +4325,12 @@ window.__ModuleLoader__.load({
       const t = props.t
       const c = props.c
       const task = props.task
+      const label = taskDisplayName(task, t)
+      const note = task.id === 'orochi' ? t('tasks.orochiDescription')
+        : task.id === 'soul_dungeon' ? t('tasks.legacySoulsDescription') : task.note
       const closeRef = useRef(null)
       const [device, setDevice] = useState(props.draft?.device ?? task.device?.assigned ?? '')
+      const [initialTarget] = useState(() => manualTarget(c.data, task))
       const [runDevice, setRunDevice] = useState(props.runDevice || '')
       const [count, setCount] = useState(props.draft?.count !== undefined ? String(props.draft.count) : task.count?.supported ? String(task.count.value ?? task.count.default) : '')
       const [options, setOptions] = useState(() => {
@@ -3952,13 +4342,15 @@ window.__ModuleLoader__.load({
         return initial
       })
       const [saving, setSaving] = useState(false)
+      const [submitting, setSubmitting] = useState(false)
+      const [actionError, setActionError] = useState('')
       const [reportAccount, setReportAccount] = useState(false)
       const alive = useRef(true)
 
       useEffect(() => {
         alive.current = true
         const previous = document.activeElement
-        const background = document.querySelector('.onm-page')
+        const background = closeRef.current?.closest('.onm-root')?.querySelector('.onm-shell')
         const wasInert = background?.inert
         if (background) background.inert = true
         closeRef.current?.focus()
@@ -3966,7 +4358,7 @@ window.__ModuleLoader__.load({
           if (event.key === 'Escape') { event.preventDefault(); props.onClose() }
           if (event.key === 'Tab') {
             const dialog = closeRef.current?.closest('[role="dialog"]')
-            const items = [...(dialog?.querySelectorAll('button:not(:disabled), input:not(:disabled), select:not(:disabled), summary, a[href]') || [])]
+            const items = [...(dialog?.querySelectorAll('button:enabled, input:enabled, select:enabled, summary, a[href], [tabindex="0"]') || [])]
               .filter((item) => item.getClientRects().length)
             const first = items[0], last = items[items.length - 1]
             if (event.shiftKey && document.activeElement === first) { event.preventDefault(); last?.focus() }
@@ -3979,20 +4371,19 @@ window.__ModuleLoader__.load({
           window.removeEventListener('keydown', onKey)
           if (background) background.inert = wasInert
           if (previous?.isConnected) previous.focus()
-          else document.querySelector('.onm-tab[aria-current="page"]')?.focus()
+          else document.querySelector('.onm-duty-nav [aria-current="page"]')?.focus()
         }
       }, [props.onClose])
 
-      const target = runDevice || manualTarget(c.data, task)
+      const target = runDevice || initialTarget
       const selected = (c.data.devices || []).find((item) => item.serial === target) || null
-      const running = target ? c.data.running[target] : null
       const state = taskState(t, task)
 
       const validCount = !task.count?.supported || (Number.isInteger(Number(count))
         && Number(count) >= 1 && Number(count) <= Number(task.count.max))
       const queue = shouldQueue(c, target)
       const reason = taskRunReason(c, task, t, target, queue) || (!validCount ? tf(t, 'task.invalidCount', { max: task.count.max }) : '')
-      const canRun = !reason && !saving && !c.isBusy('save:' + task.id)
+      const canRun = !reason && !submitting && !saving && !c.isBusy('save:' + task.id)
 
       const deviceOptions = [h('option', { key: 'follow', value: '' }, t('common.followDevice'))].concat(
         (c.data.devices || []).map((item) => h('option', {
@@ -4000,20 +4391,35 @@ window.__ModuleLoader__.load({
         }, (item.name || item.serial) + (item.online ? '' : ' · ' + t('common.offline')))),
       )
 
-      const runNow = () => {
+      const showError = message => {
+        if (alive.current) setActionError(message)
+        else c.notify(message, 'fail')
+      }
+      const runNow = async () => {
         if (!canRun || !target) return
-        const payload = { count: count === '' ? undefined : Number(count), options }
-        props.onClose()
-        c.runTask(task.id, target, payload.count, payload.options,
-          reportAccount && canReadAccount(c.data.health?.features, target) && ['orochi', 'soul_dungeon'].includes(task.id), queue)
+        setActionError('')
+        // The legacy endpoint waits for the whole run. Its result is displayed in history.
+        const waitsForSubmission = queue || c.data.health?.features?.executions
+        if (waitsForSubmission) setSubmitting(true)
+        else props.onClose()
+        const ok = await c.runTask(task.id, target, count === '' ? undefined : Number(count), options,
+          reportAccount && canReadAccount(c.data.health?.features, target) && ['orochi', 'soul_dungeon'].includes(task.id),
+          queue, waitsForSubmission ? showError : undefined)
+        if (waitsForSubmission && alive.current) {
+          setSubmitting(false)
+          if (ok) props.onClose()
+        }
       }
 
       const saveNow = async () => {
-        if (!validCount) { c.notify(tf(t, 'task.invalidCount', { max: task.count.max }), 'fail'); return }
+        if (!validCount || saving || submitting || c.offline) return
+        setActionError('')
         setSaving(true)
-        const ok = await c.saveTaskDefaults(task.id, device, count === '' ? undefined : Number(count), options)
-        if (alive.current) setSaving(false)
-        if (ok) { props.onSaved(); props.onClose() }
+        const ok = await c.saveTaskDefaults(task.id, device, count === '' ? undefined : Number(count), options, showError)
+        if (alive.current) {
+          setSaving(false)
+          if (ok) { props.onSaved(); props.onClose() }
+        }
       }
 
       const toggleNow = () => c.toggleTask(task.id, task.enabled === false)
@@ -4024,20 +4430,19 @@ window.__ModuleLoader__.load({
       },
         h('div', {
           className: 'onm-modal', role: 'dialog', 'aria-modal': 'true',
-          'aria-label': task.name || task.id,
+          'aria-label': label,
           onMouseDown: (event) => event.stopPropagation(),
         },
           h('div', { className: 'onm-modal-head' },
             h('div', null,
-              h('span', { className: 'onm-eyebrow' }, t('modal.eyebrow') + ' / ' + cycleLabel(t, task.cycle)),
-              h('h2', { className: 'onm-modal-title' }, task.name || task.id),
+              h('span', { className: 'onm-eyebrow' }, cycleLabel(t, task.cycle)),
+              h('h2', { className: 'onm-modal-title' }, label),
             ),
-            h('button', {
-              type: 'button', className: 'onm-icon-btn', ref: closeRef,
-              onClick: props.onClose, 'aria-label': t('actions.close'),
-            }, '×'),
-          ),
-          h('p', { className: 'onm-page-desc', style: { marginTop: '6px' } }, task.note || t('common.empty')),
+            h('button', { type: 'button', className: 'onm-icon-btn', ref: closeRef,
+              onClick: props.onClose, 'aria-label': t('actions.close') }, '×')),
+          h('div', { className: 'onm-modal-body', role: 'region', 'aria-label': t('settings.options'), tabIndex: 0 },
+          h('fieldset', { className: 'onm-modal-fields', disabled: submitting || saving, onChange: () => setActionError('') },
+          note ? h('p', { className: 'onm-page-desc' }, note) : null,
           h('div', { className: 'onm-hstack', style: { marginTop: '10px' } },
             h(Badge, { tone: state.tone }, state.label),
             h(Badge, { tone: 'info' }, kindLabel(t, task.task_kind)),
@@ -4046,32 +4451,70 @@ window.__ModuleLoader__.load({
           h('div', { className: 'onm-form', style: { marginTop: '16px', flexDirection: 'column', alignItems: 'stretch' } },
             h(Field, { label: t('account.execute') },
               h('select', { className: 'onm-select', value: runDevice, onChange: event => setRunDevice(event.target.value) },
-                h('option', { value: '' }, t('account.current') + (currentDevice(c.data) ? ' · ' + accountLabel(currentDevice(c.data)) : '')),
-                c.data.devices.filter(item => item.enabled !== false).map(item => h('option', { key: item.serial, value: item.serial }, accountLabel(item)))),
+                !selected || selected.enabled === false ? h('option', { value: runDevice, disabled: true },
+                  t(target ? 'duty.missingTarget' : 'task.chooseAccount')) : null,
+                !runDevice && selected && selected.enabled !== false ? h('option', { value: '' }, accountLabel(selected)) : null,
+                c.data.devices.filter(item => item.enabled !== false && (runDevice || item.serial !== initialTarget)).map(item => h('option', { key: item.serial, value: item.serial },
+                  accountLabel(item) + (item.online ? '' : ' · ' + t('common.offline'))))),
             ),
             task.count && task.count.supported
               ? h(Field, { label: t('task.count') + ' · 1–' + task.count.max },
-                  h('input', {
-                    className: 'onm-input', type: 'number', min: 1, max: task.count.max,
-                    value: count, onChange: (event) => { setCount(event.target.value); props.onDraft({ count: event.target.value }) },
-                  }),
+                  h('div', { className: 'onm-count-row' },
+                    // 左侧：自由输入，保留上下步进
+                    h('input', {
+                      className: 'onm-input onm-count-input', type: 'number', min: 1, max: task.count.max,
+                      value: count, 'aria-invalid': !validCount, 'aria-describedby': !validCount ? 'onm-count-error' : undefined,
+                      onChange: (event) => { setCount(event.target.value); props.onDraft({ count: event.target.value }) },
+                    }),
+                    !validCount ? h('span', { id: 'onm-count-error', className: 'onm-field-error' },
+                      tf(t, 'task.invalidCount', { max: task.count.max })) : null,
+                    // 右侧：快捷次数，超过上限的档位不出现
+                    h('div', { className: 'onm-count-quick' },
+                      [10, 30, 50, 100, 200, 500].filter(n => n <= Number(task.count.max)).map(n =>
+                        h('button', {
+                          key: n, type: 'button',
+                          className: 'onm-count-chip' + (String(count) === String(n) ? ' on' : ''),
+                          'aria-pressed': String(count) === String(n),
+                          onClick: () => { setCount(String(n)); props.onDraft({ count: String(n) }) },
+                        }, String(n))),
+                    ),
+                  ),
                 )
               : null,
-            Object.entries(task.options || {}).map(([key, meta]) => h(Field, { key, label: meta.label || key },
-              h('select', {
-                className: 'onm-select', value: options[key] === undefined ? '' : options[key],
-                onChange: (event) => { const next = { ...options, [key]: event.target.value }; setOptions(next); props.onDraft({ options: next }) },
-              }, (meta.choices || []).map(([value, label]) => h('option', { key: value, value }, label))),
-            )),
+            (() => {
+              // 选项按 tier 分级：core 直接展示；more / advanced 收进折叠区，
+              // 避免几十个下拉把弹窗撑爆。缺省 tier 视为 more。
+              const entries = Object.entries(task.options || {})
+              const pick = (t) => entries.filter(([, meta]) => (meta.tier || 'more') === t)
+              const field = ([key, meta]) => h(Field, { key, label: meta.label || key },
+                h('select', {
+                  className: 'onm-select', value: options[key] === undefined ? '' : options[key],
+                  onChange: (event) => { const next = { ...options, [key]: event.target.value }; setOptions(next); props.onDraft({ options: next }) },
+                }, (meta.choices || []).map(([value, label]) => h('option', { key: value, value }, label))),
+              )
+              const core = pick('core'), more = pick('more'), advanced = pick('advanced')
+              const section = (titleKey, list) => list.length ? h('details', {
+                className: 'onm-details', style: { marginTop: '10px' },
+              },
+                h('summary', null, t(titleKey) + ' · ' + list.length + ' ' + t('task.options.count')),
+                h('div', { className: 'onm-form', style: { flexDirection: 'column', alignItems: 'stretch', marginTop: '8px' } },
+                  list.map(field)),
+              ) : null
+              // 没标 core 的任务（多为单一开关类）也直接展示 more 项，避免一进来全空
+              const direct = core.length ? core : more
+              const folded = core.length ? more : []
+              return [direct.map(field), section('task.options.more', folded), section('task.options.advanced', advanced)]
+            })(),
             c.data.health?.features?.run_reports && canReadAccount(c.data.health.features, target)
               && ['orochi', 'soul_dungeon'].includes(task.id)
               ? h('label', { className: 'onm-hstack' },
                   h('input', { type: 'checkbox', checked: reportAccount, onChange: event => setReportAccount(event.target.checked) }),
                   '记录任务前后的体力和御魂数量') : null,
           ),
-          reason ? h('div', { className: 'onm-notice fail', style: { marginTop: '14px' } }, reason) : null,
           h('details', { className: 'onm-details', style: { marginTop: '14px' } },
             h('summary', null, t('task.advanced')),
+            h('button', { type: 'button', className: 'onm-btn small', onClick: toggleNow,
+              disabled: c.offline || c.isBusy('toggle:' + task.id) }, t(task.enabled === false ? 'actions.enable' : 'actions.disable')),
             h(Field, { label: t('task.device') },
               h('select', { className: 'onm-select', value: device, onChange: event => { setDevice(event.target.value); props.onDraft({ device: event.target.value }) } }, deviceOptions)),
             h('dl', { className: 'onm-kv', style: { marginTop: '8px' } },
@@ -4082,60 +4525,106 @@ window.__ModuleLoader__.load({
               h('dt', null, t('task.entry')),
               h('dd', null, task.entry_state || '—'),
             ),
-          ),
-          h('div', { className: 'onm-modal-actions' },
-            h('button', {
-              type: 'button', className: 'onm-btn small', onClick: toggleNow,
-              disabled: c.isBusy('toggle:' + task.id),
-            }, task.enabled === false ? t('actions.enable') : t('actions.disable')),
-            h('button', {
-              type: 'button', className: 'onm-btn small', onClick: saveNow,
-              disabled: !validCount || saving || task.entry_state !== 'ready' || c.isBusy('save:' + task.id),
-            }, saving || c.isBusy('save:' + task.id) ? t('actions.saving') : t('actions.save')),
-            h('button', {
-              type: 'button', className: 'onm-btn primary', onClick: runNow, disabled: !canRun,
-            }, t(queue ? 'queue.add' : 'actions.run')),
-          ),
+          ))),
+          h('div', { className: 'onm-task-footer' },
+            actionError ? h('p', { className: 'onm-field-error', role: 'alert' }, actionError) : null,
+            h('p', { id: 'onm-run-context', className: 'onm-row-sub', role: 'status' },
+              [selected && accountLabel(selected), validCount && task.count?.supported && '× ' + count,
+                submitting ? t('task.submitting') : reason || (dutyTakeover(c, target) ? t(queue ? 'duty.manualWait' : 'duty.manualRun') :
+                  queue && c.data.queue?.paused.includes(target) ? t('duty.pausedWait') : '')].filter(Boolean).join(' · ')),
+            h('div', { className: 'onm-hstack' },
+              h('button', { type: 'button', className: 'onm-btn small', onClick: saveNow,
+                disabled: c.offline || !validCount || submitting || saving || task.entry_state !== 'ready' || c.isBusy('save:' + task.id),
+              }, t(saving ? 'actions.saving' : 'actions.save')),
+              h('button', { type: 'button', className: 'onm-btn primary', onClick: runNow, disabled: !canRun,
+                'aria-describedby': 'onm-run-context' }, t(submitting ? 'task.submitting' : queue ? 'queue.add' : 'actions.run')))),
         ),
       )
     }
 
     const CSS = `
-.onm-root{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;overflow:auto;background:var(--dsw-alias-bg-base);color:var(--dsw-alias-label-primary);font-size:13px;line-height:1.55}
+.onm-root{
+  color-scheme:light dark;
+  --onm-color-bg-base:light-dark(#fafafa,#191919);
+  --onm-color-bg-layer-1:light-dark(#fff,#222);
+  --onm-color-bg-layer-2:light-dark(#f3f3f4,#303030);
+  --onm-color-bg-overlay:light-dark(#fff,#262626);
+  --onm-color-border-l1:light-dark(#e6e6e7,#383838);
+  --onm-color-border-l2:light-dark(#cccdd0,#515151);
+  --onm-color-brand-primary:light-dark(#365dbd,#97b7ff);
+  --onm-color-label-primary:light-dark(#202124,#ececec);
+  --onm-color-label-secondary:light-dark(#57595e,#c1c1c5);
+  --onm-color-label-tertiary:light-dark(#666970,#aaaab0);
+  --onm-color-label-warn:light-dark(#955309,#efb965);
+  --onm-color-state-error-primary:light-dark(#b33442,#ff959c);
+  --onm-color-state-idle-primary:light-dark(#85878d,#909096);
+  --onm-color-state-success-primary:light-dark(#097653,#74deb5);
+  --onm-color-state-warn-primary:var(--onm-color-label-warn);
+  --onm-on-accent:light-dark(#fff,#122445);
+  --onm-side:light-dark(#f4f4f5,#151515);
+  --onm-side-hover:light-dark(#ebebed,#252525);
+  --onm-side-active:light-dark(#e2e2e5,#333);
+  accent-color:var(--onm-color-brand-primary);
+}
+
+.onm-root[data-theme=light]{color-scheme:only light}
+.onm-root[data-theme=dark]{color-scheme:only dark}
+.onm-root :is(button,input,select,textarea,dialog){color-scheme:inherit}
+.onm-root{position:relative;display:flex;flex-direction:column;height:100%;min-height:0;overflow:auto;background:var(--onm-color-bg-base);color:var(--onm-color-label-primary);font-size:13px;line-height:1.55}
 .onm-root *{box-sizing:border-box}
-.onm-task-list{border:1px solid var(--dsw-alias-border-l1);border-radius:12px;background:var(--dsw-alias-bg-layer-1)}
-.onm-task-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-top:1px solid var(--dsw-alias-border-l1)}
+.onm-root :is(button,a,input,select,summary):focus-visible{outline:2px solid var(--onm-color-brand-primary);outline-offset:3px}
+.onm-inline-action{align-self:flex-start;padding:0;border:0;background:transparent;color:var(--onm-color-brand-primary);font:inherit;font-size:12px;text-align:left;cursor:pointer}
+.onm-root .onm-records>.onm-guard{margin:0}
+.onm-workbench-panel{min-width:0}
+.onm-workbench-panel .onm-workbench{margin-bottom:0}
+.onm-root details.onm-guard-more[open]{flex-basis:100%;text-align:right}
+.onm-root .onm-guard-more .onm-btn{margin:6px 0 0 6px}
+.onm-task-list{border:1px solid var(--onm-color-border-l1);border-radius:12px;background:var(--onm-color-bg-layer-1)}
+.onm-task-row{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px;border-top:1px solid var(--onm-color-border-l1)}
 .onm-task-row:first-child{border-top:0}.onm-task-row.off .onm-row-main{opacity:.65}
-.onm-executions{margin:0 0 18px}.onm-execution+.onm-execution{border-top:1px solid var(--dsw-alias-border-l1)}
-.onm-result-history{margin-top:8px}.onm-result-history>summary,.onm-observe>summary{cursor:pointer;color:var(--dsw-alias-label-secondary);padding:6px 0}
-.onm-observe{width:100%;border-top:1px solid var(--dsw-alias-border-l1);margin-top:18px;padding-top:8px}.onm-observe .onm-rail{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));margin-top:10px}
+.onm-executions{margin:0 0 18px}.onm-execution+.onm-execution{border-top:1px solid var(--onm-color-border-l1)}
+.onm-result-history{margin-top:8px}.onm-result-history>summary,.onm-observe>summary{cursor:pointer;color:var(--onm-color-label-secondary);padding:6px 0}
+.onm-observe{width:100%;border:1px solid var(--duty-line);border-radius:12px;overflow:hidden}.onm-observe .onm-rail{position:static;display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,250px),1fr));margin-top:10px}
 .onm-main{width:100%}@media(max-width:600px){.onm-task-row{align-items:flex-start;flex-direction:column;gap:8px}.onm-task-row .onm-row-actions{width:100%;justify-content:flex-start}.onm-page{padding:18px 16px 32px}}
 .onm-page{width:100%;max-width:1240px;margin:0 auto;padding:26px 30px 56px}
 .onm-head{display:flex;align-items:flex-start;justify-content:space-between;gap:18px;flex-wrap:wrap;margin-bottom:18px}
 .onm-brand{display:flex;gap:14px;align-items:center;min-width:0}
-.onm-brand-mark{width:44px;height:44px;border-radius:12px;background:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600;font-family:ui-serif,Georgia,serif;flex:none}
+.onm-brand-mark{width:44px;height:44px;border-radius:12px;background:var(--onm-color-brand-primary);color:var(--onm-color-bg-base);display:flex;align-items:center;justify-content:center;font-size:21px;font-weight:600;font-family:ui-serif,Georgia,serif;flex:none}
 .onm-title{font-size:22px;line-height:1.2;margin:2px 0 2px;font-weight:650;letter-spacing:-0.01em}
-.onm-subtitle{margin:0;color:var(--dsw-alias-label-secondary);font-size:12px}
-.onm-eyebrow{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--dsw-alias-label-secondary);font-weight:600}
-.onm-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
-.onm-account-select{display:flex;align-items:center;gap:8px;color:var(--dsw-alias-label-secondary)}
+.onm-subtitle{margin:0;color:var(--onm-color-label-secondary);font-size:12px}
+.onm-eyebrow{display:block;font-size:10px;letter-spacing:.16em;text-transform:uppercase;color:var(--onm-color-label-secondary);font-weight:600}
+.onm-head-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap;min-width:0}
+.onm-account-select{display:flex;align-items:center;gap:8px;color:var(--onm-color-label-secondary);max-width:100%;min-width:0}
+.onm-account-select span{flex:none}
 .onm-account-select select{max-width:min(240px,65vw)}
 .onm-reads{margin:0 0 14px}.onm-reads-head{align-items:center;display:flex;gap:8px;margin:0 0 8px}
-.onm-reads-sub{color:var(--dsw-alias-label-tertiary);font-size:12px;margin-right:auto}
+.onm-reads-sub{color:var(--onm-color-label-tertiary);font-size:12px;margin-right:auto}
 .onm-reads-list{display:grid;gap:4px}
-.onm-reads-row{display:grid;gap:8px;grid-template-columns:78px 110px 120px 1fr 64px 2fr;font-size:12px;color:var(--dsw-alias-label-secondary)}
-.onm-reads-state.good{color:var(--dsw-alias-brand-primary)}.onm-reads-state.bad{color:var(--dsw-alias-label-warn,#c98a00)}
+.onm-reads-row{display:grid;gap:8px;grid-template-columns:78px 110px 120px 1fr 64px 2fr;font-size:12px;color:var(--onm-color-label-secondary)}
+.onm-reads-state.good{color:var(--onm-color-brand-primary)}.onm-reads-state.bad{color:var(--onm-color-label-warn)}
 .onm-reads-msg,.onm-reads-role{overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.onm-reads-id{font-family:ui-monospace,monospace;color:var(--dsw-alias-label-tertiary)}
+.onm-reads-id{font-family:ui-monospace,monospace;color:var(--onm-color-label-tertiary)}
 .onm-guard{margin:18px 0 0}.onm-guard-list{display:grid;gap:8px}
-.onm-guard-row{align-items:center;background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:10px;display:flex;flex-wrap:wrap;gap:12px;justify-content:space-between;padding:10px 12px}
+.onm-guard-row{align-items:center;display:flex;flex-wrap:wrap;gap:8px 14px;justify-content:space-between;padding-top:10px}
+.onm-guard-config{flex-basis:100%;padding-top:8px;min-width:0;border-top:1px solid var(--duty-line);font-size:12px}
+.onm-guard-config summary{cursor:pointer;color:var(--duty-accent);font-weight:600}
+.onm-guard-config .onm-guard-items{padding:10px;margin-top:8px;background:var(--duty-soft);border-radius:8px}
+.onm-guard-item label{display:inline-flex;align-items:center;gap:8px;cursor:pointer}
+.onm-guard-item input{margin:0;appearance:none;width:30px;height:17px;border-radius:12px;padding:3px;background:var(--onm-color-state-idle-primary);cursor:pointer}
+.onm-guard-item input:checked{background:var(--duty-accent)}
+.onm-guard-item input:disabled{opacity:.55;cursor:wait}
+.onm-guard-item input::before{content:"";display:block;width:11px;height:11px;border-radius:50%;background:white;transition:transform .16s ease}
+.onm-guard-item input:checked::before{transform:translateX(13px)}
+.onm-guard-actions .onm-details{padding:6px}
+.onm-guard-actions .onm-btn:first-child{color:var(--duty-accent);background:var(--duty-tint)}
 .onm-guard-items{flex-basis:100%;padding-top:6px}
 .onm-guard-item{align-items:baseline;display:flex;flex-wrap:wrap;gap:6px 14px;margin-top:8px}
-.onm-guard-item span{color:var(--dsw-alias-label-secondary);font-size:12px}
-.onm-guard-main{display:grid;gap:2px;min-width:0}
-.onm-guard-state{color:var(--dsw-alias-label-secondary);font-size:12px}
-.onm-guard-state.good{color:var(--dsw-alias-brand-primary)}.onm-guard-state.warn{color:var(--dsw-alias-label-warn,#c98a00)}
-.onm-guard-msg,.onm-guard-next{color:var(--dsw-alias-label-tertiary);font-size:12px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onm-guard-item span{color:var(--onm-color-label-secondary);font-size:12px}
+.onm-guard-main{display:flex;align-items:center;flex-wrap:wrap;gap:4px 10px;min-width:0;flex:1 1 250px;overflow-wrap:anywhere}
+.onm-guard-next{flex-basis:100%}
+.onm-guard-state{color:var(--onm-color-label-secondary);font-size:12px}
+.onm-guard-state.good{color:var(--onm-color-brand-primary)}.onm-guard-state.warn{color:var(--onm-color-label-warn)}
+.onm-guard-msg,.onm-guard-next{color:var(--onm-color-label-tertiary);font-size:12px;overflow-wrap:anywhere}
 .onm-guard-actions{display:flex;flex-wrap:wrap;gap:6px;justify-content:flex-end}
 .onm-accounts{margin:0 0 18px}.onm-accounts h2{margin:0 0 9px}
 .onm-workbench{display:grid;grid-template-columns:minmax(0,298px) minmax(0,1fr);gap:14px;align-items:start;margin:0 0 18px}
@@ -4143,179 +4632,489 @@ window.__ModuleLoader__.load({
 .onm-handover{display:grid;gap:6px;position:sticky;top:0}
 .onm-handover-search{width:100%;margin-top:4px}
 .onm-handover-list{list-style:none;margin:0;padding:0 4px 0 0;display:grid;gap:5px;max-height:min(58vh,520px);overflow:auto;scrollbar-gutter:stable}
-.onm-handover-item{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;background:var(--dsw-alias-bg-base);padding:7px 10px;font-size:12px;color:var(--dsw-alias-label-primary);cursor:grab;transition:border-color .15s ease,background .15s ease}
-.onm-handover-item:hover{border-color:var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2)}
+.onm-handover-item{display:flex;align-items:center;justify-content:space-between;gap:8px;border:1px solid var(--onm-color-border-l1);border-radius:9px;background:var(--onm-color-bg-base);padding:7px 10px;font-size:12px;color:var(--onm-color-label-primary);cursor:grab;transition:border-color .15s ease,background .15s ease}
+.onm-handover-item:hover{border-color:var(--onm-color-border-l2);background:var(--onm-color-bg-layer-2)}
 .onm-handover-item:active{cursor:grabbing}
 .onm-handover-item.off{opacity:.55;cursor:default}
 .onm-handover-item>strong{font-weight:550;min-width:0;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
 .onm-workbench.handing .onm-handover-item{opacity:.7}
-.onm-handover-meta{color:var(--dsw-alias-label-secondary);font-size:10.5px;white-space:nowrap;flex:none}
+.onm-handover-meta{color:var(--onm-color-label-secondary);font-size:10.5px;white-space:nowrap;flex:none}
 .onm-handover-note{font-size:10.5px;line-height:1.5;margin:2px 0 0}
 .onm-plan-list{max-height:340px;overflow:auto}
 .onm-buckets{display:grid;gap:8px;margin:8px 0 4px}
-.onm-bucket{border:1px solid var(--dsw-alias-border-l1);border-radius:10px;padding:8px 11px;font-size:11.5px;background:var(--dsw-alias-bg-base)}
+.onm-bucket{border:1px solid var(--onm-color-border-l1);border-radius:10px;padding:8px 11px;font-size:11.5px;background:var(--onm-color-bg-base)}
 .onm-bucket>strong{display:block;font-size:11.5px;font-weight:600}
-.onm-bucket ul{margin:4px 0 0;padding-left:16px;color:var(--dsw-alias-label-secondary)}
+.onm-bucket ul{margin:4px 0 0;padding-left:16px;color:var(--onm-color-label-secondary)}
 .onm-bucket li{margin-top:2px}
-.onm-bucket.done{border-color:color-mix(in srgb,var(--dsw-alias-state-success-primary) 40%,var(--dsw-alias-border-l1))}
-.onm-bucket.done>strong{color:var(--dsw-alias-state-success-primary)}
-.onm-bucket.review{border-color:color-mix(in srgb,var(--dsw-alias-state-warn-primary) 40%,var(--dsw-alias-border-l1))}
-.onm-bucket.review>strong{color:var(--dsw-alias-state-warn-primary)}
-.onm-bucket-note{color:var(--dsw-alias-label-secondary)}
-.onm-account-grid.handing .onm-account-card.drop-ready{border-style:dashed;border-color:var(--dsw-alias-border-l2)}
-.onm-account-card.drop-hover{border-color:var(--dsw-alias-brand-primary);border-style:solid;background:color-mix(in srgb,var(--dsw-alias-brand-primary) 10%,var(--dsw-alias-bg-base));box-shadow:0 0 0 2px color-mix(in srgb,var(--dsw-alias-brand-primary) 24%,transparent)}
+.onm-bucket.done{border-color:color-mix(in srgb,var(--onm-color-state-success-primary) 40%,var(--onm-color-border-l1))}
+.onm-bucket.done>strong{color:var(--onm-color-state-success-primary)}
+.onm-bucket.review{border-color:color-mix(in srgb,var(--onm-color-state-warn-primary) 40%,var(--onm-color-border-l1))}
+.onm-bucket.review>strong{color:var(--onm-color-state-warn-primary)}
+.onm-bucket-note{color:var(--onm-color-label-secondary)}
+.onm-account-grid.handing .onm-account-card.drop-ready{border-style:dashed;border-color:var(--onm-color-border-l2)}
+.onm-account-card.drop-hover{border-color:var(--onm-color-brand-primary);border-style:solid;background:color-mix(in srgb,var(--onm-color-brand-primary) 10%,var(--onm-color-bg-base));box-shadow:0 0 0 2px color-mix(in srgb,var(--onm-color-brand-primary) 24%,transparent)}
 .onm-account-card.drop-blocked{opacity:.6;cursor:not-allowed}
-.onm-account-drop{font-size:11.5px;font-weight:600;color:var(--dsw-alias-brand-primary)}
-.onm-account-drop.muted{font-weight:500;color:var(--dsw-alias-label-secondary)}
-@media (max-width:1000px){.onm-workbench{grid-template-columns:minmax(0,1fr)}.onm-handover{position:static}}
+.onm-account-drop{font-size:11.5px;font-weight:600;color:var(--onm-color-brand-primary)}
+.onm-account-drop.muted{font-weight:500;color:var(--onm-color-label-secondary)}
 .onm-account-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,220px),1fr));gap:10px}
-.onm-account-card{background:var(--dsw-alias-bg-base);border:1px solid var(--dsw-alias-border-l1);border-radius:12px;color:var(--dsw-alias-label-secondary);cursor:pointer;display:grid;gap:4px;min-width:0;padding:13px;text-align:left}
-.onm-account-card:hover,.onm-account-card.selected{border-color:var(--dsw-alias-label-primary)}
-.onm-account-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--dsw-alias-label-primary)}
+.onm-account-card{background:var(--onm-color-bg-base);border:1px solid var(--onm-color-border-l1);border-radius:12px;color:var(--onm-color-label-secondary);cursor:pointer;display:grid;gap:4px;min-width:0;padding:13px;text-align:left}
+.onm-account-card:hover,.onm-account-card.selected{border-color:var(--onm-color-label-primary)}
+.onm-account-card-head{display:flex;justify-content:space-between;align-items:baseline;gap:10px;color:var(--onm-color-label-primary)}
 .onm-account-selected{font-size:11px;flex:none}
-.onm-queue{margin-bottom:16px}.onm-queue-list{margin:0;padding:0 0 0 24px}.onm-queue-list li{display:list-item;border-top:1px solid var(--dsw-alias-border-l1);padding:10px 0}.onm-queue-list li .onm-row-actions{margin-top:6px}
-.onm-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--dsw-alias-border-l1);border-radius:999px;background:var(--dsw-alias-bg-layer-1);font-size:11.5px;color:var(--dsw-alias-label-secondary);white-space:nowrap}
-.onm-dot{width:7px;height:7px;border-radius:50%;background:var(--dsw-alias-state-idle-primary);flex:none}
-.onm-chip.ok .onm-dot{background:var(--dsw-alias-state-success-primary)}
-.onm-chip.bad .onm-dot{background:var(--dsw-alias-state-error-primary)}
-.onm-chip.warn .onm-dot{background:var(--dsw-alias-state-warn-primary)}
-.onm-select,.onm-input{font:inherit;font-size:12.5px;color:var(--dsw-alias-label-primary);background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:8px;padding:7px 10px;outline:none;min-width:0}
-.onm-select:focus-visible,.onm-input:focus-visible,.onm-btn:focus-visible,.onm-tab:focus-visible,.onm-icon-btn:focus-visible,.onm-task:focus-visible,.onm-handover-item:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:1px}
-.onm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:8px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s ease,border-color .15s ease,opacity .15s ease}
-.onm-btn:hover:not(:disabled){background:var(--dsw-alias-bg-layer-2);border-color:var(--dsw-alias-border-l2)}
-.onm-btn.primary{background:var(--dsw-alias-brand-primary);border-color:var(--dsw-alias-brand-primary);color:var(--dsw-alias-bg-base)}
-.onm-btn.primary:hover:not(:disabled){background:var(--dsw-alias-brand-primary);opacity:.9}
-.onm-btn.danger{color:var(--dsw-alias-state-error-primary);border-color:var(--dsw-alias-state-error-primary)}
+.onm-queue{margin-bottom:16px}.onm-queue-list{margin:0;padding:0 0 0 24px}.onm-queue-list li{display:list-item;border-top:1px solid var(--onm-color-border-l1);padding:10px 0}.onm-queue-list li .onm-row-actions{margin-top:6px}
+.onm-chip{display:inline-flex;align-items:center;gap:6px;padding:5px 10px;border:1px solid var(--onm-color-border-l1);border-radius:999px;background:var(--onm-color-bg-layer-1);font-size:11.5px;color:var(--onm-color-label-secondary);white-space:nowrap}
+.onm-dot{width:7px;height:7px;border-radius:50%;background:var(--onm-color-state-idle-primary);flex:none}
+.onm-chip.ok .onm-dot{background:var(--onm-color-state-success-primary)}
+.onm-chip.bad .onm-dot{background:var(--onm-color-state-error-primary)}
+.onm-chip.warn .onm-dot{background:var(--onm-color-state-warn-primary)}
+.onm-select,.onm-input{font:inherit;font-size:12.5px;color:var(--onm-color-label-primary);background:var(--onm-color-bg-layer-1);border:1px solid var(--onm-color-border-l1);border-radius:8px;padding:7px 10px;outline:none;min-width:0}
+.onm-select:focus-visible,.onm-input:focus-visible,.onm-btn:focus-visible,.onm-tab:focus-visible,.onm-icon-btn:focus-visible,.onm-task:focus-visible,.onm-handover-item:focus-visible{outline:2px solid var(--onm-color-brand-primary);outline-offset:1px}
+.onm-btn{display:inline-flex;align-items:center;justify-content:center;gap:6px;font:inherit;font-size:12.5px;font-weight:500;padding:7px 14px;border-radius:8px;border:1px solid var(--onm-color-border-l1);background:var(--onm-color-bg-layer-1);color:var(--onm-color-label-primary);cursor:pointer;text-decoration:none;white-space:nowrap;transition:background .15s ease,border-color .15s ease,opacity .15s ease}
+.onm-btn:hover:not(:disabled){background:var(--onm-color-bg-layer-2);border-color:var(--onm-color-border-l2)}
+.onm-btn.primary{background:var(--onm-color-brand-primary);border-color:var(--onm-color-brand-primary);color:var(--onm-on-accent)}
+.onm-btn.primary:hover:not(:disabled){background:var(--onm-color-brand-primary);opacity:.9}
+.onm-btn.danger{color:var(--onm-color-state-error-primary);border-color:var(--onm-color-state-error-primary)}
 .onm-btn.ghost{background:transparent}
 .onm-btn.small{font-size:11.5px;padding:5px 10px}
 .onm-btn:disabled{opacity:.45;cursor:not-allowed}
-.onm-tabs{display:flex;gap:2px;min-height:43px;overflow-y:hidden;border-bottom:1px solid var(--dsw-alias-border-l1);margin-bottom:20px;overflow-x:auto}
-.onm-tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--dsw-alias-label-secondary);font:inherit;font-size:13px;padding:9px 14px;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
-.onm-tab:hover{color:var(--dsw-alias-label-primary)}
-.onm-tab.active{color:var(--dsw-alias-label-primary);border-bottom-color:var(--dsw-alias-brand-primary);font-weight:600}
+.onm-tabs{display:flex;gap:2px;min-height:43px;overflow-y:hidden;border-bottom:1px solid var(--onm-color-border-l1);margin-bottom:20px;overflow-x:auto}
+.onm-tab{appearance:none;background:none;border:0;border-bottom:2px solid transparent;color:var(--onm-color-label-secondary);font:inherit;font-size:13px;padding:9px 14px;margin-bottom:-1px;cursor:pointer;white-space:nowrap}
+.onm-tab:hover{color:var(--onm-color-label-primary)}
+.onm-tab.active{color:var(--onm-color-label-primary);border-bottom-color:var(--onm-color-brand-primary);font-weight:600}
 .onm-layout{display:flex;flex-direction:column;gap:20px;align-items:start}
 .onm-main{width:100%;display:flex;flex-direction:column;gap:16px;min-width:0}
 .onm-rail{display:flex;flex-direction:column;gap:14px;min-width:0;position:sticky;top:0}
 @media (max-width:1060px){.onm-layout{grid-template-columns:minmax(0,1fr)}.onm-rail{position:static}}
-.onm-card{background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:12px;padding:16px 18px;min-width:0}
-.onm-schedule{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:10px;flex-wrap:wrap}
+.onm-card{background:var(--onm-color-bg-layer-1);border:1px solid var(--onm-color-border-l1);border-radius:12px;padding:16px 18px;min-width:0}
+.onm-plan-bar{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.onm-plan-bar>.onm-btn{margin-left:auto}
+.onm-duty .onm-plans{padding:0}
+.onm-schedule{display:grid;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr) auto;gap:8px 18px;align-items:center;padding:15px 18px;overflow-wrap:anywhere}
+.onm-schedule+.onm-schedule{border-top:1px solid var(--duty-line)}
+.onm-plan-next{display:grid}
+.onm-plan-rule{grid-column:1/-1;color:var(--onm-color-label-secondary);font-size:12px}
+.onm-plan-rule summary{cursor:pointer;width:fit-content}
+.onm-plan-rule[open]{background:var(--duty-soft);border-radius:8px;padding:10px}
+.onm-plan-rule p{margin:6px 0}
+.onm-duty .onm-device[data-selected=true]{border-color:var(--duty-accent);box-shadow:inset 3px 0 var(--duty-accent)}
+.onm-device .onm-duty-link{margin-left:10px}
+.onm-device .onm-details{border-top:1px solid var(--duty-line);margin-top:14px;padding:10px 0 0}
+.onm-device .onm-details[open] summary{margin-bottom:10px}
+.onm-duty .onm-diagnostic-status{gap:12px 20px}
+.onm-duty .onm-toolbar select{max-width:min(100%,300px)}
+.onm-execution .onm-row{padding-block:12px}
+.onm-execution .onm-row-title{font-size:14px}
+.onm-execution .onm-row-sub{margin-top:4px}
+.onm-execution .onm-row-actions{flex:0 1 auto}
+.onm-device .onm-kv{font-size:12.5px}
+.onm-page>.onm-notice{margin-bottom:12px}
+.onm-duty .onm-vision-form label{min-width:0}
+.onm-duty .onm-vision-form :is(input,select){border:1px solid var(--duty-line);border-radius:7px;padding:8px;background:var(--duty-soft);color:inherit}
+@container onm-page (max-width:740px){
+  .onm-schedule{grid-template-columns:minmax(0,1fr) minmax(0,.85fr);padding:12px;gap:10px}
+  .onm-schedule .onm-row-actions{grid-column:1/-1;justify-content:flex-start}
+  .onm-execution .onm-row{align-items:flex-start;flex-direction:column;gap:8px}
+  .onm-execution .onm-row-actions{justify-content:flex-start}
+}
 .onm-card-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px;margin-bottom:12px}
 .onm-card-title{font-size:14px;font-weight:600;margin:0}
-.onm-card-desc{margin:2px 0 0;color:var(--dsw-alias-label-secondary);font-size:11.5px}
-.onm-hero{position:relative;overflow:hidden;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:16px;padding:22px 24px}
-.onm-hero::after{content:'';position:absolute;inset:-40% -20% auto auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--dsw-alias-bg-layer-2),transparent 68%);pointer-events:none}
+.onm-card-desc{margin:2px 0 0;color:var(--onm-color-label-secondary);font-size:11.5px}
+.onm-hero{position:relative;overflow:hidden;background:var(--onm-color-bg-layer-1);border:1px solid var(--onm-color-border-l1);border-radius:16px;padding:22px 24px}
+.onm-hero::after{content:'';position:absolute;inset:-40% -20% auto auto;width:320px;height:320px;border-radius:50%;background:radial-gradient(circle,var(--onm-color-bg-layer-2),transparent 68%);pointer-events:none}
 .onm-hero h2{position:relative;font-size:20px;margin:6px 0 8px;font-weight:650}
-.onm-hero p{position:relative;margin:0;max-width:640px;color:var(--dsw-alias-label-secondary);font-size:12.5px}
+.onm-hero p{position:relative;margin:0;max-width:640px;color:var(--onm-color-label-secondary);font-size:12.5px}
 .onm-hero-actions{position:relative;display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
-.onm-hint{position:relative;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--dsw-alias-label-secondary)}
-.onm-hint code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary)}
+.onm-hint{position:relative;display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:12px;font-size:11.5px;color:var(--onm-color-label-secondary)}
+.onm-hint code{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px;padding:2px 7px;border-radius:6px;border:1px solid var(--onm-color-border-l1);background:var(--onm-color-bg-layer-2);color:var(--onm-color-label-primary)}
 .onm-grid{display:grid;gap:12px}
-.onm-grid.metrics{grid-template-columns:repeat(auto-fit,minmax(165px,1fr))}
+.onm-grid.metrics{grid-template-columns:repeat(auto-fit,minmax(min(100%,165px),1fr))}
 .onm-grid.two{grid-template-columns:repeat(auto-fit,minmax(260px,1fr))}
 .onm-grid.tasks{grid-template-columns:repeat(auto-fill,minmax(250px,1fr))}
-.onm-records{width:100%;display:grid;gap:16px;container-type:inline-size}
-.onm-records-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(170px,300px);align-items:end;gap:16px 22px;padding:18px 20px}
+.onm-records{width:100%;display:grid;grid-template-columns:minmax(0,1fr);gap:12px;container-type:inline-size}
+.onm-records-head .onm-records-switch{flex-basis:100%;width:fit-content;margin-right:auto;background:none;padding:0;gap:5px}
+.onm-snapshot{grid-column:1/-1;margin:0;padding:8px 10px;background:var(--duty-soft);color:var(--onm-color-label-warn);border-radius:8px;display:flex;align-items:center;justify-content:space-between;gap:8px;flex-wrap:wrap}
+.onm-record-run{margin-top:10px;font-size:12px}
+.onm-record.pending .onm-record-status{color:var(--onm-color-state-warn-primary);background:color-mix(in srgb,currentColor 9%,transparent)}
+.onm-records-progress label{cursor:pointer}
+.onm-records-progress input{margin:0}
+.onm-records-controls .onm-btn{align-self:end}
+.onm-records-head{display:grid;grid-template-columns:minmax(0,1fr) minmax(200px,30%);align-items:center;gap:12px 20px;padding:18px 20px}
 .onm-records-head>.onm-records-title{grid-column:1/-1}
 .onm-records-head h2{font-size:18px}
 .onm-records-title,.onm-records-controls,.onm-records-preview{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
 .onm-records-controls{justify-content:flex-start;align-items:end}
-.onm-records-controls label{display:grid;gap:4px;font-size:11.5px;color:var(--dsw-alias-label-secondary);min-width:0}
+.onm-records-controls label{display:grid;gap:4px;font-size:11.5px;color:var(--onm-color-label-secondary);min-width:0}
 .onm-records-controls select{max-width:100%}
-.onm-records-switch{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:14px;background:var(--dsw-alias-bg-layer-2)}
+.onm-records-switch{display:inline-flex;flex-wrap:wrap;gap:2px;padding:3px;border-radius:14px;background:var(--onm-color-bg-layer-2)}
 .onm-records-switch button{border-radius:999px;border-color:transparent;background:transparent}
-.onm-records-switch button[aria-pressed="true"]{background:var(--dsw-alias-bg-layer-1);border-color:var(--dsw-alias-border-l1);font-weight:600}
+.onm-records-switch button[aria-pressed="true"]{background:var(--onm-color-bg-layer-1);border-color:var(--onm-color-border-l1);font-weight:600}
 .onm-records-progress{display:grid;gap:7px;font-size:12px}
-.onm-records-progress span{color:var(--dsw-alias-label-secondary)}
-.onm-records-progress progress{width:100%;height:4px;accent-color:var(--dsw-alias-brand-primary)}
+.onm-records-progress span{color:var(--onm-color-label-secondary)}
+.onm-records-progress progress{width:100%;height:10px;accent-color:var(--onm-color-brand-primary)}
 .onm-records-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(100%,180px),1fr));gap:10px}
 .onm-records-grid[data-cycle="weekly"]{grid-template-columns:repeat(auto-fill,minmax(min(100%,260px),1fr))}
-.onm-record{min-width:0;padding:12px 14px;border:1px solid var(--dsw-alias-border-l1);border-radius:11px;background:var(--dsw-alias-bg-layer-1)}
-.onm-record.done{background:color-mix(in srgb,var(--dsw-alias-state-success-primary) 6%,var(--dsw-alias-bg-layer-1))}
+.onm-record{min-width:0;padding:12px 14px;border:1px solid var(--onm-color-border-l1);border-radius:11px;background:var(--onm-color-bg-layer-1)}
+.onm-record.done{background:color-mix(in srgb,var(--onm-color-state-success-primary) 6%,var(--onm-color-bg-layer-1))}
 .onm-record h3{font-size:13px;font-weight:600;margin:0 0 8px;overflow-wrap:anywhere}
-.onm-record-detail{display:flex;gap:6px 9px;align-items:center;flex-wrap:wrap;color:var(--dsw-alias-label-secondary);font-size:11px}
-.onm-record-status{border-radius:6px;background:var(--dsw-alias-bg-layer-2);padding:2px 6px;font-weight:500}
-.onm-record.done .onm-record-status{color:var(--dsw-alias-state-success-primary)}
-.onm-record.pending .onm-record-status{color:var(--dsw-alias-label-primary)}
+.onm-record-detail{display:flex;gap:6px 9px;align-items:center;flex-wrap:wrap;color:var(--onm-color-label-secondary);font-size:11px}
+.onm-record-status{border-radius:6px;background:var(--onm-color-bg-layer-2);padding:2px 6px;font-weight:500}
+.onm-record.done .onm-record-status{color:var(--onm-color-state-success-primary)}
+
 .onm-records input[type="file"]{margin-top:12px;max-width:100%;font:inherit;font-size:12px}
 @container (max-width:680px){.onm-records-head{grid-template-columns:minmax(0,1fr);padding:14px}.onm-records-controls label{max-width:100%}}
-.onm-metric span{display:block;color:var(--dsw-alias-label-secondary);font-size:11px;letter-spacing:.04em}
+.onm-metric span{display:block;color:var(--onm-color-label-secondary);font-size:11px;letter-spacing:.04em}
 .onm-metric strong{display:block;font-size:19px;line-height:1.3;margin-top:4px;font-weight:600;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.onm-metric em{display:block;font-style:normal;color:var(--dsw-alias-label-secondary);font-size:11px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
-.onm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--dsw-alias-border-l1)}
+.onm-metric em{display:block;font-style:normal;color:var(--onm-color-label-secondary);font-size:11px;margin-top:2px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.onm-row{display:flex;align-items:center;justify-content:space-between;gap:12px;padding:11px 0;border-top:1px solid var(--onm-color-border-l1)}
 .onm-row:first-child{border-top:0;padding-top:2px}
 .onm-row-main{min-width:0}
 .onm-row-title{font-weight:550;font-size:12.5px}
-.onm-row-sub{color:var(--dsw-alias-label-secondary);font-size:11px;margin-top:1px;overflow-wrap:anywhere}
+.onm-row-sub{color:var(--onm-color-label-secondary);font-size:11px;margin-top:1px;overflow-wrap:anywhere}
 .onm-row-actions{display:flex;gap:6px;flex-wrap:wrap;justify-content:flex-end;flex:none}
-.onm-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid var(--dsw-alias-border-l1);font-size:10.5px;color:var(--dsw-alias-label-secondary);background:var(--dsw-alias-bg-layer-2);white-space:nowrap}
-.onm-badge.ok{color:var(--dsw-alias-state-success-primary)}
-.onm-badge.warn{color:var(--dsw-alias-state-warn-primary)}
-.onm-badge.bad{color:var(--dsw-alias-state-error-primary)}
-.onm-badge.info{color:var(--dsw-alias-brand-primary)}
-.onm-task{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--dsw-alias-bg-layer-1);border:1px solid var(--dsw-alias-border-l1);border-radius:12px;padding:14px 15px;color:inherit;font:inherit;cursor:pointer}
-.onm-task:hover{border-color:var(--dsw-alias-border-l2);background:var(--dsw-alias-bg-layer-2)}
+.onm-badge{display:inline-flex;align-items:center;gap:4px;padding:2px 8px;border-radius:999px;border:1px solid var(--onm-color-border-l1);font-size:10.5px;color:var(--onm-color-label-secondary);background:var(--onm-color-bg-layer-2);white-space:nowrap}
+.onm-badge.ok{color:var(--onm-color-state-success-primary)}
+.onm-badge.warn{color:var(--onm-color-state-warn-primary)}
+.onm-badge.bad{color:var(--onm-color-state-error-primary)}
+.onm-badge.info{color:var(--onm-color-brand-primary)}
+.onm-task{display:flex;flex-direction:column;gap:8px;text-align:left;background:var(--onm-color-bg-layer-1);border:1px solid var(--onm-color-border-l1);border-radius:12px;padding:14px 15px;color:inherit;font:inherit;cursor:pointer}
+.onm-task:hover{border-color:var(--onm-color-border-l2);background:var(--onm-color-bg-layer-2)}
 .onm-task.off{opacity:.62}
 .onm-task-head{display:flex;justify-content:space-between;gap:10px;align-items:flex-start}
 .onm-task-title{font-size:13.5px;font-weight:600;margin:2px 0 0}
-.onm-task-note{color:var(--dsw-alias-label-secondary);font-size:11.5px;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
-.onm-task-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--dsw-alias-label-secondary);font-size:11px}
+.onm-task-note{color:var(--onm-color-label-secondary);font-size:11.5px;margin:0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;min-height:2.4em}
+.onm-task-foot{display:flex;justify-content:space-between;align-items:center;gap:8px;color:var(--onm-color-label-secondary);font-size:11px}
 .onm-mono{font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:11px}
-.onm-notice{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);border-radius:10px;padding:11px 13px;font-size:12px;color:var(--dsw-alias-label-secondary)}
-.onm-notice.fail{border-color:var(--dsw-alias-state-error-primary);color:var(--dsw-alias-state-error-primary)}
-.onm-notice.ok{border-color:var(--dsw-alias-state-success-primary)}
-.onm-shot{aspect-ratio:16/10;border-radius:10px;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-2);display:flex;align-items:center;justify-content:center;overflow:hidden}
+.onm-notice{display:flex;gap:10px;align-items:flex-start;flex-wrap:wrap;border:1px solid var(--onm-color-border-l1);background:var(--onm-color-bg-layer-2);border-radius:10px;padding:11px 13px;font-size:12px;color:var(--onm-color-label-secondary)}
+.onm-notice.fail{border-color:var(--onm-color-state-error-primary);color:var(--onm-color-state-error-primary)}
+.onm-notice.ok{border-color:var(--onm-color-state-success-primary)}
+.onm-shot{aspect-ratio:16/10;border-radius:10px;border:1px solid var(--onm-color-border-l1);background:var(--onm-color-bg-layer-2);display:flex;align-items:center;justify-content:center;overflow:hidden}
 .onm-shot img{width:100%;height:100%;object-fit:contain;display:block}
-.onm-shot-empty{color:var(--dsw-alias-label-secondary);font-size:11.5px;text-align:center;padding:18px;line-height:1.6}
+.onm-shot-empty{color:var(--onm-color-label-secondary);font-size:11.5px;text-align:center;padding:18px;line-height:1.6}
 .onm-recent{display:flex;flex-direction:column;gap:0}
-.onm-recent-item{padding:9px 0;border-top:1px solid var(--dsw-alias-border-l1)}
+.onm-recent-item{padding:9px 0;border-top:1px solid var(--onm-color-border-l1)}
 .onm-recent-item:first-child{border-top:0;padding-top:2px}
-.onm-recent-time{color:var(--dsw-alias-label-secondary);font-size:10px}
+.onm-recent-time{color:var(--onm-color-label-secondary);font-size:10px}
 .onm-recent-title{font-size:12px;font-weight:550;margin-top:1px}
-.onm-recent-body{color:var(--dsw-alias-label-secondary);font-size:11px;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
-.onm-diagnostic-status{display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--dsw-alias-label-secondary);font-size:12px}
+.onm-recent-body{color:var(--onm-color-label-secondary);font-size:11px;margin:2px 0 0;display:-webkit-box;-webkit-line-clamp:2;-webkit-box-orient:vertical;overflow:hidden;overflow-wrap:anywhere}
+.onm-vision-form{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:12px}
+.onm-vision-form label{display:grid;gap:5px}.onm-vision-form input,.onm-vision-form select{width:100%;min-width:0;box-sizing:border-box}
+.onm-vision-table{overflow-x:auto}.onm-vision-table table{border-collapse:collapse;width:100%;white-space:nowrap;font-size:12px}
+.onm-vision-table th,.onm-vision-table td{text-align:left;padding:8px;border-bottom:1px solid var(--onm-color-border-l1)}
+@media(max-width:600px){.onm-vision-form{grid-template-columns:1fr}}
+.onm-diagnostic-status{display:flex;gap:12px;flex-wrap:wrap;align-items:center;color:var(--onm-color-label-secondary);font-size:12px}
 .onm-diagnostic-nav{display:flex;gap:8px;flex-wrap:wrap}
-.onm-diagnostic-section{border:1px solid var(--dsw-alias-border-l1);border-radius:12px;overflow:hidden}
-.onm-disclosure{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:16px 18px;border:0;background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-primary);font:inherit;text-align:left;cursor:pointer}
-.onm-disclosure:focus-visible{outline:2px solid var(--dsw-alias-brand-primary);outline-offset:-3px}
+.onm-diagnostic-section{border:1px solid var(--onm-color-border-l1);border-radius:12px;overflow:hidden}
+.onm-disclosure{display:flex;justify-content:space-between;align-items:center;gap:12px;width:100%;padding:16px 18px;border:0;background:var(--onm-color-bg-layer-1);color:var(--onm-color-label-primary);font:inherit;text-align:left;cursor:pointer}
+.onm-disclosure:focus-visible{outline:2px solid var(--onm-color-brand-primary);outline-offset:-3px}
 .onm-diagnostic-section>div{padding:0 16px 16px}.onm-diagnostic-section .onm-card{border:0;padding:12px 0 0}
 .onm-form{display:flex;gap:8px;flex-wrap:wrap;align-items:flex-end}
-.onm-maintenance>summary{cursor:pointer;font-weight:600;padding:16px;border:1px solid var(--dsw-alias-border-l1);border-radius:12px}.onm-maintenance[open]>summary{margin-bottom:10px}.onm-executions .onm-result-history{max-height:260px;overflow:auto}.onm-modal .onm-field{flex:none}
+.onm-maintenance>summary{cursor:pointer;font-weight:600;padding:16px;border:1px solid var(--onm-color-border-l1);border-radius:12px}.onm-maintenance[open]>summary{margin-bottom:10px}.onm-modal .onm-field{flex:none}
 .onm-field{display:flex;flex-direction:column;gap:5px;min-width:0;flex:1 1 160px}
 .onm-field.grow{flex:1 1 240px}
-.onm-field > span{font-size:10.5px;color:var(--dsw-alias-label-secondary);letter-spacing:.03em}
+.onm-field > span{font-size:10.5px;color:var(--onm-color-label-secondary);letter-spacing:.03em}
 .onm-toolbar{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .onm-toolbar .onm-input{flex:1 1 240px}
-.onm-segmented{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--dsw-alias-border-l1);border-radius:9px;background:var(--dsw-alias-bg-layer-1)}
-.onm-seg{appearance:none;border:0;background:none;color:var(--dsw-alias-label-secondary);font:inherit;font-size:11.5px;padding:5px 10px;border-radius:7px;cursor:pointer}
-.onm-seg:hover{color:var(--dsw-alias-label-primary)}
-.onm-seg.active{background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-primary);font-weight:600}
-.onm-count{color:var(--dsw-alias-label-secondary);font-size:11px}
+.onm-segmented{display:inline-flex;gap:2px;padding:2px;border:1px solid var(--onm-color-border-l1);border-radius:9px;background:var(--onm-color-bg-layer-1)}
+.onm-seg{appearance:none;border:0;background:none;color:var(--onm-color-label-secondary);font:inherit;font-size:11.5px;padding:5px 10px;border-radius:7px;cursor:pointer}
+.onm-seg:hover{color:var(--onm-color-label-primary)}
+.onm-seg.active{background:var(--onm-color-bg-layer-2);color:var(--onm-color-label-primary);font-weight:600}
+.onm-count{color:var(--onm-color-label-secondary);font-size:11px}
 .onm-center{display:flex;justify-content:center;margin-top:4px}
 .onm-page-title{font-size:20px;font-weight:650;margin:4px 0 4px;letter-spacing:-0.01em}
-.onm-page-desc{margin:0;color:var(--dsw-alias-label-secondary);font-size:12px;max-width:760px}
+.onm-page-desc{margin:0;color:var(--onm-color-label-secondary);font-size:12px;max-width:760px}
 .onm-kv{display:grid;grid-template-columns:max-content minmax(0,1fr);gap:6px 16px;font-size:11.5px;margin:0}
-.onm-kv dt{color:var(--dsw-alias-label-secondary)}
+.onm-kv dt{color:var(--onm-color-label-secondary)}
 .onm-kv dd{margin:0;overflow-wrap:anywhere}
-.onm-empty{color:var(--dsw-alias-label-secondary);font-size:12px;padding:16px;text-align:center}
+.onm-empty{color:var(--onm-color-label-secondary);font-size:12px;padding:16px;text-align:center}
 .onm-details{padding:14px 18px}
-.onm-module{padding:14px 0;border-top:1px solid var(--dsw-alias-border-l1)}
+.onm-module{padding:14px 0;border-top:1px solid var(--onm-color-border-l1)}
 .onm-module:first-of-type{border-top:none;padding-top:4px}
 .onm-module-head{display:flex;align-items:flex-start;justify-content:space-between;gap:12px}
-.onm-module h3{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--dsw-alias-label-primary)}
-.onm-code{margin:8px 0 0;padding:10px;border:1px solid var(--dsw-alias-border-l1);border-radius:8px;background:var(--dsw-alias-bg-layer-2);color:var(--dsw-alias-label-secondary);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
-.onm-details summary{cursor:pointer;color:var(--dsw-alias-label-secondary);font-size:11.5px}
-.onm-details[open] summary{color:var(--dsw-alias-label-primary)}
+.onm-module h3{margin:0 0 4px;font-size:13px;font-weight:600;color:var(--onm-color-label-primary)}
+.onm-code{margin:8px 0 0;padding:10px;border:1px solid var(--onm-color-border-l1);border-radius:8px;background:var(--onm-color-bg-layer-2);color:var(--onm-color-label-secondary);font-family:ui-monospace,SFMono-Regular,Menlo,monospace;font-size:10.5px;line-height:1.5;white-space:pre-wrap;word-break:break-word;max-height:240px;overflow:auto}
+.onm-details summary{cursor:pointer;color:var(--onm-color-label-secondary);font-size:11.5px}
+.onm-details[open] summary{color:var(--onm-color-label-primary)}
 .onm-hstack{display:flex;gap:8px;flex-wrap:wrap;align-items:center}
 .onm-sr{position:absolute;width:1px;height:1px;padding:0;margin:-1px;overflow:hidden;clip:rect(0,0,0,0);white-space:nowrap;border:0}
-.onm-overlay{position:fixed;inset:0;z-index:80;background:rgba(0,0,0,.46);display:flex;align-items:center;justify-content:center;padding:24px}
-.onm-modal{width:min(580px,100%);max-height:min(86vh,760px);overflow:auto;background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l2);border-radius:16px;padding:20px 22px;box-shadow:0 30px 80px rgba(0,0,0,.4)}
-.onm-modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px}
+.onm-overlay{position:absolute;inset:0;z-index:80;background:#0004;display:flex;justify-content:flex-end}
+.onm-modal{display:flex;flex-direction:column;width:min(480px,100%);height:100%;overflow:hidden;background:var(--onm-color-bg-overlay);border:1px solid var(--onm-color-border-l2);padding:18px;box-shadow:-12px 0 44px #0002}
+.onm-modal-head{display:flex;justify-content:space-between;align-items:flex-start;gap:12px;border-bottom:1px solid var(--duty-line);padding-bottom:14px}
 .onm-modal-title{font-size:17px;font-weight:650;margin:2px 0 0}
-.onm-icon-btn{appearance:none;border:1px solid var(--dsw-alias-border-l1);background:var(--dsw-alias-bg-layer-1);color:var(--dsw-alias-label-secondary);width:28px;height:28px;border-radius:8px;font-size:16px;line-height:1;cursor:pointer;flex:none}
-.onm-icon-btn:hover{color:var(--dsw-alias-label-primary);border-color:var(--dsw-alias-border-l2)}
-.onm-modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--dsw-alias-border-l1)}
-.onm-toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);z-index:90;max-width:min(520px,90vw);padding:10px 16px;border-radius:10px;background:var(--dsw-alias-bg-overlay);border:1px solid var(--dsw-alias-border-l2);color:var(--dsw-alias-label-primary);font-size:12px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
-.onm-toast.fail{border-color:var(--dsw-alias-state-error-primary);color:var(--dsw-alias-state-error-primary)}
+.onm-icon-btn{appearance:none;border:1px solid var(--onm-color-border-l1);background:var(--onm-color-bg-layer-1);color:var(--onm-color-label-secondary);width:28px;height:28px;border-radius:8px;font-size:16px;line-height:1;cursor:pointer;flex:none}
+.onm-icon-btn:hover{color:var(--onm-color-label-primary);border-color:var(--onm-color-border-l2)}
+.onm-count-row{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.onm-count-input{flex:1 1 96px;min-width:88px}
+.onm-count-quick{display:flex;gap:6px;flex-wrap:wrap}
+.onm-count-chip{padding:5px 10px;border:1px solid var(--onm-color-border-l2);border-radius:8px;background:transparent;color:var(--onm-color-label-secondary);font:inherit;font-size:12px;cursor:pointer}
+.onm-count-chip:hover{border-color:var(--onm-color-brand-primary);color:var(--onm-color-brand-primary)}
+.onm-count-chip.on{border-color:var(--onm-color-brand-primary);background:var(--onm-color-brand-primary);color:var(--onm-on-accent)}
+.onm-modal-actions{display:flex;justify-content:flex-end;gap:8px;flex-wrap:wrap;margin-top:18px;padding-top:14px;border-top:1px solid var(--onm-color-border-l1)}
+.onm-toast{position:absolute;left:50%;bottom:20px;transform:translateX(-50%);z-index:75;pointer-events:none;width:max-content;overflow-wrap:anywhere;max-width:min(520px,90%);padding:10px 16px;border-radius:10px;background:var(--onm-color-bg-overlay);border:1px solid var(--onm-color-border-l2);color:var(--onm-color-label-primary);font-size:12px;box-shadow:0 12px 30px rgba(0,0,0,.25)}
+.onm-toast.fail{border-color:var(--onm-color-state-error-primary);color:var(--onm-color-state-error-primary)}
+.onm-root{container-type:inline-size}
+@container (max-width:680px){
+  .onm-page{padding:18px 14px 32px}
+  .onm-tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:4px}
+  .onm-grid.two{grid-template-columns:minmax(0,1fr)}
+  .onm-workbench{grid-template-columns:minmax(0,1fr) minmax(0,1fr)}
+  .onm-handover{position:static}
+  .onm-handover-list{max-height:min(36vh,300px)}
+  .onm-schedule,.onm-task-row{align-items:flex-start;flex-direction:column;gap:8px}
+  .onm-task-row .onm-row-actions,.onm-schedule .onm-row-actions{width:100%;justify-content:flex-start}
+  .onm-main :is(.onm-row-sub,.onm-kv dd,.onm-page-desc){overflow-wrap:anywhere}
+  .onm-reads-row{display:flex;flex-wrap:wrap}
+}
+@container (max-width:480px){.onm-workbench{grid-template-columns:minmax(0,1fr)}}
+.onm-duty{
+  --duty-paper:var(--onm-color-bg-base);
+  --duty-soft:light-dark(#f7f7f8,#2a2a2a);
+  --duty-line:var(--onm-color-border-l1);
+  --duty-accent:var(--onm-color-brand-primary);
+  --duty-tint:color-mix(in srgb,var(--duty-accent) 9%,var(--onm-color-bg-layer-1));
+  background:var(--duty-paper);overflow:hidden;font-variant-numeric:tabular-nums;
+}
+.onm-duty svg{flex:none}
+.onm-duty button{touch-action:manipulation}
+.onm-shell{--rail:164px;display:grid;grid-template-columns:var(--rail) minmax(0,1fr);grid-template-rows:auto minmax(0,1fr);height:100%;min-height:0}
+.onm-duty-mast{display:contents}
+.onm-side{grid-row:1/-1;display:flex;flex-direction:column;background:var(--onm-side);color:var(--onm-color-label-primary);border-right:1px solid var(--duty-line);overflow:auto;padding:0 10px 10px;gap:16px}
+.onm-side button{appearance:none;display:flex;align-items:center;gap:11px;min-height:40px;flex:none;padding:0 12px;text-align:left;border:none;border-radius:8px;background:none;color:inherit;font:inherit;cursor:pointer}
+.onm-side .onm-duty-brand{color:var(--onm-color-label-primary);line-height:1.18;padding:18px 5px 14px;font-size:16px;font-weight:700;gap:9px}
+.onm-duty-brand small{display:block;font-size:10px;margin-top:4px;font-weight:500;letter-spacing:.04em;color:var(--onm-color-label-secondary)}
+.onm-duty-seal{display:grid;place-items:center;border-radius:10px;background:#e06a50;color:#fff7eb;width:36px;height:36px;flex:none;box-shadow:inset 0 1px 0 #ffffff54}
+.onm-duty-nav{display:grid;gap:5px}
+.onm-duty-nav button{width:100%;white-space:nowrap}
+.onm-duty-nav svg{order:-1}
+.onm-duty-nav button:nth-child(5){margin-top:16px;position:relative}
+.onm-duty-nav button:nth-child(5)::before{content:"";position:absolute;top:-11px;left:6px;right:6px;border-top:1px solid var(--duty-line)}
+.onm-side button:hover{background:var(--onm-side-hover)}
+.onm-side .onm-duty-nav [aria-current]{background:var(--onm-side-active);font-weight:600}
+.onm-duty .onm-side button:focus-visible{outline-color:var(--duty-accent);outline-offset:-2px}
+.onm-side .onm-collapse{margin-top:auto;font-size:12px;color:var(--onm-color-label-secondary)}
+.onm-bar{display:flex;align-items:center;gap:16px;padding:12px 20px;background:var(--onm-color-bg-layer-1);border-bottom:1px solid var(--duty-line);min-width:0}
+.onm-bar h1{margin:0 auto 0 0;font-size:17px;letter-spacing:.02em;flex:none}
+.onm-target,.onm-service{display:flex;align-items:center;gap:7px;font-size:12px;color:var(--onm-color-label-secondary)}
+.onm-service{white-space:nowrap}
+.onm-target{min-width:0;padding:0 8px 0 10px;border:1px solid var(--duty-line);border-radius:8px;background:var(--duty-soft)}
+.onm-target span{white-space:nowrap}
+.onm-target select{min-width:0;max-width:240px;padding:7px 0;border:0;background:transparent;color:var(--onm-color-label-primary);font:inherit;font-weight:600;cursor:pointer;text-overflow:ellipsis}
+.onm-target option{background:var(--onm-color-bg-overlay)}
+.onm-bar .onm-refresh,.onm-bar .onm-appearance{width:32px;height:32px;padding:0;flex:none;border-color:transparent;background:transparent}
+.onm-appearance-wrap{position:relative;flex:none;margin-left:-8px}
+.onm-appearance-menu{position:absolute;right:0;top:calc(100% + 6px);width:168px;padding:5px;border:1px solid var(--duty-line);border-radius:12px;background:var(--onm-color-bg-overlay);box-shadow:0 5px 22px #0002;z-index:35}
+.onm-appearance-menu button{display:flex;gap:10px;align-items:center;border:0;border-radius:7px;padding:8px 10px;width:100%;cursor:pointer;font:inherit;background:none;color:inherit}
+.onm-appearance-menu button:hover,.onm-appearance-menu button:focus-visible{background:var(--onm-color-bg-layer-2)}
+.onm-appearance-menu button[aria-pressed=true] svg:last-child{margin-left:auto}
+.onm-appearance-menu strong{display:block;font-size:12px;font-weight:500;padding:6px 10px;color:var(--onm-color-label-secondary)}
+.onm-duty .onm-page{width:100%;max-width:none;min-height:0;min-width:0;margin:0;padding:18px;overflow:auto;overscroll-behavior:contain;container:onm-page / size}
+.onm-main{gap:14px}
+.onm-duty .onm-card{box-shadow:0 2px 4px #152b4e05}
+.onm-duty .onm-card-title{font-size:15px}
+.onm-duty .onm-card-desc,.onm-duty .onm-row-sub,.onm-duty .onm-btn.small,.onm-duty .onm-field>span,.onm-duty .onm-details summary{font-size:12px}
+.onm-duty :is(.onm-card-head,.onm-row-actions,.onm-hstack,.onm-records-title){max-width:100%;flex-wrap:wrap}
+.onm-duty :is(.onm-card-head,.onm-hstack,.onm-row-actions,.onm-records-title)>*{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.onm-duty :is(.onm-btn,.onm-select,.onm-input,.onm-badge){max-width:100%;white-space:normal;overflow-wrap:anywhere}
+.onm-duty .onm-badge{border:0;font-size:11.5px;font-weight:550;border-radius:6px;padding:3px 8px}
+.onm-badge:is(.ok,.bad,.warn,.info){background:color-mix(in srgb,currentColor 10%,var(--onm-color-bg-layer-1))}
+.onm-duty .onm-btn.danger{border-color:color-mix(in srgb,currentColor 22%,var(--duty-line))}
+.onm-duty .onm-btn.danger:hover:not(:disabled){background:color-mix(in srgb,currentColor 9%,var(--onm-color-bg-layer-1));border-color:currentColor}
+.onm-duty .onm-btn[aria-pressed=true]:not(.primary){background:var(--duty-tint);color:var(--duty-accent);border-color:color-mix(in srgb,var(--duty-accent) 30%,var(--duty-line));font-weight:600}
+@container (min-width:1101px){
+  .onm-shell.is-compact{--rail:64px}
+  .is-compact .onm-side button{font-size:0;gap:0;justify-content:center;padding-inline:0}
+  .is-compact .onm-side :is(.onm-duty-brand span:last-child,.onm-collapse span){display:none}
+}
+@container (max-width:1100px){
+  .onm-shell{--rail:64px}
+  .onm-side button{font-size:0;gap:0;justify-content:center;padding-inline:0}
+  .onm-side .onm-duty-brand{padding-inline:0}
+  .onm-side :is(.onm-duty-brand span:last-child,.onm-collapse){display:none}
+  .onm-duty .onm-page{padding:12px}
+}
+@container (max-width:799px){
+  .onm-shell{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto minmax(0,1fr)}
+  .onm-side{grid-row:1;padding:6px;display:block;border-width:0 0 1px}
+  .onm-side .onm-duty-brand,.onm-duty-nav button:nth-child(5)::before,.onm-bar h1{display:none}
+  .onm-duty-nav{grid-template-columns:repeat(6,minmax(0,1fr));gap:2px}
+  .onm-duty-nav button,.onm-duty-nav button:nth-child(5){margin:0;font-size:12px;gap:6px;min-height:36px;white-space:normal}
+  .onm-duty-nav [aria-current]{box-shadow:none}
+  .onm-bar{padding:8px 12px;gap:10px;justify-content:flex-end}
+  .onm-target{margin-right:auto}
+}
+@container (max-width:565px){
+  .onm-duty-nav button,.onm-duty-nav button:nth-child(5){flex-direction:column;gap:2px;font-size:11px;padding:5px 0}
+  .onm-target span,.onm-target svg{display:none}
+  .onm-duty .onm-page{padding:8px}
+}
+.onm-duty .onm-connection-badge{display:inline-flex;gap:5px;align-items:center}
+.onm-duty .onm-dot-online{background:#259453}
+.onm-duty .onm-dot-offline{background:#d65353}
+.onm-duty-workspace{display:grid;grid-template-columns:minmax(0,1fr) clamp(276px,29%,390px);gap:14px;align-items:start;width:100%}
+.onm-duty-track-column{min-width:0;width:100%;display:grid;gap:14px}
+.onm-duty .onm-card{border-color:var(--duty-line)}
+.onm-duty .onm-duty-tracks,.onm-duty .onm-duty-recent{padding:0;overflow:hidden}
+.onm-duty-section{min-height:52px;padding:10px 16px;display:flex;gap:10px;align-items:center;justify-content:space-between}
+.onm-duty-section .onm-card-title,.onm-duty-team-link,.onm-add{display:inline-flex;align-items:center;gap:6px}
+.onm-duty-section svg,.onm-search svg{color:var(--duty-accent)}
+.onm-duty-section .onm-count{font-size:12px}
+.onm-duty-track[data-selected=true]{background:var(--duty-soft);box-shadow:inset 3px 0 var(--duty-accent)}
+.onm-duty-track[data-selected=true] .onm-duty-avatar{background:var(--duty-accent);color:var(--onm-on-accent)}
+.onm-duty-track .onm-duty-person .onm-duty-link{font-size:14px;color:var(--onm-color-label-primary)}
+.onm-duty-person>div,.onm-duty-person button{min-width:0;max-width:100%;overflow-wrap:anywhere}
+.onm-duty-track .onm-duty-actions{gap:6px}
+.onm-duty-track .onm-duty-actions .onm-btn{font-size:11.5px;min-height:28px}
+.onm-duty-track .onm-duty-next strong{font-size:14px}
+.onm-duty-next small{margin-top:4px}
+.onm-duty-track{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr) minmax(0,1.25fr) minmax(0,.8fr);gap:12px;padding:16px;border-top:1px solid var(--duty-line)}
+.onm-duty-track>div{min-width:0;overflow-wrap:anywhere}
+.onm-duty-track-labels{background:var(--duty-soft);padding-block:8px;color:var(--onm-color-label-secondary);font-size:12px}
+.onm-duty-cell-label{position:absolute;width:1px;height:1px;clip-path:inset(50%);overflow:hidden;white-space:nowrap}
+.onm-duty-person{display:flex;align-items:center;gap:8px;min-width:0;overflow-wrap:anywhere;line-height:1.4}
+.onm-duty-person small,.onm-duty-next small,.onm-duty-queue-item small,.onm-duty-issue{display:block;color:var(--onm-color-label-secondary);font-size:11px}
+.onm-duty-avatar{display:grid;place-items:center;flex:none;width:32px;height:32px;border-radius:8px;background:var(--duty-soft);color:var(--duty-accent);font:600 17px/1 serif}
+.onm-duty-link,.onm-duty-icon{appearance:none;border:0;background:transparent;color:var(--duty-accent);padding:0;text-align:left;cursor:pointer;font:inherit;font-weight:650}
+.onm-duty-link:hover{text-decoration:underline;text-underline-offset:2px}
+.onm-duty-icon{padding:2px 4px;border-radius:4px}
+.onm-duty-icon:hover{background:var(--duty-soft)}
+.onm-duty :is(.onm-duty-link,.onm-duty-icon):disabled{opacity:.45;cursor:not-allowed}
+.onm-duty-actions{display:flex;align-items:center;gap:4px;flex-wrap:wrap;margin-top:6px}
+.onm-duty-actions .onm-btn{white-space:normal;padding:4px 6px;font-size:11px}
+.onm-duty-running{overflow-wrap:anywhere}
+.onm-duty-running .onm-row-sub{margin:1px 0}
+.onm-duty-queue{position:relative;display:grid;gap:4px;border:1px dashed var(--onm-color-border-l2);border-radius:8px;padding:5px;min-height:44px}
+.onm-duty-queue.is-off{border-color:var(--duty-line);border-style:solid;background:var(--duty-soft)}
+.onm-duty-queue.is-hover{border-color:var(--duty-accent);box-shadow:0 0 0 3px var(--duty-tint)}
+.onm-drop-hint{position:absolute;inset:0;border-radius:7px;background:var(--duty-tint);color:var(--duty-accent);display:grid;place-items:center;text-align:center;font-size:12px;pointer-events:none}
+.onm-queue-tools{display:flex;flex-wrap:wrap;justify-content:space-between;gap:4px;align-items:center;font-size:11.5px}
+.onm-queue-tools:empty{display:none}
+.onm-queue-tools .onm-add{justify-content:center;gap:2px;min-height:26px}
+.onm-queue-tools .onm-add:only-child{width:100%}
+.onm-queue-tools button+button{color:var(--onm-color-label-secondary);font-weight:500}
+.onm-duty-queue ol{padding:0;margin:0;list-style:none;display:grid;gap:4px}
+.onm-duty-queue-item{display:flex;align-items:flex-start;gap:3px;justify-content:space-between;background:var(--onm-color-bg-layer-1);border-radius:5px;padding:3px 4px;font-size:12px}
+.onm-duty-queue-item>span{min-width:0;overflow-wrap:anywhere}
+.onm-duty-queue-item .onm-duty-actions{flex-wrap:nowrap;margin:0}
+.onm-duty-queue>.onm-duty-link,.onm-duty-empty{font-size:11px}
+.onm-duty-empty{display:grid;place-items:center;color:var(--onm-color-label-secondary);text-align:center}
+.onm-duty-role{display:inline-block;border-radius:4px;background:#3d3d3d;color:#fff;padding:1px 4px;margin-left:4px;white-space:nowrap;font-size:10px;font-weight:700}
+.onm-duty-role.member{background:#e4e4e4;color:#414141}
+.onm-duty-result{display:grid;grid-template-columns:42px minmax(0,1fr) minmax(0,1fr) minmax(75px,auto);align-items:center;gap:10px;padding:12px 16px;border-top:1px solid var(--duty-line);overflow-wrap:anywhere;font-size:12px;margin:0}
+.onm-duty-result .onm-badge{justify-self:end}
+.onm-duty .onm-duty-bank{position:sticky;top:0;display:flex;flex-direction:column;max-height:max(410px,100cqh);padding:0 14px 10px}
+.onm-duty-bank .onm-duty-section{padding-inline:0}
+.onm-bank-context{display:flex;gap:10px;align-items:center;background:var(--duty-soft);border-radius:7px;padding:8px 10px;color:var(--onm-color-label-secondary);font-size:12px}
+.onm-bank-context strong{color:var(--duty-accent);overflow-wrap:anywhere}
+.onm-bank-context span{flex:none}
+.onm-search{position:relative;display:flex;align-items:center;margin-top:12px}
+.onm-search svg,.onm-search button{position:absolute;left:10px;color:var(--onm-color-label-tertiary)}
+.onm-search button{left:auto;right:6px;font-size:17px}
+.onm-search input{width:100%;padding-inline:32px}
+.onm-search input::-webkit-search-cancel-button{display:none}
+.onm-duty-filters{display:flex;gap:3px;flex-wrap:wrap;margin:9px 0}
+.onm-duty .onm-duty-filters button{padding:4px 5px;font-size:11.5px;border-color:transparent;background:var(--duty-soft);color:var(--onm-color-label-secondary)}
+.onm-duty-bank .onm-card-desc{font-size:11.5px;margin:0 0 8px}
+.onm-duty-task-list{display:grid;overflow:auto;min-height:80px;overscroll-behavior:contain;scroll-padding:5px;grid-auto-rows:max-content;border-top:1px solid var(--duty-line)}
+.onm-duty-task{display:grid;grid-template-columns:minmax(0,1fr) auto;align-items:center;border-bottom:1px solid var(--duty-line);min-width:0;min-height:42px}
+.onm-duty-task-main,.onm-duty-team-link{appearance:none;border:0;background:transparent;color:var(--onm-color-label-primary);font:inherit;cursor:pointer;padding:8px 4px;min-width:0}
+.onm-duty-task-main{align-self:stretch;display:flex;align-items:center;gap:8px;text-align:left;overflow-wrap:anywhere}
+.onm-duty-task-main[draggable=true]{cursor:grab}
+.onm-duty-task-main>span{color:var(--onm-color-label-tertiary)}
+.onm-duty-task-main strong{flex:1;min-width:0;font-size:13px;font-weight:550}
+.onm-duty-task-main small,.onm-duty-task[data-runnable=false] strong{color:var(--onm-color-label-secondary)}
+.onm-duty-team-link{background:var(--duty-tint);padding:4px 7px;border-radius:6px;color:var(--duty-accent);font-size:11.5px;gap:4px;font-weight:600}
+.onm-duty-task:hover{background:var(--duty-soft)}
+.onm-duty-team-link:hover{color:var(--onm-on-accent);background:var(--duty-accent)}
+.onm-duty .onm-duty-task button:focus-visible{outline-offset:-2px}
+.onm-duty .onm-duty-account-switcher{padding:0;border:none;background:none;box-shadow:none}
+.onm-duty-account-tabs{display:flex;gap:6px;overflow-x:auto;padding:4px}
+.onm-duty-account-tabs .onm-btn{flex:none;min-height:38px;text-align:left}
+.onm-duty-account-tabs small{display:block;opacity:.85}
+.onm-duty-account-overview{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,210px),1fr));gap:12px;margin-top:8px}
+.onm-duty-account-detail{width:100%;min-width:0}
+.onm-duty-meters{display:grid;gap:5px;width:100%}
+.onm-duty-meter{display:grid;grid-template-columns:auto minmax(0,1fr) auto;gap:7px;align-items:center;font-size:11px}
+.onm-duty-meter progress{width:100%;min-width:0;height:9px;accent-color:var(--duty-accent)}
+.onm-paz-strip{display:grid;align-items:center;gap:18px;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr) auto}
+.onm-paz-strip .onm-duty-meter{font-size:12px}
+.onm-paz-strip .onm-btn{color:var(--duty-accent)}
+.onm-paz-strip .onm-duty-meter strong{min-width:34px;text-align:right}
+.onm-duty .onm-duty-account-tabs{scrollbar-width:thin}
+.onm-duty-meter strong{grid-column:3}
+.onm-duty-dialog{width:min(470px,calc(100% - 26px));max-height:calc(100% - 26px);border:1px solid var(--duty-line);border-radius:14px;padding:16px;background:var(--onm-color-bg-overlay);color:var(--onm-color-label-primary)}
+.onm-duty-dialog::backdrop{background:#171717a6}
+.onm-duty-dialog .onm-duty-section{min-height:0;padding:0;margin-bottom:12px}
+.onm-duty-team-fields{display:grid;grid-template-columns:minmax(0,1fr) auto minmax(0,1fr);align-items:end;gap:8px;margin:12px 0}
+.onm-duty-team-field{min-width:0;display:grid;gap:5px}
+.onm-duty-team-field .onm-duty-role{justify-self:start;margin:0;padding:3px 6px}
+.onm-duty-preset-toggle{display:flex;align-items:center;gap:8px;margin:10px 0}
+.onm-duty-team-preview{background:var(--duty-soft);border-left:3px solid #888;padding:8px 10px;margin:12px 0;border-radius:0 5px 5px 0}
+.onm-duty-dialog-actions{justify-content:flex-end}
+@container onm-page (max-width:790px){
+  .onm-duty-workspace{grid-template-columns:minmax(0,1fr)}
+  .onm-duty-track-column{display:contents}
+  .onm-duty-recent{grid-row:4}
+  .onm-paz-strip{grid-row:2}
+  .onm-duty .onm-duty-bank{position:static;grid-row:3;max-height:none}
+  .onm-duty-task-list{grid-template-columns:repeat(2,minmax(0,1fr));max-height:280px}
+  .onm-duty-task-list{column-gap:16px}
+}
+@container onm-page (max-width:560px){
+  .onm-paz-strip{grid-template-columns:minmax(0,1fr) auto;gap:8px}
+  .onm-paz-strip .onm-duty-meters{grid-row:2;grid-column:1/-1}
+  .onm-duty-result{grid-template-columns:auto minmax(0,1fr) auto;gap:2px 8px;padding:10px 12px}
+  .onm-duty-result span:nth-child(3){grid-column:2}
+  .onm-duty-result .onm-badge{grid-column:3;grid-row:1/3;max-width:100px}
+  .onm-duty-track{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:10px}
+  .onm-duty-track-labels{display:none}
+  .onm-duty-cell-label{position:static;display:block;width:auto;height:auto;clip-path:none;color:var(--onm-color-label-secondary);font-size:10px;margin-bottom:3px}
+  .onm-duty-task-list{grid-template-columns:minmax(0,1fr)}
+  .onm-duty .onm-duty-account-tabs{flex-wrap:wrap}
+  .onm-duty-account-tabs .onm-btn{flex:1 1 auto}
+  .onm-duty-account-tabs small{display:none}
+  .onm-duty .onm-card:not(.onm-plans,.onm-duty-tracks,.onm-duty-recent,.onm-duty-account-switcher){padding:12px}
+  .onm-duty .onm-guard-actions{justify-content:flex-start}
+  .onm-duty .onm-guard-actions .onm-btn{min-height:34px}
+  .onm-duty .onm-records-head{gap:10px}
+  .onm-duty .onm-records-switch{gap:3px}
+  .onm-duty .onm-records-switch button{padding:5px 7px}
+  .onm-duty .onm-records-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .onm-duty-task-main,.onm-duty-team-link,.onm-duty-icon,.onm-duty-track .onm-btn{min-height:40px}
+  .onm-duty-icon{min-width:32px}
+  .onm-vision-form{grid-template-columns:minmax(0,1fr)}
+  .onm-duty-team-fields{grid-template-columns:minmax(0,1fr)}
+  .onm-duty-team-fields>button{justify-self:start}
+}
+.onm-duty .onm-modal-body>.onm-modal-fields>.onm-details{padding:12px 0;border-top:1px solid var(--duty-line)}
+.onm-modal .onm-field>span{font-size:12px}
+.onm-modal .onm-form .onm-field{gap:6px}
+.onm-duty .onm-modal .onm-form{gap:14px}
+.onm-duty .onm-task-footer{padding-top:14px}
+.onm-duty .onm-task-footer p{font-size:13px;font-weight:550;margin-bottom:10px}
+.onm-task-footer .primary{min-width:110px}
+.onm-modal-body{flex:1 1 auto;min-width:0;min-height:0;overflow-y:auto;overscroll-behavior-y:contain;padding:4px 3px}
+.onm-modal-fields{min-width:0;border:0;margin:0;padding:0}
+.onm-modal-head,.onm-task-footer{flex:none}
+.onm-task-footer{border-top:1px solid var(--duty-line);padding-top:8px}
+.onm-task-footer .onm-hstack{justify-content:flex-end}
+.onm-task-footer p{margin:0 0 6px;overflow-wrap:anywhere}
+.onm-field-error{color:var(--onm-color-state-error-primary);overflow-wrap:anywhere}
+.onm-empty>.onm-btn{display:block;margin:8px auto 0}
+.onm-duty .onm-notice details{overflow-wrap:anywhere}
+@keyframes onm-in{from{opacity:0;transform:translateY(4px)}}
+@keyframes onm-slide{from{transform:translateX(100%)}}
+@keyframes onm-fade{from{opacity:0}}
+@keyframes onm-spin{to{transform:rotate(360deg)}}
+@media(prefers-reduced-motion:no-preference){
+  .onm-shell{transition:grid-template-columns .21s ease}
+  .onm-side button,.onm-duty-queue,.onm-duty-track,.onm-duty-task,.onm-duty-avatar,.onm-record{transition:background-color .16s ease,box-shadow .16s ease,border-color .16s ease}
+  .onm-duty button:active:not(:disabled){transform:translateY(1px)}
+  .onm-main,.onm-appearance-menu,.onm-duty-dialog[open],.onm-duty-queue-item,.onm-duty details[open]>:not(summary),.onm-records-grid{animation:onm-in .18s ease-out}
+  .onm-overlay,.onm-toast,.onm-drop-hint{animation:onm-fade .15s ease-out}
+  .onm-modal{animation:onm-slide .22s cubic-bezier(.18,.75,.28,1)}
+  .onm-refresh:disabled svg{animation:onm-spin 1s linear infinite}
+}
+@media(prefers-reduced-motion:reduce){.onm-duty *{transition:none!important;animation:none!important}}
+
 `
 
     class ErrorBoundary extends React.Component {
@@ -4341,6 +5140,485 @@ window.__ModuleLoader__.load({
       }
     }
 
+    function dutyTeamTask(task) {
+      const choices = task?.options?.team?.choices || []
+      return ['leader', 'member'].every(role => choices.some(([value]) => value === role))
+    }
+
+    function dutyTakeover(c, serial) {
+      return (c.data.guard?.accounts || []).some(item => item.serial === serial && item.takeover)
+    }
+
+    const resourceLabels = {
+      health: 'data.health', catalog: 'data.catalog', running: 'data.running', devices: 'data.devices',
+      schedules: 'data.schedules', executions: 'data.executions', recent: 'duty.history',
+      queue: 'queue.title', guard: 'guard.title', scheduler: 'tab.plans',
+    }
+
+    const icons = {
+      light: 'M16 12a4 4 0 1 1-8 0 4 4 0 0 1 8 0M12 2v2m0 16v2M2 12h2m16 0h2M5 5l1.5 1.5m11 11L19 19M5 19l1.5-1.5m11-11L19 5',
+      dark: 'M20.8 14.2a9 9 0 0 1-11-11 9 9 0 1 0 11 11Z',
+      check: 'M5 12l5 5L20 7',
+      overview: 'M3 4h7v7H3z M14 4h7v4h-7z M3 15h7v5H3z M14 12h7v8h-7z',
+      records: 'M16 8a4 4 0 1 1-8 0 4 4 0 0 1 8 0 M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1',
+      plans: 'M5 5h14q2 0 2 2v12q0 2-2 2H5q-2 0-2-2V7q0-2 2-2 M7 3v4m10-4v4M3 10h18M8 15l3 3 5-5',
+      history: 'M3 11a9 9 0 1 1 2 7M3 5v6h6m3-4v6l3 2',
+      devices: 'M5 4h14q2 0 2 2v10H3V6q0-2 2-2M12 16v4m-5 0h10',
+      diagnostics: 'M2 12h5l3-8 4 16 3-8h5',
+      refresh: 'M20 11a8 8 0 1 0-2 6M20 5v6h-6',
+      sidebar: 'M3 4h18v16H3z M9 4v16',
+      search: 'M17 10a7 7 0 1 1-14 0 7 7 0 0 1 14 0m-2 5 6 6',
+      bank: 'M9 6h12M9 12h12M9 18h12M3 6h1M3 12h1M3 18h1',
+      plus: 'M5 12h14M12 5v14',
+      team: 'M13 8a3 3 0 1 1-6 0 3 3 0 0 1 6 0 M3 20a7 6 0 0 1 14 0M16 5a3 3 0 0 1 0 6m2 3q4 1 4 6',
+    }
+
+    function Icon({ name, size = 17 }) {
+      return h('svg', { width: size, height: size, viewBox: '0 0 24 24', fill: 'none', stroke: 'currentColor',
+        strokeWidth: 1.8, strokeLinecap: 'round', strokeLinejoin: 'round', 'aria-hidden': true },
+        h('path', { d: icons[name] }))
+    }
+
+    const themes = ['system', 'light', 'dark']
+    function savedTheme() {
+      try {
+        const value = localStorage.getItem('onmyoji.theme')
+        if (themes.includes(value)) return value
+      } catch { /* storage is optional */ }
+      return 'system'
+    }
+
+    function Appearance({ t, theme, onChange }) {
+      const [open, setOpen] = useState(false)
+      const trigger = useRef(null)
+      const menu = useRef(null)
+      useEffect(() => {
+        if (!open) return
+        const dismiss = event => {
+          if (!menu.current?.contains(event.target)) setOpen(false)
+        }
+        document.addEventListener('pointerdown', dismiss)
+        return () => document.removeEventListener('pointerdown', dismiss)
+      }, [open])
+      const close = () => { setOpen(false); trigger.current?.focus() }
+      const label = t('theme.title') + ' · ' + t('theme.' + theme)
+      return h('div', { className: 'onm-appearance-wrap', ref: menu,
+        onBlur: event => { if (!event.currentTarget.contains(event.relatedTarget)) setOpen(false) },
+        onKeyDown: event => { if (open && event.key === 'Escape') { event.preventDefault(); close() } } },
+        h('button', { ref: trigger, type: 'button', className: 'onm-btn small onm-appearance',
+          'aria-label': label, title: label, 'aria-expanded': open, onClick: () => setOpen(!open) },
+          h(Icon, { name: theme === 'system' ? 'devices' : theme, size: 18 })),
+        open ? h('div', { className: 'onm-appearance-menu', role: 'group', 'aria-label': t('theme.title') },
+          h('strong', null, t('theme.title')),
+          themes.map(value => h('button', { type: 'button', key: value, 'aria-pressed': theme === value,
+            onClick: () => { onChange(value); close() } },
+            h(Icon, { name: value === 'system' ? 'devices' : value }), t('theme.' + value),
+            theme === value ? h(Icon, { name: 'check', size: 15 }) : null))) : null)
+    }
+
+    function DutyHeader({ t, c, tab, onTab, compact, onCompact, theme, onTheme }) {
+      const tabs = [['overview', 'duty.work'], ['records', 'tab.records'], ['plans', 'tab.plans'],
+        ['history', 'duty.history'], ['devices', 'tab.devices'], ['diagnostics', 'tab.diagnostics']]
+      const devices = c.data?.devices || []
+      const refreshing = c.loading || c.isBusy('refresh')
+      const toggle = t(compact ? 'duty.expand' : 'duty.collapse')
+      return h('header', { className: 'onm-duty-mast' },
+        h('aside', { className: 'onm-side' },
+          h('button', { type: 'button', className: 'onm-duty-brand', title: 'Onmyoji', onClick: () => onTab('overview') },
+            h('span', { className: 'onm-duty-seal' }, h(PanelIcon, { size: 26, active: true })),
+            h('span', null, 'Onmyoji', h('small', null, t('duty.console')))),
+          h('nav', { className: 'onm-duty-nav', 'aria-label': t('app.title') }, tabs.map(([id, key]) =>
+            h('button', { key: id, type: 'button', title: t(key), 'aria-label': t(key), onClick: () => onTab(id),
+              'aria-current': tab === id ? 'page' : undefined }, t(key), h(Icon, { name: id, size: 18 })))),
+          h('button', { type: 'button', className: 'onm-collapse', onClick: onCompact, title: toggle,
+            'aria-label': toggle, 'aria-expanded': !compact }, h(Icon, { name: 'sidebar' }), h('span', null, toggle))),
+        h('div', { className: 'onm-bar' },
+          h('h1', null, t(tabs.find(([id]) => id === tab)[1])),
+          devices.length ? h('label', { className: 'onm-target' },
+            h(Icon, { name: 'records', size: 16 }), h('span', null, t('account.current')),
+            h('select', { value: c.data.device, 'aria-label': t('account.switchDevice'),
+              onChange: event => c.selectDevice(event.target.value) },
+              devices.map(device => h('option', { key: device.serial, value: device.serial },
+                accountLabel(device) + (device.enabled === false ? ' · ' + t('task.disabled') :
+                  !device.online ? ' · ' + t('common.offline') : ''))))) : null,
+          h('span', { className: 'onm-service', role: 'status' },
+            h(Dot, { online: c.loading ? undefined : !c.offline }), t(c.loading ? 'common.loading' : c.offline ? 'status.off' : 'status.on')),
+          h('button', { type: 'button', className: 'onm-btn small onm-refresh', onClick: c.refresh,
+            'aria-label': t('actions.refresh'), title: t('actions.refresh'), disabled: refreshing },
+            h(Icon, { name: 'refresh' })),
+          h(Appearance, { t, theme, onChange: onTheme })))
+
+    }
+
+    function DutyPerson({ device, open }) {
+      const instance = instanceLabel(device)
+      const name = device.observed_character || instance
+      return h('div', { className: 'onm-duty-person' },
+        h('span', { className: 'onm-duty-avatar', 'aria-hidden': true }, Array.from(name)[0] || '京'),
+        h('div', null,
+          open ? h('button', { type: 'button', className: 'onm-duty-link', onClick: open }, name) : h('strong', null, name),
+          instance !== name ? h('small', null, instance) : null))
+    }
+
+    function ExecutionPlaybackButton({ t, c, job }) {
+      const playbackState = job.state || (job.stopping ? 'stopping' : job.paused_at != null ? 'paused' : 'running')
+      if (!c.data.health?.features?.execution_playback || !['preparing', 'running', 'paused'].includes(playbackState)) return null
+      const resume = playbackState === 'paused'
+      const label = job.request?.team_group
+        ? (resume ? 'duty.resumeTeam' : 'duty.pauseTeam')
+        : (resume ? 'actions.resumeTask' : 'actions.pauseTask')
+      return h('button', { type: 'button', className: 'onm-btn small',
+        disabled: playbackState === 'preparing' || c.offline || c.isBusy('pause:' + job.device) || c.isBusy('stop:' + job.device),
+        onClick: () => c.pauseDevice(job.device, job.id, resume) }, t(label))
+    }
+
+    function DutyExecutionActions({ t, c, job }) {
+      if (!canControlExecution(job.id)) return null
+      const role = job.request?.team_group ? job.request?.options?.team : ''
+      return h('div', { className: 'onm-duty-actions' },
+        h(ExecutionPlaybackButton, { t, c, job }),
+        h('button', { type: 'button', className: 'onm-btn small danger', disabled: c.offline || job.state === 'stopping' || c.isBusy('stop:' + job.device),
+          onClick: () => c.stopDevice(job.device, job.id) }, t(role ? 'duty.stopTeam' : 'actions.stopTask')))
+    }
+
+    function DutyQueue({ t, c, serial, items, drag, onDrop, onAdd }) {
+      const states = (c.data.queue?.items || []).filter(row => row.device === serial)
+      const issue = [...states].reverse().find(item => item.state === 'interrupted' || (item.state === 'failed' && !item.execution_id))
+      const paused = c.data.queue?.paused.includes(serial)
+      const busy = c.isBusy('queue:' + serial) || c.isBusy('run:' + serial) || c.offline || Boolean(c.data.resourceErrors.queue)
+      const draggable = drag.enabled && !busy
+      return h('div', {
+        className: 'onm-duty-queue' + (drag.hover ? ' is-hover' : '') + (drag.blocked ? ' is-off' : ''),
+        'data-duty-queue': serial,
+        onDragOver: (event) => {
+          if (!draggable || !drag.id) return
+          event.preventDefault()
+          event.dataTransfer.dropEffect = 'copy'
+          drag.setHovered(serial)
+        },
+        onDragLeave: (event) => {
+          if (!event.relatedTarget || !event.currentTarget.contains(event.relatedTarget)) drag.setHovered('')
+        },
+        onDrop: (event) => {
+          if (!draggable || !drag.id) return
+          event.preventDefault()
+          onDrop(drag.id, serial)
+        },
+      },
+      drag.hover && draggable ? h('strong', { className: 'onm-drop-hint' },
+        tf(t, 'queue.dropHint', { name: drag.account })) : null,
+      items.length ? h('ol', null, items.map((row, index) => {
+        const name = taskName(c.data, row.request.task_id, t)
+        const role = row.team_group && row.request.options?.team
+        return h('li', { key: row.id, className: 'onm-duty-queue-item' },
+          h('span', null, name, row.request.count ? ' × ' + row.request.count : '', role ? h('span', { className: 'onm-duty-role ' + role }, t('duty.' + role)) : null,
+            row.state === 'dispatching' ? h('small', null, t('queue.dispatching')) :
+              role && index === 0 ? h('small', null, t('duty.teamHead')) : null,
+            row.message ? h('small', null, row.message) : null),
+          row.state === 'queued' ? h('div', { className: 'onm-duty-actions' },
+            index > 0 && !row.team_group && !items[index - 1].team_group && items[index - 1].state === 'queued'
+              ? h('button', { type: 'button', className: 'onm-duty-icon', disabled: busy,
+                'aria-label': name + ' · ' + t('queue.moveUp'), onClick: () => c.changeQueue(serial, 'move_up', row.id, items[index - 1].id) }, '↑') : null,
+            h('button', { type: 'button', className: 'onm-duty-icon', disabled: busy,
+              'aria-label': name + ' · ' + t(role ? 'duty.cancelTeam' : 'queue.cancel'),
+              title: t(role ? 'duty.cancelTeam' : 'queue.cancel'), onClick: () => c.changeQueue(serial, 'cancel', row.id) }, '×')) : null)
+      })) : null,
+      paused ? h('small', { className: 'onm-duty-issue' }, t('queue.paused')) : null,
+      drag.blocked && !items.length ? h('span', { className: 'onm-duty-empty' }, t('duty.dropBlocked')) : null,
+      !drag.blocked && c.data.health?.features?.manual_queue && (!c.data.queue || c.data.resourceErrors.queue)
+        ? h('span', { className: 'onm-duty-issue' }, t('queue.unavailable')) : null,
+      h('div', { className: 'onm-queue-tools' },
+        !drag.blocked ? h('button', { type: 'button', className: 'onm-duty-link onm-add',
+          'aria-label': tf(t, 'duty.addFor', { name: drag.account }), onClick: () => onAdd(serial) },
+          h(Icon, { name: 'plus', size: 14 }), t('duty.findTask')) : null,
+        (items.length > 0 || paused) && c.data.health?.features?.manual_queue
+          ? h('button', { type: 'button', className: 'onm-duty-link', disabled: busy, onClick: () => c.changeQueue(serial, paused ? 'resume' : 'pause') },
+            t(paused ? 'queue.resume' : 'queue.pause')) : null),
+      issue ? h('small', { className: 'onm-duty-issue' }, issue.message || t(issue.state === 'interrupted' ? 'queue.interrupted' : 'execution.failed')) : null)
+    }
+
+    function DutyWorkspace({ t, c, draft, onDraft, onOpenTask, onTeam, onAccount, onPlans, onTab }) {
+      const [dragging, setDragging] = useState('')
+      const [hovered, setHovered] = useState('')
+      const searchRef = useRef(null)
+      const runs = executionRows(c)
+      const devices = c.data.devices.filter(device => device.enabled !== false)
+      const { search, filter } = draft
+      const target = currentDevice(c.data)
+      const focusBank = serial => {
+        if (serial && serial !== c.data.device) c.selectDevice(serial)
+        searchRef.current?.closest('.onm-duty-bank')?.scrollIntoView({ block: 'nearest' })
+        searchRef.current?.focus({ preventScroll: true })
+        searchRef.current?.select()
+      }
+      const list = handoverTasks(c.data, search, t).filter(task =>
+        filter === 'all' || (filter === 'ready' ? isRunnable(task) :
+          filter === 'dailyDungeons' ? DAILY_DUNGEON_IDS.has(task.id) : task.cycle === filter))
+      if (filter === 'dailyDungeons') {
+        const rank = task => task.id === 'orochi' ? 0 : task.id === 'awaken' ? 1 : 2
+        list.sort((left, right) => rank(left) - rank(right))
+      }
+      const queueAvailable = !c.offline && c.data.health?.features?.manual_queue && c.data.queue && !c.data.resourceErrors.queue && !c.data.resourceErrors.running
+      const clearDrag = () => { setDragging(''); setHovered('') }
+      const drop = (id, serial) => {
+        clearDrag()
+        const task = taskById(c.data, id)
+        if (!task) return
+        const reason = taskRunReason(c, task, t, serial, true)
+        if (reason) { c.notify(reason, 'fail'); return }
+        c.queueToAccount(serial, task.id, task.count?.supported ? task.count.value ?? task.count.default : undefined, taskDefaults(task))
+      }
+      const latest = runs.filter(job => !isActiveExecution(job)).slice(0, 3)
+      return h('div', { className: 'onm-duty-workspace' },
+        h('div', { className: 'onm-duty-track-column' },
+          h('section', { className: 'onm-card onm-duty-tracks', 'aria-label': t('duty.tracks') },
+            h('div', { className: 'onm-duty-section' },
+              h('h2', { className: 'onm-card-title' }, h(Icon, { name: 'overview' }), t('duty.tracks')),
+              h('span', { className: 'onm-count' }, c.offline || c.data.resourceErrors.devices ? '—' :
+                tf(t, 'duty.onlineCount', { online: devices.filter(device => device.online).length, total: devices.length }))),
+            h('div', { className: 'onm-duty-track onm-duty-track-labels', 'aria-hidden': true },
+              ['duty.accountDevice', 'duty.running', 'queue.title', 'duty.next'].map(key => h('span', { key }, t(key)))),
+            devices.length ? devices.map(device => {
+              const serial = device.serial
+              const job = runs.find(item => item.device === serial && isActiveExecution(item))
+              const items = (c.data.queue?.items || []).filter(row => row.device === serial && ['queued','dispatching'].includes(row.state))
+              const next = c.data.schedules.filter(item => item.enabled && !item.managed_by && item.next_run && scheduleTarget(c.data, item) === serial)
+                .sort((left, right) => left.next_run - right.next_run)[0]
+              const blocked = !device.online || dutyTakeover(c, serial)
+              const role = job?.request?.team_group && job.request.options?.team
+              const trackState = c.offline ? 'status.off' : c.data.resourceErrors.running ? 'execution.statusUnavailable' : !device.online ? 'status.deviceOff' : dutyTakeover(c, serial) ? 'duty.takeover' :
+                job ? 'execution.' + job.state : items[0]?.team_group ? 'duty.waitingTeam' : 'account.idle'
+              return h('article', { className: 'onm-duty-track', key: serial, 'data-selected': serial === c.data.device, 'aria-label': accountLabel(device) },
+                h('div', null, h(DutyPerson, { device, open: () => onAccount(serial) }),
+                  h('div', { className: 'onm-duty-actions' },
+                    h(Badge, { tone: !device.online || c.offline ? 'bad' : blocked || job?.state === 'paused' ? 'warn' : job ? 'ok' : '', online: c.offline ? undefined : Boolean(device.online) }, t(trackState)),
+                    !device.online && !c.offline ? h('button', { type: 'button', className: 'onm-duty-link', onClick: () => onTab('devices') }, t('duty.openDevices')) : null)),
+                h('div', null, h('span', { className: 'onm-duty-cell-label' }, t('duty.running')),
+                  !job ? h('span', { className: 'onm-row-sub' }, t(c.offline || c.data.resourceErrors.running ? 'execution.statusUnavailable' : 'duty.noRun')) :
+                    h('div', { className: 'onm-duty-running' },
+                      h('strong', null, taskName(c.data, job.task_id, t)),
+                      role ? h('span', { className: 'onm-duty-role ' + role }, t('duty.' + role)) : null,
+                      trackState !== 'execution.' + job.state ? h('p', { className: 'onm-row-sub' }, t('execution.' + job.state)) : null,
+                      h(DutyExecutionActions, { t, c, job }))),
+                h('div', null, h('span', { className: 'onm-duty-cell-label' }, t('queue.title')),
+                  h(DutyQueue, { t, c, serial, items, onDrop: drop, onAdd: focusBank, drag: {
+                    id: dragging, account: accountLabel(device), enabled: queueAvailable && !blocked, blocked: blocked || c.offline,
+                    hover: hovered === serial, setHovered,
+                  } })),
+                h('div', null, h('span', { className: 'onm-duty-cell-label' }, t('duty.next')),
+                  next && !c.data.resourceErrors.schedules ? h('button', { type: 'button', className: 'onm-duty-link onm-duty-next', onClick: () => onPlans(serial) },
+                    h('strong', null, next.next_run_str || fmtTime(next.next_run)),
+                    h('small', null, taskName(c.data, next.task_id, t))) : h('span', { className: 'onm-row-sub' }, t(c.data.resourceErrors.schedules ? 'data.schedulesUnavailable' : 'account.noNext'))))
+            }) : h(ResourceEmpty, { t, c, resource: 'devices', label: 'tab.devices' }, t('duty.noDevices'),
+              h('button', { type: 'button', className: 'onm-btn small', onClick: () => onTab(c.offline ? 'diagnostics' : 'devices') }, t(c.offline ? 'tab.diagnostics' : 'tab.devices')))),
+          target && !c.offline && target.enabled !== false ? h('section', { className: 'onm-card onm-paz-strip' },
+            h('div', null, h('h2', { className: 'onm-card-title' }, t('records.progress')),
+              h('div', { className: 'onm-row-sub' }, accountLabel(target))),
+            h(DutyAccountProgress, { key: target.serial, t, serial: target.serial, refreshToken: c.data.refreshedAt }),
+            h('button', { type: 'button', className: 'onm-btn small', onClick: () => onAccount(target.serial) }, t('duty.paz') + ' →')) : null,
+          h('section', { className: 'onm-card onm-duty-recent' },
+            h('div', { className: 'onm-duty-section' }, h('h2', { className: 'onm-card-title' }, h(Icon, { name: 'history' }), t('duty.history')),
+              h('button', { type: 'button', className: 'onm-duty-link', onClick: () => onTab('history') }, t('duty.allHistory') + ' →')),
+            latest.length ? latest.map(job => {
+              const device = c.data.devices.find(item => item.serial === job.device)
+              const result = jobResult(job)
+              return h('div', { key: job.id, className: 'onm-duty-result' },
+                h('span', { className: 'onm-row-sub' }, fmtTime(job.created_at, true)),
+                h('strong', null, taskName(c.data, job.task_id, t)),
+                h('span', { className: 'onm-row-sub' }, device ? accountLabel(device) : job.device),
+                h(Badge, { tone: resultTone(result) }, resultLabel(job, result, t)))
+            }) : h(ResourceEmpty, { t, c, resource: 'executions', label: 'duty.history' }, t('duty.noHistory')))),
+        h('section', { className: 'onm-card onm-duty-bank', 'aria-label': t('duty.bank') },
+          h('div', { className: 'onm-duty-section' },
+            h('h2', { className: 'onm-card-title' }, h(Icon, { name: 'bank' }), t('duty.bank')),
+            h('span', { className: 'onm-count', role: 'status' }, tf(t, 'duty.matches', { count: list.length }))),
+          h('div', { className: 'onm-bank-context' },
+            h('span', null, t('duty.target')), h('strong', null, target ? accountLabel(target) : t('common.notSelected'))),
+          h('div', { className: 'onm-search' }, h(Icon, { name: 'search' }),
+            h('input', { className: 'onm-input', type: 'search', ref: searchRef,
+              value: search, placeholder: t('tasks.search'), 'aria-label': t('tasks.search'),
+              onChange: event => onDraft({ search: event.target.value }),
+              onKeyDown: event => {
+                if (event.nativeEvent?.isComposing) return
+                if (event.key === 'Escape' && search) { event.preventDefault(); onDraft({ search: '' }) }
+                if (event.key === 'Enter' && list.length === 1) { event.preventDefault(); onOpenTask(list[0].id, null, target?.serial) }
+                if (event.key === 'ArrowDown' && list.length) {
+                  event.preventDefault()
+                  event.currentTarget.closest('.onm-duty-bank').querySelector('.onm-duty-task-main')?.focus()
+                }
+              } }),
+            search ? h('button', { type: 'button', className: 'onm-duty-icon', 'aria-label': t('duty.clear'),
+              onClick: () => { onDraft({ search: '' }); searchRef.current?.focus() } }, '×') : null),
+          h('div', { className: 'onm-duty-filters', role: 'group', 'aria-label': t('tasks.title') },
+            ['all', 'dailyDungeons', 'daily', 'weekly', 'event', 'ready'].map(value =>
+              h('button', { key: value, type: 'button', className: 'onm-btn small', 'aria-pressed': filter === value,
+                onClick: () => onDraft({ filter: value }) }, t('tasks.' + value)))),
+          queueAvailable ? h('p', { className: 'onm-card-desc' }, t('duty.bankHint')) : null,
+          h('div', { className: 'onm-duty-task-list', key: search + ':' + filter }, list.length ? list.map(task => {
+            const label = taskDisplayName(task, t)
+            const runnable = isRunnable(task)
+            const draggable = Boolean(queueAvailable && runnable)
+            const team = dutyTeamTask(task) && runnable
+            return h('div', { className: 'onm-duty-task', key: task.id, 'data-runnable': runnable },
+              h('button', { type: 'button', className: 'onm-duty-task-main', draggable,
+                title: runnable ? label : taskState(t, task).label,
+                onClick: () => onOpenTask(task.id, null, target?.serial),
+                onDragStart: draggable ? event => {
+                  event.dataTransfer.setData('text/plain', task.id)
+                  event.dataTransfer.effectAllowed = 'copy'
+                  setDragging(task.id)
+                } : undefined, onDragEnd: clearDrag },
+              h('span', { 'aria-hidden': true }, draggable ? '⠿' : '·'), h('strong', null, label),
+              !team ? h('small', null, runnable ? cycleLabel(t, task.cycle) : taskState(t, task).label) : null),
+              team ? h('button', { type: 'button', className: 'onm-duty-team-link', onClick: () => onTeam(task.id),
+                'aria-label': label + ' · ' + t('duty.team') }, h(Icon, { name: 'team', size: 14 }), t('duty.team')) : null)
+          }) : h(ResourceEmpty, { t, c, resource: 'catalog', label: 'data.catalog' },
+            c.data.catalog.length ? t('tasks.noMatch') : t('tasks.catalogEmpty'),
+            c.data.catalog.length > 0 && (search || filter !== 'all') ? h('button', { type: 'button', className: 'onm-btn small',
+              onClick: () => { onDraft({ search: '', filter: 'all' }); searchRef.current?.focus() } }, t('tasks.resetFilters')) : null))))
+    }
+
+    function DutyAccountProgress({ t, serial, refreshToken }) {
+      const [result, setResult] = useState(null)
+      useEffect(() => {
+        const controller = new AbortController()
+        const { signal } = controller
+        Promise.allSettled(['daily', 'weekly'].map(cycle =>
+          requestJSON(API + '/task-records?' + new URLSearchParams({ cycle, device: serial, summary: 'true' }), { signal })
+        )).then(values => {
+          if (signal.aborted) return
+          const progress = {}
+          values.forEach(({ status, value }, index) => {
+            const group = value?.groups?.[0]
+            if (status !== 'fulfilled') { progress[index] = { error: true }; return }
+            if (value.role_mismatch) { progress[index] = { mismatch: true }; return }
+            if (!group || group.period !== value.today || group.role !== value.role) return
+            const items = (group.items || []).filter(item => !(group.hidden || []).includes(item.id))
+            const known = items.some(item => recordStatus(item).done !== null)
+            if (!known) return
+            progress[index] = { captured: group.captured, done: items.filter(item => recordStatus(item).done === true).length, total: items.length }
+          })
+          setResult(progress)
+        })
+        return () => controller.abort()
+      }, [serial, refreshToken])
+      return h('div', { className: 'onm-duty-meters' }, ['daily','weekly'].map((cycle, index) => {
+        const progress = result?.[index]
+        return h('div', { className: 'onm-duty-meter', key: cycle, title: progress?.captured ? fmtTime(progress.captured) : undefined }, h('span', null, t('records.' + cycle)),
+          progress?.total ? h('progress', { max: progress.total, value: progress.done, 'aria-label': t('records.' + cycle) }) : null,
+          h('strong', null, progress?.total ? progress.done + '/' + progress.total :
+            t(!result ? 'common.loading' : progress?.error ? 'account.readFailed' : progress?.mismatch ? 'duty.mismatch' : 'account.noReading')))
+      }))
+    }
+
+    function DutyAccounts({ t, c, onSelect }) {
+      if (!c.data.devices.length) {
+        return h(ResourceEmpty, { t, c, resource: 'devices', label: 'tab.devices' }, t('duty.noDevices'))
+      }
+      return h('div', { className: 'onm-card onm-duty-account-switcher' },
+        h('nav', { className: 'onm-duty-account-tabs', 'aria-label': t('account.switchDevice') },
+          c.data.devices.map(device => {
+            const name = instanceLabel(device)
+            const character = device.observed_character
+            return h('button', { type: 'button', className: 'onm-btn small', key: device.serial,
+              'aria-pressed': c.data.device === device.serial, 'aria-controls': 'onm-duty-account-detail',
+              title: device.serial, onClick: () => onSelect(device.serial) },
+              h('strong', null, character || name),
+              character && character !== name ? h('small', null, name) : null)
+          })))
+    }
+
+    function DutyAccountOverview({ t, c }) {
+      const [open, setOpen] = useState(false)
+      if (c.offline || c.data.devices.length < 2) return null
+      return h('details', { className: 'onm-card onm-details', onToggle: event => setOpen(event.currentTarget.open) },
+        h('summary', null, t('account.allProgress')),
+        open ? h('div', { className: 'onm-duty-account-overview' }, c.data.devices.map(device =>
+          h('div', { className: 'onm-card', key: device.serial },
+            h(DutyPerson, { device }),
+            h(DutyAccountProgress, { t, serial: device.serial, refreshToken: c.data.refreshedAt })))) : null)
+    }
+
+    function DutyTeamDialog({ t, c, task, onClose }) {
+      const candidates = c.data.devices.filter(item => item.enabled !== false)
+      const selectable = candidates.filter(item => item.online && !dutyTakeover(c, item.serial))
+      const [leader, setLeader] = useState(() => (selectable.find(item => item.serial === c.data.device) || selectable[0])?.serial || '')
+      const [member, setMember] = useState(() => selectable.find(item => item.serial !== leader)?.serial || '')
+      const [secondMember, setSecondMember] = useState('')
+      const [count, setCount] = useState(String(task.count?.value ?? task.count?.default ?? ''))
+      const [submitError, setSubmitError] = useState('')
+      const [useCourtyardPreset, setUseCourtyardPreset] = useState(false)
+      const [presetGroup, setPresetGroup] = useState(String(taskDefaults(task).preset_group ?? ''))
+      const [presetTeam, setPresetTeam] = useState(String(taskDefaults(task).preset_team ?? ''))
+      const ref = useRef(null)
+      useEffect(() => {
+        const dialog = ref.current
+        if (dialog && !dialog.open) dialog.showModal()
+        return () => { if (dialog?.open) dialog.close() }
+      }, [])
+      const supported = c.data.health?.features?.team_queue === true
+      const threeSupported = task.id === 'wotu_battle' && c.data.health?.features?.team_queue_three === true
+      const presetSupported = c.data.health?.features?.courtyard_preset === true && task.id !== 'wotu_battle'
+      const busy = c.isBusy('team:' + task.id)
+      const third = threeSupported ? secondMember : ''
+      const serials = third ? [leader, member, third] : [leader, member]
+      const available = serials.map(serial => selectable.find(item => item.serial === serial))
+      const invalidCount = task.count?.supported && (!Number.isInteger(Number(count)) || Number(count) < 1 || Number(count) > task.count.max)
+      const reason = !supported ? t('duty.teamUpgrade') : available.some(item => !item) || new Set(serials).size !== serials.length ? t('duty.teamDistinct') :
+        invalidCount ? tf(t, 'task.invalidCount', { max: task.count.max }) :
+          available.map(device => taskRunReason(c, task, t, device.serial, true)).find(Boolean)
+      const waiting = available.some(device => device && shouldQueue(c, device.serial))
+      const presetSelector = value => /^\d+$/.test(value.trim()) ? Number(value) : value.trim()
+      const presetField = (label, value, update) => h(Field, { label: t(label) },
+        h('input', { className: 'onm-input', type: 'text', value, maxLength: 100, required: true,
+          pattern: '.*\\S.*', onChange: event => update(event.target.value) }))
+      const deviceField = (role, value, excluded, update, optional = false) => {
+        const label = t(optional ? 'duty.secondMember' : 'duty.' + role)
+        return h('label', { className: 'onm-duty-team-field' },
+        h('span', { className: 'onm-duty-role ' + role }, label),
+        h('select', { className: 'onm-select', value, onChange: event => update(event.target.value), 'aria-label': label },
+          h('option', { value: '', disabled: !optional }, t('common.notSelected')),
+          candidates.map(device => h('option', {
+            key: device.serial, value: device.serial,
+            disabled: !device.online || excluded.includes(device.serial) || dutyTakeover(c, device.serial),
+          }, accountLabel(device) + ' · ' + t(!device.online ? 'common.offline' : dutyTakeover(c, device.serial) ? 'plans.takeoverHeld' :
+            shouldQueue(c, device.serial) ? 'duty.needsWait' : 'account.idle')))))
+      }
+      return h('dialog', { ref, className: 'onm-duty-dialog', 'aria-labelledby': 'onm-duty-team-title',
+        onCancel: event => { event.preventDefault(); if (!busy) onClose() } },
+      h('form', { onChange: () => setSubmitError(''), onSubmit: async event => {
+        event.preventDefault()
+        setSubmitError('')
+        const preset = presetSupported && useCourtyardPreset
+          ? { group: presetSelector(presetGroup), team: presetSelector(presetTeam) } : undefined
+        if (!reason && !busy && await c.queueTeam(task.id, leader, member, task.count?.supported ? Number(count) : undefined, preset, setSubmitError, third)) onClose()
+      } },
+        h('div', { className: 'onm-duty-section' },
+          h('h2', { className: 'onm-card-title', id: 'onm-duty-team-title' }, t('duty.team') + ' · ' + taskDisplayName(task, t)),
+          h('button', { type: 'button', className: 'onm-btn small', onClick: onClose, disabled: busy, 'aria-label': t('actions.close') }, '×')),
+        h('p', { className: 'onm-card-desc' }, t(task.id === 'wotu_battle' ? 'duty.wotu' : 'duty.invite')),
+        h('div', { className: 'onm-duty-team-fields' },
+          deviceField('leader', leader, [member, third], setLeader),
+          h('button', { type: 'button', className: 'onm-btn small', disabled: !leader || !member || busy, 'aria-label': t('duty.swap'),
+            onClick: () => { setLeader(member); setMember(leader) } }, '⇄'),
+          deviceField('member', member, [leader, third], setMember)),
+        threeSupported ? deviceField('member', third, [leader, member], setSecondMember, true) : null,
+        task.count?.supported ? h(Field, { label: t('task.count') },
+          h('input', { className: 'onm-input', type: 'number', value: count, min: 1, max: task.count.max, required: true,
+            onChange: event => setCount(event.target.value) })) : null,
+        presetSupported ? h('label', { className: 'onm-duty-preset-toggle' },
+          h('input', { type: 'checkbox', checked: useCourtyardPreset,
+            onChange: event => setUseCourtyardPreset(event.target.checked) }), t('duty.courtyardPreset')) : null,
+        presetSupported && useCourtyardPreset ? h(React.Fragment, null,
+          presetField('duty.courtyardGroup', presetGroup, setPresetGroup),
+          presetField('duty.courtyardTeam', presetTeam, setPresetTeam)) : null,
+        h('p', { className: 'onm-duty-team-preview', role: 'status' }, reason || t(waiting ? 'duty.teamWait' : 'duty.teamReady')),
+        submitError ? h('p', { role: 'alert', className: 'onm-field-error' }, submitError) : null,
+        h('div', { className: 'onm-duty-actions onm-duty-dialog-actions' },
+          h('button', { type: 'button', className: 'onm-btn small', onClick: onClose, disabled: busy }, t('actions.close')),
+          h('button', { type: 'submit', className: 'onm-btn primary', disabled: Boolean(reason) || busy }, t(busy ? 'task.submitting' : 'duty.teamSubmit')))))
+    }
+
     function ConsolePage(props) {
       const provided = props && typeof props.t === 'function' ? props.t : null
       const t = useCallback((key) => {
@@ -4352,8 +5630,34 @@ window.__ModuleLoader__.load({
       }, [provided])
       const consoleState = useConsole(t)
       const [tab, setTab] = useState('overview')
+      const [teamId, setTeamId] = useState(null)
+      const [historyScope, setHistoryScope] = useState('')
+      const root = useRef(null)
+      const [historyFilter, setHistoryFilter] = useState('all')
+      const [theme, setTheme] = useState(savedTheme)
+      const changeTheme = value => {
+        setTheme(value)
+        try { localStorage.setItem('onmyoji.theme', value) } catch { /* optional */ }
+      }
+      const [compact, setCompact] = useState(() => {
+        try { return localStorage.getItem('onmyoji.compact') === '1' } catch { return false }
+      })
+      const toggleCompact = () => {
+        setCompact(!compact)
+        try { localStorage.setItem('onmyoji.compact', compact ? '0' : '1') } catch { /* optional */ }
+      }
+      const positions = useRef({})
+      const openTab = next => {
+        if (next === tab) { if (root.current) root.current.scrollTop = 0; return }
+        positions.current[tab] = root.current?.scrollTop || 0
+        setTab(next)
+      }
+      React.useLayoutEffect(() => {
+        if (root.current) root.current.scrollTop = positions.current[tab] || 0
+      }, [tab])
       const [detailId, setDetailId] = useState(null)
       const [runDevice, setRunDevice] = useState('')
+      const [requestDraft, setRequestDraft] = useState(null)
       const [taskDrafts, setTaskDrafts] = useState({})
       const [drafts, setDrafts] = useState({ tasks: { search: '', filter: 'all', visible: 24 }, plans: { text: '', device: '' }, devices: { serial: '', name: '' } })
       const selectAccount = useCallback(serial => {
@@ -4374,46 +5678,68 @@ window.__ModuleLoader__.load({
       const task = detailId ? taskById(c.data, detailId) : null
       const closeDetail = useCallback(() => setDetailId(null), [])
       const openTask = useCallback((id, request, device) => {
-        if (request) setTaskDrafts((prev) => ({ ...prev, [id]: { count: request.count, options: request.options } }))
+        setRequestDraft(request ? { count: request.count, options: request.options } : null)
         setRunDevice(device || '')
         if (id) setDetailId(id)
       }, [])
+      const teamTask = teamId ? taskById(c.data, teamId) : null
+      const onAccount = serial => { positions.current.records = 0; selectAccount(serial); openTab('records') }
+      const showHistory = () => { setHistoryScope(''); setHistoryFilter('all'); positions.current.history = 0; openTab('history') }
 
       return h(ErrorBoundary, null,
-        h('div', { className: 'onm-root' },
+        h('div', { className: 'onm-root onm-duty', 'data-theme': theme },
           h('style', null, CSS),
-          h('div', { className: 'onm-page' },
-            h(Header, { t, c }),
-            h(TabBar, { t, tab, setTab }),
-            Object.keys(c.data.resourceErrors).length ? h('div', { className: 'onm-notice fail', role: 'status' },
-              t('data.partial'), ' · ', Object.keys(c.data.resourceErrors).map(key => t('data.' + (['health','catalog','running','devices','schedules','executions'].includes(key) ? key : 'maintenance'))).join(', '),
-              h('button', { type: 'button', className: 'onm-btn small', onClick: c.refresh }, t('actions.retry'))) : null,
-            tab === 'overview' ? h(AccountWorkbench, { t, c, onOpenTask: openTask }) : null,
-            tab === 'overview' ? h(GuardPanel, { t, c }) : null,
-            h(ExecutionPanel, { t, c, onOpenTask: openTask, activeOnly: tab !== 'overview' }),
-            tab === 'overview' || tab === 'tasks' ? h(QueuePanel, { t, c, showEmpty: tab === 'overview' }) : null,
-            h('div', { className: 'onm-layout' },
-              h('main', { className: 'onm-main' },
-                c.loading && !c.data.catalog.length && c.offline
-                  ? h('div', { className: 'onm-card onm-empty' }, t('common.loading'))
-                  : null,
-                tab === 'overview' ? h(Overview, { t, c, onTab: setTab, onOpenTask: openTask })
-                  : tab === 'records' ? h(TaskRecords, { key: recordsDevice?.serial || '', t, device: recordsDevice, features: c.data.health?.features,
-                    warmDevice: c.warmDevice, warming: c.isBusy('warm:' + recordsDevice?.serial) })
-                    : tab === 'tasks' ? h(Tasks, { t, c, onOpenTask: openTask, draft: drafts.tasks, onDraft: (patch) => updateDraft('tasks', patch) })
-                      : tab === 'plans' ? h(Plans, { t, c, draft: drafts.plans, onDraft: (patch) => updateDraft('plans', patch) })
-                        : tab === 'devices' ? h(Devices, { t, c, draft: drafts.devices, onDraft: (patch) => updateDraft('devices', patch) })
-                          : h(Diagnostics, { t, c }),
-              ),
-              h(Rail, { t, c }),
-            ),
-          ),
-          task ? h(TaskDetail, { key: task.id, t, c, task, runDevice, onClose: closeDetail, draft: taskDrafts[task.id],
-            onDraft: (patch) => setTaskDrafts((prev) => ({ ...prev, [task.id]: { ...prev[task.id], ...patch } })),
+          h('div', { className: 'onm-shell' + (compact ? ' is-compact' : '') },
+          h(DutyHeader, { t, c, tab, onTab: openTab, compact, onCompact: toggleCompact, theme, onTheme: changeTheme }),
+          h('div', { className: 'onm-page', ref: root },
+            Object.keys(c.data.resourceErrors).length ? h('section', { className: 'onm-notice fail' },
+              h('div', null, h('strong', { role: 'status' }, t(c.offline ? 'diag.healthOffline' : 'data.partial')),
+                h('details', { className: 'onm-details' }, h('summary', null, t('data.errorDetails')),
+                  Object.entries(c.data.resourceErrors).map(([key, message]) => h('p', { key },
+                    t(resourceLabels[key] || 'data.maintenance') + ' · ' + message)))),
+              h('div', { className: 'onm-hstack' },
+                c.offline && tab !== 'diagnostics' ? h('button', { type: 'button', className: 'onm-btn small',
+                  onClick: () => openTab('diagnostics') }, t('tab.diagnostics')) : null,
+                h('button', { type: 'button', className: 'onm-btn small', disabled: c.isBusy('refresh'),
+                  onClick: c.refresh }, t(c.isBusy('refresh') ? 'common.loading' : 'actions.retry')))) : null,
+            h('main', { key: tab, className: 'onm-main', 'data-view': tab, 'aria-busy': c.loading || undefined },
+              c.loading ? h('p', { className: 'onm-card', role: 'status' }, t('common.loading')) :
+              tab === 'overview' ? h(DutyWorkspace, { t, c, draft: drafts.tasks, onDraft: patch => updateDraft('tasks', patch),
+                onOpenTask: openTask, onTeam: setTeamId, onAccount, onTab: next => next === 'history' ? showHistory() : openTab(next),
+                onPlans: serial => { positions.current.plans = 0; selectAccount(serial); updateDraft('plans', { allAccounts: false }); openTab('plans') } })
+                : tab === 'records' ? [
+                  h(DutyAccounts, { key: 'accounts', t, c, onSelect: selectAccount }),
+                  h('section', { key: 'details', id: 'onm-duty-account-detail', className: 'onm-duty-account-detail',
+                    'aria-label': recordsDevice ? accountLabel(recordsDevice) + ' · ' + t('tasks.details') : t('tab.records') },
+                    h(TaskRecords, { key: recordsDevice?.serial || 'record', t, c, onOpenTask: openTask, device: recordsDevice,
+                      features: c.data.health?.features, automation: h(GuardPanel, { t, c }), onAccountRead: c.loadAll,
+                      warmDevice: c.warmDevice, warming: c.isBusy('warm:' + recordsDevice?.serial),
+                      switchCharacter: c.offline ? null : c.switchCharacter,
+                      switching: c.isBusy('switch-character:' + recordsDevice?.serial),
+                      executions: c.data.executions })),
+                  h(DutyAccountOverview, { key: 'progress', t, c }),
+                ] : tab === 'plans' ? h(Plans, { t, c, draft: { ...drafts.plans, allAccounts: drafts.plans.allAccounts ?? true },
+                  onDraft: patch => updateDraft('plans', patch) })
+                  : tab === 'history' ? [
+                    h('div', { className: 'onm-toolbar', key: 'filters' },
+                      h('select', { className: 'onm-select', 'aria-label': t('duty.byAccount'), value: historyScope,
+                        onChange: event => setHistoryScope(event.target.value) },
+                        h('option', { value: '' }, t('duty.accounts')),
+                        c.data.devices.map(device => h('option', { key: device.serial, value: device.serial }, accountLabel(device)))),
+                      h('div', { className: 'onm-records-switch', role: 'group', 'aria-label': t('history.filter') },
+                        [['all', 'tasks.all'], ['active', 'duty.running'], ['review', 'history.review']].map(([id, key]) =>
+                          h('button', { key: id, type: 'button', className: 'onm-btn small', 'aria-pressed': historyFilter === id,
+                            onClick: () => setHistoryFilter(id) }, t(key))))),
+                    h(ExecutionPanel, { key: 'history', t, c, scope: historyScope, filter: historyFilter, onAccount, onOpenTask: openTask }),
+                  ] : tab === 'devices' ? h(Devices, { t, c, onAccount, draft: drafts.devices, onDraft: patch => updateDraft('devices', patch) })
+                    : [h(Diagnostics, { key: 'diagnostics', t, c }), h(Rail, { key: 'observation', t, c })]))),
+          teamTask ? h(DutyTeamDialog, { key: teamTask.id, t, c, task: teamTask, onClose: () => setTeamId(null) }) : null,
+          task ? h(TaskDetail, { key: task.id, t, c, task, runDevice, onClose: closeDetail, draft: requestDraft || taskDrafts[task.id],
+            onDraft: (patch) => requestDraft ? setRequestDraft(prev => ({ ...prev, ...patch })) : setTaskDrafts((prev) => ({ ...prev, [task.id]: { ...prev[task.id], ...patch } })),
             onSaved: () => setTaskDrafts((prev) => { const next = { ...prev }; delete next[task.id]; return next }) }) : null,
           c.toast ? h('div', {
             className: 'onm-toast' + (c.toast.tone === 'fail' ? ' fail' : ''),
-            role: 'status', 'aria-live': 'polite',
+            role: c.toast.tone === 'fail' ? 'alert' : 'status',
           }, c.toast.message) : null,
         ),
       )

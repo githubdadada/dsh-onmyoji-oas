@@ -24,10 +24,12 @@ function fixture(fetch = async () => ({ ok: true, text: async () => '{"ok":true}
   } } }
   const source = readFileSync(new URL('../client.js', import.meta.url), 'utf8').replace(
     "    return {\n      inject: ['slots', 'locale'],",
-    "    window.audit = { useConsole, taskTarget, manualTarget, scheduleTarget, taskRunReason, executionRows, displayedResultState, AccountCards, AccountWorkbench, handoverTasks, Tasks, TaskDetail, TaskRecords, AccountAssets, AccountChangeCard, ScrollAssistant, ReferenceFileImport, ReportHistory, Plans, safeConsoleHref, TEXT, Diagnostics, Rail, Devices, BucketSummary };\n    return {\n      inject: ['slots', 'locale'],",
+    "    window.audit = { useConsole, taskTarget, manualTarget, scheduleTarget, taskRunReason, executionRows, displayedResultState, unsupportedResult, executionBadgeLabel, AccountCards, AccountWorkbench, handoverTasks, Tasks, TaskDetail, TaskRecords, AccountAssets, AccountChangeCard, ScrollAssistant, ReferenceFileImport, ReportHistory, Plans, safeConsoleHref, TEXT, Diagnostics, Rail, Devices, BucketSummary, GuardPanel, ExecutionPlaybackButton, isActiveExecution, DutyHeader, DutyWorkspace, DutyAccounts, DutyAccountProgress, ResourceEmpty, Appearance, savedTheme, jobResult, resultLabel, recordTask };\n    return {\n      inject: ['slots', 'locale'],",
   )
   vm.runInNewContext(source, { window, fetch, console, URL, URLSearchParams, AbortController, setTimeout, clearTimeout, setInterval: (callback, delay) => { timers.push({callback, delay}); return timers.length }, clearInterval: () => {} })
   return { audit, effects, timers, renderDevices: props => { cursor = 0; return audit.Devices(props) }, renderWorkbench: props => { cursor = 0; return audit.AccountWorkbench(props) }, renderRail: props => { cursor = 0; return audit.Rail(props) }, renderDiagnostics: props => { cursor = 0; return audit.Diagnostics(props) }, renderRecords: device => { cursor = 0; return audit.TaskRecords({ t: key => key, device }) }, render: () => { cursor = 0; return audit.useConsole(key => key) },
+    renderAppearance: props => { cursor = 0; return audit.Appearance(props) },
+    renderTaskDetail: props => { cursor = 0; return audit.TaskDetail(props) },
     renderScroll: props => { cursor = 0; return audit.ScrollAssistant(props) },
     renderReferenceImport: props => { cursor = 0; return audit.ReferenceFileImport(props) },
     renderAccountAssets: props => { cursor = 0; return audit.AccountAssets(props) },
@@ -38,6 +40,27 @@ function nodes(tree) {
   return (Array.isArray(tree) ? tree : [tree]).flatMap(node => node && typeof node === 'object'
     ? [node, ...nodes(node.children || [])] : [])
 }
+
+test('a paused execution stays active and its control resumes the same job', async () => {
+  const f = fixture()
+  const calls = []
+  const c = { data: { health: { features: { execution_playback: true } } },
+    isBusy: () => false, pauseDevice: (...args) => calls.push(args) }
+  const running = { id: 'a'.repeat(32), device: 'device-a', state: 'running' }
+  const paused = { ...running, state: 'paused', finished_at: null }
+  const props = { t: key => key, c }
+  const first = f.audit.ExecutionPlaybackButton({ ...props, job: running })
+  assert.deepEqual([...first.children], ['actions.pauseTask'])
+  first.props.onClick()
+  assert.equal(f.audit.isActiveExecution(paused), true)
+  assert.equal(f.audit.isActiveExecution({ ...paused, finished_at: 10 }), false)
+  const second = f.audit.ExecutionPlaybackButton({ ...props, job: paused })
+  assert.deepEqual([...second.children], ['actions.resumeTask'])
+  second.props.onClick()
+  assert.deepEqual(calls, [[running.device, running.id, false], [running.device, running.id, true]])
+  c.data.health.features.execution_playback = false
+  assert.equal(f.audit.ExecutionPlaybackButton({ ...props, job: running }), null)
+})
 
 test('asset changes follow the selected role and retain a confirmed zero', async () => {
   const calls = []
@@ -181,10 +204,10 @@ test('task records capture only from selected 5575 and refresh the returned role
   assert.deepEqual(calls, [['/onmyoji/api/task-records/capture', '{"serial":"127.0.0.1:5575"}']])
   finishCapture()
   await pending
-  f.renderRecords()
+  f.renderRecords({ serial: '127.0.0.1:5575', online: true })
   f.effects.pop()()
   await new Promise(resolve => setImmediate(resolve))
-  assert.equal(calls.at(-1)[0], '/onmyoji/api/task-records?cycle=daily&role=captured-role&snapshot=')
+  assert.equal(calls.at(-1)[0], '/onmyoji/api/task-records?cycle=daily&role=captured-role&snapshot=&device=127.0.0.1%3A5575')
 })
 
 test('refreshing does not unlock a pending schedule or permit duplicate submissions', async () => {
@@ -206,6 +229,18 @@ test('refreshing does not unlock a pending schedule or permit duplicate submissi
   finish()
   await first
   assert.equal(f.render().isBusy('schedule:create'), false)
+})
+
+test('character switch submits the PAZ profile ID with the requested device only', async () => {
+  const calls = []
+  const f = fixture(async (path, options = {}) => {
+    if (options.method === 'POST') calls.push([path, JSON.parse(options.body)])
+    return { ok: true, text: async () => '{"ok":true}' }
+  })
+  await f.render().switchCharacter('127.0.0.1:5555', 'saved-role-id')
+  assert.deepEqual(calls, [['/onmyoji/api/autostart/warmup', {
+    serial: '127.0.0.1:5555', role: 'saved-role-id',
+  }]])
 })
 
 test('task targets preserve explicit assignments and otherwise follow the selected device', () => {
@@ -241,6 +276,38 @@ test('script completion without business evidence is shown as needing review', (
   assert.equal(audit.displayedResultState(result), 'unverified')
   assert.equal(audit.displayedResultState(result, 'stopped'), 'stopped')
   assert.equal(audit.displayedResultState({ ...result, business: { verified: true } }), 'succeeded')
+})
+
+test('D05: UNSUPPORTED capability gap gets a dedicated displayed state and badge label', () => {
+  const { audit } = fixture()
+  const gap = { ok: false, state: 'failed', capability_gap: 'UNSUPPORTED', business: {} }
+  assert.equal(audit.unsupportedResult(gap), true)
+  assert.equal(audit.displayedResultState(gap, 'failed'), 'unsupported')
+  assert.equal(audit.executionBadgeLabel('unsupported', key => key), '能力暂缺，需人工补齐')
+  assert.equal(audit.executionBadgeLabel('failed', key => key), 'execution.failed')
+})
+
+test('D05: all structured UNSUPPORTED spellings outrank needs_review and plain failures', () => {
+  const { audit } = fixture()
+  assert.equal(audit.displayedResultState(
+    { ok: false, status_code: 'UNSUPPORTED', business: {} }, 'failed'), 'unsupported')
+  assert.equal(audit.displayedResultState(
+    { ok: false, status: 'UNSUPPORTED', business: {} }, 'failed'), 'unsupported')
+  assert.equal(audit.displayedResultState(
+    { ok: false, business: { capability_gap: 'UNSUPPORTED', needs_review: true } }, 'failed'), 'unsupported')
+  assert.equal(audit.displayedResultState(
+    { ok: false, state: 'failed', business: {} }, 'failed'), 'failed')
+  assert.equal(audit.displayedResultState(
+    { ok: false, state: 'interrupted', business: {} }), 'interrupted')
+})
+
+test('D05: locales expose interrupted and unsupported execution labels once each', () => {
+  const { audit } = fixture()
+  for (const key of ['execution.interrupted', 'execution.unsupported']) {
+    const rows = audit.TEXT.filter(([name]) => name === key)
+    assert.equal(rows.length, 1, key)
+    assert.ok(rows[0][1] && rows[0][2], key)
+  }
 })
 
 test('unknown execution status blocks submission without treating a healthy service as offline', () => {
@@ -300,14 +367,14 @@ test('schedule run selects asynchronous execution only when advertised', async (
 
 test('diagnostics starts with troubleshooting and reveals only the chosen maintenance panel', () => {
   const f=fixture(); let baselines=0, checks=0;
-  const c={data:{health:{ok:true,instance:{kind:'source'}},scheduler:{running:true},oas:{dirty_count:36},
-    backend:{canStart:true},oasRuntime:{exists:true,canUpdate:true,tracked_dirty:26},
-    baseline:{canBaseline:true,baselines:[]},backendRuntime:{},modules:{modules:[]}},
+  const c={data:{health:{ok:true,instance:{kind:'portable'}},scheduler:{running:true},oas:{dirty_count:36},
+    backend:{root:'/fixture/repo',canStart:false},oasRuntime:{exists:true,canUpdate:true,tracked_dirty:26},
+    baseline:{canBaseline:true,baselines:[]},backendRuntime:{installed:true,running:true},modules:{modules:[]}},
     pendingKeys:[],offline:false,isBusy:()=>false,createBaseline:()=>{baselines++},checkOasRuntime:()=>{checks++}};
   const render=()=>nodes(f.renderDiagnostics({t:key=>key,c}));
   const button=(tree,label)=>tree.find(n=>n.type==='button' && nodes(n).some(x=>x.children.includes(label)));
   let tree=render();
-  assert.ok(button(tree,'actions.export'));
+  assert.ok(button(tree,'diag.exportSupport'));
   assert.equal(button(tree,'actions.stopService'),undefined);
   assert.equal(button(tree,'diag.backendInstall'),undefined);
   assert.equal(button(tree,'diag.baselineCreate'),undefined);
@@ -324,10 +391,15 @@ test('diagnostics starts with troubleshooting and reveals only the chosen mainte
   button(tree,'actions.checkUpdate').props.onClick();assert.equal(checks,1);
   button(tree,'diag.advanced').props.onClick();tree=render();
   button(tree,'diag.actions').props.onClick();tree=render();
-  assert.ok(button(tree,'actions.stopService'));
+  assert.equal(button(tree,'actions.stopService'),undefined);
+  assert.equal(button(tree,'diag.backendStop'),undefined);
+  tree.find(node=>node.type==='details' && node.key==='service').props.onToggle({ currentTarget: { open: true } });
+  tree=render();
+  assert.ok(button(tree,'diag.backendStop'));
+  assert.ok(button(tree,'diag.moduleRestart'));
   button(tree,'diag.summary').props.onClick();tree=render();
   assert.equal(button(tree,'actions.stopService'),undefined);
-  assert.ok(button(tree,'actions.export'));
+  assert.ok(button(tree,'diag.exportSupport'));
 })
 
 
@@ -441,11 +513,18 @@ test('device stop captures execution identity and refuses serial-only fallback',
   assert.deepEqual(requests,[])
   const calls=[], id='c'.repeat(32)
   const c={data:{devices:[{serial:'test',online:true}],running:{test:{task_id:'test'}},catalog:[],
-    executions:[{id,device:'test',state:'preparing'}]},isBusy:()=>false,
-    stopDevice:(...args)=>calls.push(args)}
-  const tree=nodes(f.renderDevices({t:key=>key,c,draft:{serial:"",name:""},onDraft:()=>{}}))
+    executions:[{id,device:'test',state:'preparing'}], health:{features:{execution_playback:true}}},isBusy:()=>false,
+    stopDevice:(...args)=>calls.push(args), pauseDevice:(...args)=>calls.push(args)}
+  const props={t:key=>key,c,draft:{serial:"",name:""},onDraft:()=>{}}
+  const tree=nodes(f.renderDevices(props))
   tree.find(n=>n.type==='button' && n.children.includes('actions.stopTask')).props.onClick()
-  assert.deepEqual(calls,[['test',id]])
+  const playback=()=>nodes(f.renderDevices(props)).find(n=>n.type===f.audit.ExecutionPlaybackButton)
+  assert.equal(playback().type(playback().props).props.disabled, true)
+  c.data.executions[0].state='running'
+  playback().type(playback().props).props.onClick()
+  c.data.executions[0].state='paused'
+  playback().type(playback().props).props.onClick()
+  assert.deepEqual(calls,[['test',id],['test',id,false],['test',id,true]])
 })
 
 test('a dropped task queues to the account under the pointer, not the header selection', async () => {
@@ -561,6 +640,7 @@ test('the daily plan is fetched for the account that will run, not the header al
       : { ok: true }
     return { ok: true, text: async () => JSON.stringify(value) }
   })
+  f.render().selectDevice('127.0.0.1:5565')
   const plan = await f.render().loadPlan('127.0.0.1:5565')
   assert.deepEqual(calls, ['/onmyoji/api/oneclick/plan?serial=127.0.0.1%3A5565'])
   assert.equal(plan.serial, '127.0.0.1:5565')
@@ -590,4 +670,296 @@ test('finished runs are split into done, skipped and needs-review', () => {
   assert.match(text, /已跳过 · 1/)
   assert.match(text, /待核对 · 1/)
   assert.match(text, /脚本跑完，但没有业务证据/)
+})
+
+test('account controls apply to the selected account and retain single-task switches', () => {
+  const f = fixture()
+  const calls = []
+  const data = {
+    device: 'b', devices: [{ serial: 'a', name: 'A' }, { serial: 'b', name: 'B' }],
+    guard: { accounts: [
+      { serial: 'a', takeover: true },
+      { serial: 'b', routine: { items: [{ cycle: 'daily', switch_id: 'daily:bounty', name: 'Bounty', guard_enabled: true }] } },
+    ] },
+  }
+  const c = { data, isBusy: () => false, guardControl: (...args) => calls.push(args) }
+  const tree = nodes(f.audit.GuardPanel({ t: key => key, c }))
+  assert.equal(tree.some(node => node.children.includes('guard.release')), false)
+  tree.find(node => node.children.includes('guard.takeover')).props.onClick()
+  tree.find(node => node.props.role === 'switch').props.onChange({ target: { checked: false } })
+  assert.deepEqual(calls.map(args => args.slice(0, 2)), [['b', 'takeover'], ['b', 'task_switch']])
+  assert.equal(calls[1][2].task, 'daily:bounty')
+  assert.equal(calls[1][2].enabled, false)
+})
+
+test('the schedule list opens first and editing keeps the saved execution target', () => {
+  const f = fixture()
+  const schedule = { id: 'job', task_name: 'Bounty', device_serial: 'a', enabled: false, managed_by: 'guardian' }
+  const c = { data: { device: 'b', devices: [{ serial: 'a' }, { serial: 'b' }], schedules: [schedule],
+    health: { features: { schedule_preview: true } } }, isBusy: () => false }
+  let draft = { text: '', device: '', allAccounts: true }
+  const render = () => nodes(f.audit.Plans({ t: key => key, c, draft, onDraft: patch => { draft = { ...draft, ...patch } } }))
+  const edit = render().find(node => node.type === 'button' && node.children.includes('plans.edit'))
+  assert.ok(edit)
+  assert.equal(render().some(node => node.type === 'form'), false)
+  edit.props.onClick()
+  assert.equal(draft.device, 'a')
+  assert.ok(render().some(node => node.type === 'form'))
+  assert.ok(render().some(node => node.children.includes('plans.guardianManaged')))
+  assert.ok(render().some(node => node.children.includes('plans.paused')))
+})
+
+test('daily dungeons keep enabled Orochi easy to find and retain the awakening freeze', () => {
+  const { audit } = fixture()
+  const labels = Object.fromEntries(audit.TEXT.map(([key, zh]) => [key, zh]))
+  const t = key => labels[key] || key
+  const calls = []
+  const c = {
+    data: {
+      device: 'a', devices: [{ serial: 'a', online: true }], running: {}, resourceErrors: {},
+      catalog: [
+        { id: 'awaken', name: '觉醒', enabled: true, cycle: 'daily', entry_state: 'frozen' },
+        { id: 'sougenbi', name: '业原火', enabled: true, cycle: 'daily', entry_state: 'ready' },
+        { id: 'soul_dungeon', name: '御魂', enabled: false, cycle: 'daily', entry_state: 'frozen' },
+        { id: 'courtyard_affairs', name: '庭院事务', enabled: true, cycle: 'daily', entry_state: 'ready' },
+        { id: 'orochi', name: '八岐大蛇', enabled: true, cycle: 'daily', entry_state: 'ready',
+          count: { supported: true, default: 30 },
+          options: { team: { default: 'leader' } } },
+      ],
+    },
+    isBusy: () => false, runTask: (...args) => calls.push(args),
+  }
+  const draw = search => nodes(audit.Tasks({ t, c, draft: { search, filter: 'dailyDungeons' } }))
+  const rows = draw('').filter(node => node.type === 'article')
+  assert.deepEqual(Array.from(rows, row => nodes(row).find(node => node.type === 'h3').children[0]),
+    ['八岐大蛇（御魂）', '觉醒', '业原火'])
+  assert.equal(nodes(rows[1]).find(node => node.props['aria-label'] === '觉醒 · 运行一次').props.disabled, true)
+  draw('八岐大蛇(御魂)').find(node => node.props['aria-label'] === '八岐大蛇（御魂） · 运行一次').props.onClick()
+  assert.equal(calls[0][0], 'orochi')
+  assert.equal(calls[0][1], 'a')
+  assert.equal(calls[0][2], 30)
+  assert.equal(calls[0][3].team, 'leader')
+})
+
+test('old daily plan responses cannot replace the selected account plan', async () => {
+  const waiting = new Map()
+  const f = fixture(path => new Promise(resolve => waiting.set(path.split('=').at(-1), resolve)))
+  const resolve = (serial, marker) => waiting.get(serial)({
+    ok: true, text: async () => JSON.stringify({ serial, marker, steps: [] }),
+  })
+  f.render().selectDevice('old')
+  const first = f.render().loadPlan('old')
+  f.render().selectDevice('new')
+  const current = f.render().loadPlan('new')
+  resolve('new', 'current')
+  await current
+  resolve('old', 'stale')
+  await first
+  assert.equal(f.render().data.plan.marker, 'current')
+})
+
+test('skipped guard runs never display as completed', () => {
+  const { audit } = fixture()
+  assert.equal(audit.displayedResultState({ ok: true, skipped: true }, 'succeeded'), 'skipped')
+  assert.equal(audit.displayedResultState({ ok: true, skipped: true, business: { needs_review: true } }, 'succeeded'), 'unverified')
+})
+
+test('all six destinations are direct and startup never reports a live connection', () => {
+  const { audit } = fixture()
+  const selected = []
+  const tree = nodes(audit.DutyHeader({ t: key => key, tab: 'diagnostics', onTab: id => selected.push(id),
+    c: { loading: true, offline: false, isBusy: () => false } }))
+  const buttons = nodes(tree.find(node => node.type === 'nav')).filter(node => node.type === 'button')
+  for (const button of buttons) button.props.onClick()
+  assert.deepEqual(selected, ['overview', 'records', 'plans', 'history', 'devices', 'diagnostics'])
+  assert.deepEqual(buttons.filter(node => node.props['aria-current']).map(node => node.children[0]), ['tab.diagnostics'])
+  assert.ok(tree.some(node => node.children.includes('common.loading')))
+  assert.ok(!tree.some(node => node.children.includes('status.on')))
+})
+
+test('the task library distinguishes absence from a failed read and restores both search controls', () => {
+  const { audit } = fixture()
+  const patches = []
+  const c = { isBusy: () => false, data: { catalog: [{ id: 'bounty', name: 'Bounty', cycle: 'daily' }],
+    devices: [], resourceErrors: {}, running: {}, schedules: [] } }
+  const t = key => key === 'data.readFailed' ? 'Cannot load {name}' : key
+  const view = nodes(audit.DutyWorkspace({ t, c, draft: { search: 'missing', filter: 'weekly' },
+    onDraft: patch => patches.push(patch) }))
+  const empty = view.find(node => node.type === audit.ResourceEmpty && node.props.resource === 'catalog')
+  const render = () => nodes(audit.ResourceEmpty({ ...empty.props, children: empty.children }))
+  render().find(node => node.children.includes('tasks.resetFilters')).props.onClick()
+  assert.deepEqual({ ...patches[0] }, { search: '', filter: 'all' })
+  c.data.resourceErrors.catalog = 'network'
+  assert.ok(render().some(node => node.children.includes('Cannot load data.catalog')))
+  assert.ok(!render().some(node => node.children.includes('tasks.noMatch')))
+  assert.ok(render().some(node => node.children.includes('actions.retry')))
+  c.loading = true
+  assert.ok(render().some(node => node.children.includes('common.loading')))
+})
+
+test('task dispatch keeps the chosen account and count through a rejection, closing after acceptance', async () => {
+  const f = fixture()
+  const calls = []
+  let closeCount = 0, finish
+  const c = { offline: false, data: { device: 'a', resourceErrors: {}, running: {},
+    devices: [{ serial: 'a', online: true }, { serial: 'b', online: true }], health: { features: { executions: true } } },
+    isBusy: () => false, runTask: (...args) => {
+      calls.push(args)
+      return new Promise(resolve => { finish = resolve })
+    } }
+  const task = { id: 'orochi', entry_state: 'ready', count: { supported: true, default: 3, max: 99 } }
+  const render = () => nodes(f.renderTaskDetail({ t: key => key, c, task, runDevice: 'b',
+    onDraft() {}, onClose: () => { closeCount++ } }))
+  render().find(node => node.props.type === 'number').props.onChange({ target: { value: '12' } })
+  const submit = () => render().find(node => node.children.includes('actions.run')).props.onClick()
+  const pending = submit()
+  assert.equal(closeCount, 0)
+  assert.ok(render().find(node => node.type === 'button' && node.children.includes('task.submitting')).props.disabled)
+  calls[0].at(-1)('Queue rejected')
+  finish(undefined)
+  await pending
+  assert.equal(closeCount, 0)
+  assert.ok(render().find(node => node.props.role === 'alert').children.includes('Queue rejected'))
+  const retry = submit()
+  finish(true)
+  await retry
+  assert.deepEqual(calls.map(args => args.slice(0, 3)), [['orochi', 'b', 12], ['orochi', 'b', 12]])
+  assert.equal(closeCount, 1)
+})
+
+test('refresh reports partial data when the catalog fails on an otherwise healthy backend', async () => {
+  const f = fixture(async path => {
+    if (path.endsWith('/catalog')) throw new Error('Catalog unavailable')
+    return { ok: true, text: async () => '{"ok":true}' }
+  })
+  await f.render().refresh()
+  const c = f.render()
+  assert.equal(c.offline, false)
+  assert.equal(c.data.resourceErrors.catalog, 'Catalog unavailable')
+  assert.equal(c.toast.message, 'data.partial')
+  assert.equal(c.toast.tone, 'fail')
+})
+
+test('account switching uses the latest observed name and keeps the device label independent', () => {
+  const { audit } = fixture()
+  const selected = []
+  const c = { data: { device: 'a', devices: [
+    { serial: 'a', name: 'My emulator', login_character: 'Saved login', observed_character: 'Read A' },
+    { serial: 'b', name: 'b', instance_name: 'BlueStacks B', observed_character: 'Read B' },
+  ] } }
+  const draw = () => nodes(audit.DutyAccounts({ t: key => key, c, onSelect: serial => {
+    selected.push(serial)
+    c.data.device = serial
+  } })).filter(node => node.type === 'button')
+  const labels = draw().map(button => nodes(button).flatMap(node => node.children).filter(child => typeof child === 'string'))
+  assert.deepEqual(labels, [['Read A', 'My emulator'], ['Read B', 'BlueStacks B']])
+  draw()[1].props.onClick()
+  assert.deepEqual(selected, ['b'])
+  assert.deepEqual(draw().map(button => button.props['aria-pressed']), [false, true])
+})
+
+test('appearance defaults to system without storage and closes after picking a mode', () => {
+  const f = fixture()
+  let theme = f.audit.savedTheme()
+  assert.equal(theme, 'system')
+  const draw = () => nodes(f.renderAppearance({ t: key => key, theme, onChange: value => { theme = value } }))
+  for (const value of ['dark', 'light', 'system']) {
+    draw().find(node => node.props['aria-expanded'] === false).props.onClick()
+    const choices = draw().filter(node => node.props['aria-pressed'] !== undefined)
+    assert.equal(choices.length, 3)
+    assert.equal(choices.find(node => node.props['aria-pressed']).key, theme)
+    choices.find(node => node.key === value).props.onClick()
+    assert.equal(theme, value)
+    assert.equal(draw().some(node => node.props.role === 'group'), false)
+  }
+})
+
+test('initial load reads exactly the optional resources advertised by health', async () => {
+  const calls = []
+  const f = fixture(async path => {
+    calls.push(path)
+    const response = path.endsWith('/health') ? { ok: true, features: { manual_queue: true, guard: true } }
+      : path.endsWith('/manual-queue') ? { items: [], paused: ['a'] } : { ok: true }
+    return { ok: true, text: async () => JSON.stringify(response) }
+  })
+  await f.render().loadAll()
+  assert.equal(f.render().data.queue.paused[0], 'a')
+  for (const key of ['health', 'guard', 'manual-queue']) {
+    assert.equal(calls.filter(path => path === '/onmyoji/api/' + key).length, 1)
+  }
+  assert.equal(calls.includes('/onmyoji/api/task-usage'), false)
+})
+
+test('the task drawer never switches targets silently when device discovery changes', () => {
+  const f = fixture()
+  const c = { data: { device: 'a', devices: [{ serial: 'a', online: true }, { serial: 'b', online: true }],
+    running: {}, resourceErrors: {} }, isBusy: () => false }
+  const task = { id: 'bounty', entry_state: 'ready' }
+  const draw = () => nodes(f.renderTaskDetail({ t: key => key, c, task }))
+  assert.equal(draw().find(node => node.children.includes('actions.run')).props.disabled, false)
+  c.data.device = 'b'
+  c.data.devices.shift()
+  assert.ok(draw().some(node => node.children.includes('duty.missingTarget')))
+  assert.equal(draw().find(node => node.children.includes('actions.run')).props.disabled, true)
+  draw().find(node => node.type === 'select').props.onChange({ target: { value: 'b' } })
+  assert.equal(draw().find(node => node.children.includes('actions.run')).props.disabled, false)
+})
+
+test('PAZ shortcuts require a matching role, cycle, reading and runnable guardian mapping', () => {
+  const { audit } = fixture()
+  const captured = '2026-12-14T06:00:00+08:00'
+  const plan = { record_id: 'foo', task_id: 'bar', enabled: true, action: 'run', role: 'r', cycle: 'daily', count: 2, captured }
+  const task = { id: 'bar', entry_state: 'ready' }
+  const c = { data: { guard: { accounts: [{ serial: 'a', routine: { items: [plan] } }] }, catalog: [task], resourceErrors: {} } }
+  const view = { bindings: { a: 'r' }, device_role: 'r', today: '2026-12-14' }
+  const group = { role: 'r', period: view.today }
+  const item = { id: 'foo', observed: { source: 'snapshot', at: captured, done: false } }
+  const link = () => audit.recordTask(c, view, group, 'daily', item, 'a')
+  assert.equal(link().task, task)
+  assert.equal(link().count, 2)
+  for (const [object, key, invalid] of [[plan, 'captured', '2026-12-13T06:00:00+08:00'], [view, 'device_role', 'other'],
+    [group, 'period', '2026-12-13'], [plan, 'action', 'wait'], [plan, 'cycle', 'weekly'], [plan, 'role', 'other'],
+    [item.observed, 'done', true], [task, 'entry_state', 'frozen'], [view, 'role_mismatch', true]]) {
+    const old = object[key]
+    object[key] = invalid
+    assert.equal(link(), null, key)
+    object[key] = old
+  }
+})
+
+test('execution labels distinguish script return, partial evidence and PAZ verification', () => {
+  const { audit } = fixture()
+  const label = business => {
+    const job = { state: 'succeeded', result: { ok: true, business } }
+    return audit.resultLabel(job, audit.jobResult(job), key => key)
+  }
+  assert.equal(label({}), 'execution.script')
+  assert.equal(label({ verified: false }), 'execution.unverified')
+  assert.equal(label({ verified: true, verification_source: 'panel' }), 'execution.succeeded')
+  assert.equal(label({ verified: true, verification_source: 'paz' }), 'execution.paz')
+  assert.equal(label({ verified: true, verification_source: 'paz', needs_review: true }), 'execution.unverified')
+})
+
+
+test('progress requests use device summaries and abort when switching accounts', async () => {
+  const requests = []
+  const f = fixture((path, { signal }) => new Promise((resolve, reject) => {
+    requests.push({ path, signal })
+    signal.addEventListener('abort', () => reject(signal.reason))
+  }))
+  f.audit.DutyAccountProgress({ serial: 'a', t: key => key })
+  const cancel = f.effects.pop()()
+  assert.deepEqual(requests.map(item => item.path), ['daily', 'weekly'].map(cycle =>
+    '/onmyoji/api/task-records?cycle=' + cycle + '&device=a&summary=true'))
+  cancel()
+  assert.ok(requests.every(item => item.signal.aborted))
+
+  f.renderRecords({ serial: 'b', online: true })
+  const close = f.effects.pop()()
+  assert.equal(requests.length, 3)
+  assert.ok(requests[2].path.endsWith('device=b'))
+  assert.equal(requests[2].signal.aborted, false)
+  close()
+  assert.equal(requests[2].signal.aborted, true)
+  await new Promise(resolve => setImmediate(resolve))
 })
